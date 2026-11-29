@@ -1,0 +1,234 @@
+# Snaps, Spells and Stretches
+
+Listen to what people say about the weather. Not so much the daily report, but the offhand remarks. That's when people slip in terms like snaps, spells and stretches. Now that I'm listening for them, I hear them more often. To the people who use these words, they carry an important meaning. Yet these words (they are really concepts) seem to lie at the edge of our formal weather descriptions, or even outside them.
+
+Maybe, I asked myself, this is a *folk taxonomy* that persists because it's useful. It isn't needed for the nightly forecast, which has its own rigid format. Snaps, spells and stretches seem to come from an earlier time, when we took a broader view of the weather. And maybe, just maybe, the idea extends beyond weather. It may be a basic way of thinking about anything that changes over time.
+
+Folk taxonomy is a term from ethnobiology. It names the categories people use for plants and animals without anyone writing the rules down. Such systems last because they work. Nobody needs a key to tell a weed from a crop. Our three weather words are like that. Everyone knows a cold snap from a dry spell, and nobody can quite say how. This chapter tries. First we pin down what each word measures. Then we turn the words into operations a computer can run, and watch where the operations disagree. Last, we ask whether the words survive a move to a place where the weather changes from one side of the street to the other.
+
+```{r}
+#| label: setup-snaps
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## Three words, three baselines
+
+Each word compares the weather with something. The difference between the words is *what* they compare it with.
+
+| Word | Defined by | Compared with | Example |
+|---|---|---|---|
+| Snap | how fast the weather changes; a sudden, short change | the last few days | a 15 °C drop overnight |
+| Spell | a departure past a threshold that lasts a while | the climate normal | 15 days under 1 mm of rain |
+| Stretch | persistence alone; often neutral, often pleasant | the run itself | "a stretch of fine weather" |
+
+: The three words and their implied baselines {#tbl-three-words}
+
+A snap is measured against recent days. A cold snap is cold *compared with last week*, whatever the calendar says. A spell is measured against the normal for the time of year. A dry spell in the dry season has to be drier than the dry season usually is. A stretch needs no outside reference at all. It's a run of days that resemble one another, and its length is the point. Everyday speech makes these distinctions all the time and has never written them down.
+
+@fig-three-words shows all three words on one winter's record from Topeka, Kansas. Each is found by its own operation. The stretch is the longest run of dry days whose highs all lie within 8 °C of one another: eight days in mid-November, with highs between 16.7 and 23.3 °C. The spell is five or more days with highs at least 7 °C below normal: January 23 to 27, which averaged 13 °C below. A snap is a day whose high falls at least 15 °C below the average of the three days before.
+
+![Three words on one winter's record. Each is found by a different operation, against a different baseline.](figures/three_words/three_words_topeka.png){#fig-three-words width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-three-words
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Topeka, Kansas: daily highs and rain (NOAA GHCN-Daily)
+topeka <- ghcn_daily("USW00013996")
+
+## find the snaps, the spell and the stretch in one winter
+w <- three_words(topeka, from = "2025-11-01", to = "2026-03-31")
+w$stretch
+w$spells
+w$snaps
+
+## draw them
+fig_three_words(w, place = "Topeka, Kansas")
+```
+
+The winter had seven snaps by that rule, and only one of them fell inside the spell. On December 29 the high was −2.8 °C after three days that averaged 17.4 °C, a drop of 20 °C (36 °F). Nothing followed. Within two days the highs were back above normal. On January 24 the drop was almost as large, but it came in the middle of the coldest week of the winter. The two days look alike from the snap's point of view. They differ entirely in what came after. A snap is not a short spell. It's a different measurement.
+
+## Three roles: state, load and trigger
+
+The words also name three roles in how weather does its work. A stretch is a *state*. It sets the background and readies the system. A spell is a *load*. It's a sustained departure whose effect accumulates, like a dose. A snap is a *trigger*. It's an abrupt change that crosses a threshold and changes what happens next. The stretch sets the stage, the spell loads it, and the snap releases it.
+
+The key point is that whether a snap triggers anything is decided by the middle range. The same frost is harmless to a dormant tree and ruinous after the buds have opened, and when the buds open depends on how warm the spring has been. The same lightning strike does nothing after a wet stretch and starts a fire after a drying spell. The first big storm of autumn germinates a desert superbloom only after the right kind of season. The snap lives at the weather end of the scale. Its consequence is set in the middle.
+
+That helps explain why the middle is so easy to overlook. People and other organisms are tuned to snaps. We notice sudden change and miss slow change. A frog in a pot of slowly warming water is the case with no snap at all.
+
+Our vocabulary is lopsided in the same way. "Cold snap" is common. Nobody says "heat snap"; heat arrives in waves and spells. Rain and wind have their own words for sudden events: cloudburst, squall, gust. The words we have tell us which changes people have needed to talk about.
+
+## Beyond the weather
+
+Snaps are not only about weather, or even biology. On November 12, 2026, Nvidia announced that its chief executive, Jensen Huang, had resigned, effective immediately. The shares fell about 10 percent before the market opened. That was a snap. It also landed on shares that had already been weak earlier in the month. The size of the fall only made sense against what came before it.
+
+Discoveries can be snaps too. They're abrupt changes in knowledge that change behavior. Their effect also depends on readiness. Gregor Mendel published his work on inheritance in peas in 1866. It drew little response for about 35 years. When it was rediscovered in 1900, it set off the science of genetics. The same paper was a snap that triggered nothing, and then a snap that triggered a field. What changed in between was the state of the science.
+
+## From words to operations
+
+Some institutions have tried to pin the words down. In the British and Irish tradition, a *dry spell* was a period of 15 or more consecutive days, each with less than 1 mm of rain. An *absolute drought* was 15 or more consecutive days with less than 0.2 mm on each. A *partial drought* was at least 29 consecutive days averaging less than 0.2 mm a day. Records of absolute and partial droughts go back to 1913. The names produce a small paradox: absolute droughts are more frequent than partial ones.
+
+Even these careful definitions changed. Before the 1990s the daily limit for an absolute drought was 0.25 mm, and the rule invited questions nobody could answer. If less than 0.25 mm fell on each of 30 days, was that two droughts? If 0.26 mm fell on day 25, was the drought over? Climate scientists now use a standard set of indices. One of them, the *warm spell duration index*, counts the days in runs of at least six consecutive days when the daily high exceeds the 90th percentile for that time of year.
+
+Each of these is an *operation*: a recipe that turns a record into a yes or a no. The physicist Percy Bridgman argued in 1927 that a concept means nothing more than the set of operations used to measure it. Taken strictly, two different recipes for "dry spell" define two different concepts that happen to share a name. Our earlier document, *Measurements Require Categories*, treats Bridgman at length. Here we use his idea as a tool. Giving definitions a practical computational basis is part of my core belief. Run the recipes, and see where they agree.
+
+### Three things to settle first
+
+Before choosing a recipe, three questions need answers.
+
+**Noise is relative to the receiver.** Whether one cool day breaks a warm spell depends on who is asking. A plant that responds to weather over a week doesn't notice a single cool afternoon. An insect with a one-day life cycle does. Biology sets the tolerance for interruptions, not statistics.
+
+**Sometimes the noise is the signal.** Maple sap runs when nights freeze and days thaw. A definition that smooths away the freeze-thaw alternation as noise loses exactly the thing that makes the sap flow. Every definition is a lens, and every lens is also a blinder.
+
+**Relative thresholds manufacture spells everywhere.** A spell defined by a percentile, such as "the warmest 10 percent of days," gives every climate about the same number of spells, whether or not they matter. In Hawaiʻi, where the temperature changes little through the year, a percentile "heat spell" can be a few warm days that no plant or person would notice. An absolute threshold finds the spells that matter to someone. The choice of baseline decides whether a place has spells at all.
+
+## Five ways to find a dry spell
+
+To see the operations at work, we ran five of them on one record: daily rain at Honolulu airport.
+
+The first decision was which part of the record to use. I warned that the airport station had moved in the early 1960s, when the terminal moved, and that the data might show it. They do (@fig-station-moves). The National Weather Service history lists three observing sites: the first, from 1940; the Administration Building, from October 1962; and the Observatory Annex, from January 10, 1974. We compared the airport's yearly count of wet days (1 mm or more) with four neighboring gauges. In the Administration Building years the airport logged about 10 percent more wet days, relative to its neighbors, than it had at the first site. After the move to the Annex it logged about 25 percent fewer. Since 1974 the ratio has held steady. Rain totals shifted less than the counts of wet days. The moves touched the small rains, which are exactly what decide dry spells.
+
+![The airport station's three sites show in its count of wet days, relative to four neighboring gauges.](figures/dry_spells/hnl_station_moves.png){#fig-station-moves width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-station-moves
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Honolulu airport and four neighboring gauges
+hnl <- ghcn_daily("USW00022521")
+neighbors <- list(
+  `Ewa Plantation` = ghcn_daily("USC00510507"),
+  Manoa            = ghcn_daily("USC00516122"),
+  Kalihi           = ghcn_daily("USC00512960"),
+  Palolo           = ghcn_daily("USC00517664"))
+
+## the airport's wet days relative to each neighbor,
+## scaled so the Administration Building years equal 1
+rr <- station_move_ratio(hnl, neighbors, scale_years = 1963:1973)
+
+## the three observing sites (National Weather Service history)
+sites <- data.frame(
+  a   = c(1941, 1963, 1974),
+  b   = c(1962, 1973, 2025),
+  lab = c("First site\n1940-62", "Administration Building\n1962-74", "Observatory Annex\n1974-"))
+
+fig_station_moves(rr, sites, scale_label = "1 = the Administration Building years")
+```
+
+The record held one more surprise. In the 1940s the observers logged about 5 days of trace rain a year. From the 1950s on they logged about 150. A trace is too little to measure. So a dry day can't be defined as a day with zero rain, because "zero" meant different things in different decades. We defined a dry day as one with less than 1 mm, and used the record from the move to the Annex in 1974 to the present: one site, 52 years. A station move is itself a change of operation. The name "HNL" covers three instruments in three places.
+
+Then we ran the five operations. All of them use the same dry day and require at least 15 days.
+
+| Operation | What it claims a dry spell is | Setting |
+|---|---|---|
+| Strict run | a uniform condition; any wet day ends it | no wet days allowed |
+| Gap tolerance | something that survives interruptions, up to a limit | up to 2 wet days forgiven |
+| Hysteresis | harder to end than to keep going | only a day of 5 mm or more ends it |
+| Window | a regime, not a sequence of days | 31-day total under 10 mm |
+| State model | a hidden condition the weather only partly reveals | two-state hidden Markov model |
+
+: Five operations for one word {#tbl-five-operations}
+
+Each operation is a small theory of the word. @fig-disagreement shows what each found over the past twelve months. They agree only in June and July of 2026, the heart of the dry season. The gap-tolerance rule swallows the whole winter wet season, because forgiving two wet days at a time leaves few rains that can stop it.
+
+![Five operations, one word: where each finds a dry spell at Honolulu airport over the past twelve months, and how many agree on each day.](figures/dry_spells/hnl_dry_spell_disagreement.png){#fig-disagreement width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-disagreement
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## one observing site: from the move to the Observatory Annex
+hnl74 <- ghcn_daily("USW00022521", from = "1974-01-10", to = "2026-11-22")
+
+## all five operations: dry day under 1 mm, at least 15 days
+sp <- ds_all(hnl74)
+
+## the last twelve months, day by day
+fig_spell_strip(hnl74, sp, from = "2025-11-23", to = "2026-11-22",
+                station = "Honolulu airport")
+```
+
+Over the full record the answers spread widely (@fig-operations). How many days a year is Honolulu in a dry spell? It depends on the operation: 125 days by the window, 192 by the strict run, 247 by hysteresis, 301 by the state model and 347 by gap tolerance. All five agree on 29 percent of days. They split on 66 percent. On the remaining 5 percent, none of them finds a spell.
+
+![How dry Honolulu is depends on the operation (A), though the operations mostly agree on which years were dry (B).](figures/dry_spells/hnl_dry_spell_operations.png){#fig-operations width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-operations
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## how dry, by each operation: days a year, spells a year, mean length
+ds_summary(hnl74, sp)
+
+## where they agree: share of days, and the year-to-year correlation
+agreement <- ds_agreement(hnl74, sp)
+agreement$share
+agreement$r
+
+fig_spell_operations(hnl74, sp, station = "Honolulu")
+```
+
+Year to year, the operations mostly agree on *which* years were dry (a median correlation of 0.68) but not on *how* dry. Gap tolerance is the outlier. In a wet climate, forgiving two wet days is a sensible way to keep a spell from breaking at every shower. At the airport, where only about 46 days a year are wet, the same rule merges almost the whole year into one spell. A setting that suits one climate erases the structure of another.
+
+The five also sort themselves into our vocabulary. The strict run, gap tolerance and hysteresis all ask "is this a *spell*?" They look for a threshold and a duration. The window and the state model ask "is this a *stretch*?" They look for a regime. None of them can find a snap, because a snap is a measure of rate, and these operations measure state. That's why @fig-three-words needed a separate rule for it.
+
+This is Bridgman made visible. Where the agreement band is dark, the word "dry spell" is safe: every reasonable recipe finds it. Where the band is pale, the word covers several concepts at once, and two people using it may mean different things.
+
+## Across the street
+
+I live in a place with some of the world's steepest rainfall gradients. Looking out the window, I often see rain falling in the distance while it is dry where I am. This makes for nice rainbows. It's also a reminder that my spot near the shoreline has near desert conditions, while the heads of the nearby valleys are lush and green. An early weather lesson I learned soon after moving to Hawaiʻi was this: if it was raining and you didn't have an umbrella, you just needed to cross the street and it would be dry. Most often that was true as I walked around the university campus. Rainfall is different here. Some comes with trade-wind showers and the rest with winter storms that pass as cold fronts. The mountains cast rain shadows on their lee sides. Together, they make a mix of variation in space and variation in time. I asked myself, "Do the terms I was used to hearing in continental places apply where I live now?"
+
+My personal reference for the steep gradient is on Kauaʻi, where I often took field classes. Stretch a line from Mount Waiʻaleʻale toward Barking Sands, and you go from one extreme to the other, with both ends visible from the road up to the Kalalau Lookout. Waiʻaleʻale gets about 1,143 cm (450 inches) of rain a year. Polihale Beach, just north of Barking Sands, gets about 46 cm (18 inches). They are 26 km apart.
+
+To test the question we put the same five operations, with the same settings, on two gauges in Honolulu: the airport, at the shoreline, and Mānoa, 13 km away in a valley (@fig-across-street). Over 1983–2022 the airport averaged 422 mm of rain and 46 wet days a year. Mānoa averaged 1,610 mm and 189 wet days. On half the days the airport was dry, Mānoa was wet. When the airport was in a strict-run dry spell, Mānoa was in one on only 4 percent of those days. The strict run found 196 dry-spell days a year at the airport and 9 at Mānoa. The window found 127 and 1. All five operations agreed on 30 percent of the airport's days, and on no day at all in Mānoa.
+
+![The same five operations at two gauges 13 km apart. Crossing the valley, the dry spell nearly vanishes.](figures/dry_spells/hnl_vs_manoa_dry_spells.png){#fig-across-street width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-across-street
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the airport and Mānoa, 13 km apart
+manoa <- ghcn_daily("USC00516122")
+
+## the same five operations at both, over the years both records cover well
+cmp <- ds_compare(hnl, manoa,
+                  names = c("Airport (2 m, shoreline)", "Mānoa (73 m, valley)"),
+                  from = "1983-01-01", to = "2022-12-31")
+cmp$stats
+cmp$p_b_wet_when_a_dry
+cmp$strict_overlap
+
+fig_two_gauges(cmp, from = "2021-11-01", to = "2022-10-31")
+```
+
+So the answer to my question is "partly." The continental words fit the weather that is *shared*. In the twelve months shown, the big winter storms rained on both gauges, and the dry weeks of January and February 2022 show at both. That is large-scale weather, the kind that covers a whole region for days, and for it the word "spell" travels well. The trade-wind showers are what differ. They keep Mānoa wet while the shore stays dry, at the scale of crossing the street. For that weather, "dry spell" needs a place attached: a dry spell *where*?
+
+The receiver sets the scale here too. A 15-day minimum suits the airport. In Mānoa it almost never triggers. The same rule describes two different worlds a short drive apart.
+
+Hawaiian already has an answer. Its rains are named for places. *Hānau ka Ua*, by Collette Leimomi Akana and Kiele Gonzalez, gathers more than 200 Hawaiian rain names, each tied to the place it belongs to. The authors introduce themselves by the rains and winds of their home districts. English files rain under time: showers, spells, the rainy season. Hawaiian files it under place. Each vocabulary carries the dimension that mattered most to the people who built it.
+
+## What the words carry
+
+Snaps, spells and stretches last because each carries a hidden baseline: recent days, the climate normal, or the run itself. Turned into operations, they stop being vague and start being testable. The tests show where a word is safe and where it covers several ideas at once. They also show that the words were built for weather that is shared across a region, and that they need help where the weather changes across the street.
+
+All three words also assume we know where a period of time begins and ends. That's the subject of the next chapter.
+
+## Notes and sources {.unnumbered}
+
+- British definitions of dry spell, absolute drought and partial drought: "Definitions of a drought," *The Irish Times*; reporting of absolute and partial droughts from July 1913: Durant (2015), *Description of groundwater droughts in the UK: 1890 to 2015*, British Geological Survey Internal Report OR/15/007. The pre-1990s 0.25 mm rule and its puzzles: "Drought in the United Kingdom," Wikipedia.
+- Warm spell duration index (WSDI): IPCC AR6 Working Group I, Annex VI (climate indices).
+- P. W. Bridgman (1927), *The Logic of Modern Physics*. Macmillan.
+- Nvidia: company announcement and market coverage, November 12, 2026.
+- Honolulu airport station history: National Weather Service Honolulu, <https://www.weather.gov/hfo/history>.
+- Rain data: NOAA GHCN-Daily, Honolulu International Airport (USW00022521), Mānoa (USC00516122), and neighbors Ewa Plantation (USC00510507), Kalihi (USC00512960) and Pālolo (USC00517664). Temperature: Topeka ASOS (USW00013996).
+- Kauaʻi rainfall: Earth@Home, Paleontological Research Institution, "Climate of Hawaiʻi."
+- C. L. Akana with K. Gonzalez (2015), *Hānau ka Ua: Hawaiian Rain Names*. Kamehameha Publishing.

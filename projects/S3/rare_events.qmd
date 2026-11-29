@@ -1,0 +1,144 @@
+# Frozen Categories and Rare Events
+
+Here's a question. How should we interpret "it was a 100-year event"? I recall hearing that said about one rainfall event in particular, around 1969, when I was in Irvine, California. That, in itself, wasn't surprising. It was, indeed, a lot of rain. But I heard the same thing one week later. A 1 in 100 twice in a week? Most curious.
+
+The records from that winter explain some of it. Southern California had record or near-record floods from mid-January to late February 1969. Rain fell almost without a break from January 18 to 25, and the U.S. Geological Survey counted three major storms in the two months. The National Weather Service reported that nineteen stations had storm totals beyond the once-in-a-thousand-year storm. The storms came weeks apart, so the two pronouncements may have been more than a week apart. Either way, the question stands, and it leads to the two subjects of this chapter.
+
+The first is the frozen category: a label, such as "a 100-year flood" or "Zone 7a," that was measured once and is treated as if the world will hold still. The second is the rare event: something that happens less often than people remember. The two are related. A rare event is judged against a category, and the category is only as good as the record behind it.
+
+```{r}
+#| label: setup-rare-events
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## What "a 100-year event" means
+
+"A 100-year flood" is an official folk term. The U.S. Geological Survey defines it as the flood with a 1 percent chance of being equaled or exceeded in any year. The name sounds like a schedule, but it isn't one. Every year begins with the same 1 percent chance, whether the last big flood was a century ago or last spring. Because the name misleads, the Survey now prefers to say "annual exceedance probability."
+
+Panel A of @fig-return shows what 1 percent a year adds up to. Over a 30-year mortgage, the chance of at least one 100-year flood is 26 percent. Over an 80-year lifetime it is 55 percent, better than even. A 50-year event has an 80 percent chance in a lifetime. Even a 1,000-year event has an 8 percent chance. These numbers are why a flood-zone map affects insurance rates. A homeowner doesn't experience the return period. The homeowner experiences the 30 years of the loan.
+
+![What "a 100-year event" means: the chance of at least one event over a span of years (A), and the chance that at least one of many gauges passes its own line in a year (B).](figures/rare_events/return_periods.png){#fig-return width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-return
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## a 100-year event over a 30-year mortgage
+return_chance(T = 100, n = 30)
+
+fig_return_periods(Ts = c(10, 50, 100, 500, 1000), M_mark = c(19, 182))
+```
+
+So how can a 100-year storm come twice in one winter? There are at least four ways, and each one is a point this document has made before.
+
+First, storms in one season are not independent. The 1 percent applies to years. Within a wet winter, one storm follows another because the pattern that brought the first is still in place. That pattern is a stretch, and in the roles of Chapter 2 it is the state. The ground is saturated after the first storm, so the second makes a bigger flood from less rain.
+
+Second, each claim may be a different operation. Which gauge? Which duration: one hour, one day, three days, the season? Rain or river flow? A 100-year one-day rain and a 100-year seven-day total are different events, and a single storm can be one without being the other. This is Bridgman's point again (Chapter 2): the label means nothing until the operation is stated.
+
+Third, there are many gauges. Panel B shows the chance that at least one of many independent gauges passes its own 100-year line in a given year. With 19 gauges it is 17 percent; with 182 it is 84 percent. Somewhere, someone's 100-year line is crossed nearly every year. In 1969, nineteen stations passed their 1,000-year lines in the same two months. If gauges were independent, about one gauge in a thousand would do that in a year. Big storms cover many gauges at once, which is why the news can truthfully report a 1,000-year rain in several places at the same time.
+
+Fourth, the estimate itself moves. A return period is estimated from a record, often a short one. After a big flood, the record changes, and so does the estimate. The 100-year line drawn in 1960 is not the 100-year line drawn today.
+
+## Frozen categories
+
+For a long time we treated a location's climate as a constant. If you live in Zone 7a, you stay in 7a unless you move. With climate change we hold on to the broad category, but we're unsure of the future.
+
+The hardiness zone is a good example because we built one in Chapter 4. It is an average of the coldest night of each winter over 30 years, binned into 10 °F zones and 5 °F half zones. The U.S. Department of Agriculture redrew the map in 2023, the first update since 2012. The new map is about 2.5 °F warmer across the conterminous United States, and about half the country moved into a warmer half zone. Some of the change came from more stations and better mapping rather than climate, as the map's makers noted. But the lesson holds: a zone is a summary of a period, not a property of a place.
+
+Water engineers faced the same problem earlier and named it. In 2008 a group of hydrologists wrote in *Science* that "stationarity is dead." They defined stationarity as "the idea that natural systems fluctuate within an unchanging envelope of variability." That is exactly the envelope of Chapter 6. Flood design, water supply planning and insurance had all been built on the assumption that the envelope stays where it is. The authors argued that it no longer does, and that it should not be the default assumption for planning.
+
+What changes first when the envelope moves? Not the average, which shifts slowly. What changes first is how often a fixed line is crossed. What I believe we're seeing is a change in the frequency of extreme events. @fig-flood-days shows it at two tide gauges. The flood line at each gauge is fixed: NOAA's minor flood threshold, the same height in every year. The bars count the days each year when the water reached it.
+
+![A fixed line, crossed more often: days a year when the water reached NOAA's minor flood line at Honolulu and San Francisco, with decade averages.](figures/rare_events/flood_days.png){#fig-flood-days width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-flood-days
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## high tide flooding days a year (NOAA CO-OPS), with each gauge's flood line
+hon <- flood_days(station = "1612340", name = "Honolulu")
+sfo <- flood_days(station = "9414290", name = "San Francisco")
+
+fig_flood_days(hon, sfo, from = 1920)
+```
+
+At Honolulu the flood line is 0.30 m above mean higher high water. In the 1920s, 1930s and 1940s the water never reached it. The 1950s had one day. Then the count grew, decade by decade: 8 days in the 1960s, 14 in the 1990s, 35 in the 2000s, 46 in the 2010s. The first seven years of the 2020s have already had 98, including 46 in 2020 alone. Over the same period, sea level at the gauge has risen about 1.6 mm a year, roughly 19 cm since 1905. That is the bit of height from Chapter 6, added slowly. The highest tides of the year were once a few centimeters short of the line. Now they reach it.
+
+San Francisco shows a different pattern on the same kind of line. Its flood days come in bursts: 6 in 1983, 5 in 2005, and 6 so far in 2026. The 1982–83 and 2026 winters had strong El Niños, and both brought storms on top of a raised sea. San Francisco's sea level has risen too, about 2.0 mm a year since 1897, but its flood line sits higher above the tides. There, a crossing still takes a storm and a high tide together. At Honolulu, the tide alone is beginning to do it.
+
+The label stays the same, but its meaning has changed. "Minor flooding" at Honolulu used to be a rare event and is becoming a seasonal one. Anyone using the category without looking at the count is using a frozen category.
+
+## Rare events outrun memory
+
+Memory is another time-based thing: we forget events that happen infrequently. A 1-percent-a-year flood has a good chance of arriving within a lifetime, but most people living in its path have never seen one. By the time it comes, the last one is a story told by grandparents, if anyone tells it at all.
+
+Doak Cox, then the scientist in charge of the *Preliminary Catalog of Tsunamis Occurring in the Pacific Ocean* (1967), asked me to help him convert the paper version to digital records. I spent many evenings going through the hundreds of entries and typing the data into a structured file. My recollection is that events were rare at any one location and rare overall. But the catalog covers a long time span, starting in A.D. 173. It's an example of the Darwinian idea that a little number times a big number is always a big number. Over the long history of infrequent tsunamis, there have been a lot of events.
+
+The catalog's first entry is a tsunami in the Po Hai (the Bohai Sea) near Shantung, China, sometime between June 28 and July 27, A.D. 173. @fig-tsunamis shows the same idea with the modern successor to that catalog, NOAA's Global Historical Tsunami Database. Since 1800 the database lists 1,013 probable or definite tsunamis from Pacific sources, about 4.5 a year. Of those, 153 were recorded in Hawaiʻi, about one every year and a half. Nine are recorded with deaths in Hawaiʻi, about one every 25 years. Two of the nine were local, from earthquakes on Hawaiʻi Island in 1868 and 1975. Six crossed the ocean from Chile, Kamchatka and the Aleutians. The deadliest by far were 1946, from the Aleutians, and 1960, from Chile. The ninth, from British Columbia in 2012, is a different kind of entry. The waves did little harm, but more than 100,000 people were evacuated, and one person died in a car crash on Oʻahu during the evacuation.
+
+![A little number times a big number: Pacific tsunamis since 1800 by source region, marked where they were recorded in Hawaiʻi and where they killed people there (A); the running counts (B).](figures/rare_events/tsunamis.png){#fig-tsunamis width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-tsunamis
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Pacific tsunamis since 1800 (NOAA NCEI), and their run-ups and deaths in Hawai'i
+ts <- tsunami_events(from = 1800, to = 2026)
+
+fig_tsunamis(ts, from = 1800)
+```
+
+One deadly tsunami every 25 years, for the islands as a whole, is about three in a lifetime. For any one bay, it is far fewer. That is the gap between a frequency and an experience. The statewide record is long enough to show the pattern. A single community's memory usually isn't.
+
+When Nancy and I visit Laupāhoehoe, a sparsely settled area north of Hilo, different memories surface. For me, it was where I first joined the staff of a Peace Corps training project. It's a positive memory, since this was my first "professional" job. For Nancy, the place holds a different memory. A relative of hers was lost here to the tsunami of 1946. Most times we're in the area, we go out to Laupāhoehoe Point to visit the memorial to the event and the lives lost. There aren't many places where this has happened in Hawaiʻi's recorded history. That is not so for other places across the Pacific.
+
+The tsunami of April 1, 1946, came from an earthquake in the Aleutian Islands and reached Hilo about five hours later. It killed 159 people in the islands, the deadliest natural disaster in modern Hawaiʻi. Twenty-four of them died at Laupāhoehoe, where the school and the teachers' cottages stood on the point. The memorial lists the names with their ages. Five were teachers, the only adults on the list. Sixteen were students, from 10 to 17, and three were small children, the youngest three months old. The disaster led directly to the Pacific tsunami warning system. The warning system is itself a way of not relying on memory.
+
+## External memories
+
+If people forget, something else has to remember. We'll call these external memories: records kept outside any one person's head that carry a rare event across the years between occurrences.
+
+Some are living. A colleague from Texas, Mike Huddleston, has family on Kauaʻi, and they were hit hard by Hurricane Iniki in 1992. Like so many families, they had lost power, and generators had sold out everywhere in the islands. Mike flew in with a generator he brought from Texas, and I went with him to Kauaʻi. We were there toward the end of the first week after the hurricane passed over the island. Mike and I knew a lot of special places where we'd taken students on field trips, and we revisited many of them to see the aftermath of the storm. The tall pines had been stripped of their branches in so many areas. Even now, well after that 1992 event, I can see the pattern in the branches of the older trees. It's a historical reminder stored in the vegetation.
+
+The trees are recorders, like the tree rings of Chapter 5: a snap written into a structure that lasts for decades. Others are built. The memorial at Laupāhoehoe Point carries the names and ages of the dead (@fig-memorial).
+
+![The memorial at Laupāhoehoe Point to those who lost their lives in the tsunami of April 1, 1946. Photo: K. W. Bridges.](photos/Laupahoehoe_memorial.jpg){#fig-memorial width=75% fig-align="center"}
+
+In Japan, stone tablets along the coast carry warnings from earlier tsunamis. The best known stands above the village of Aneyoshi, which was devastated by tsunamis in 1896 and 1933. It reads, in part, "Remember the calamity of the great tsunamis. Do not build any homes below this point." The villagers obeyed. In 2011, the tsunami stopped about 300 feet below the stone, and the village was spared.
+
+Some external memories are maps. One of my favorite diagrams is the map of hurricanes that have approached Hawaiʻi. It collapses decades of rare storms into one picture, so the pattern is visible even though few people remember more than one or two of the storms. The hurricane figure in Chapter 6 is a version of that map. The envelope's record-year lines do the same thing in time. And some external memories carry a price. A flood-zone map sets an insurance rate, and the rate is a reminder that arrives every year, between floods, in the mail.
+
+An external memory has the same weakness as a category: it can freeze. A memorial records where the last tsunami reached, not where the next one will. A flood-zone map drawn from an old record shows an old envelope. The useful external memories are the ones that can be redrawn.
+
+## Waking up
+
+It seems we need significant events, like the Los Angeles fires of January 2025, to wake up the population, and then it might be too late. Is there a theme here?
+
+There is, and political scientists have studied it. Thomas Birkland called these events *focusing events*: sudden, rare, harmful events that draw attention all at once and open a window for policy change. The pattern matches the three roles of this document. A slow change, such as fuel building up, sea level rising, or a population declining, is the stretch that sets the state. A dry spell or a storm sequence is the load. The disaster is the snap. Public attention usually responds only to the snap, long after the stretch has done its work. Chapter 8 showed the same pattern in drought: concern while it lasts, then apathy when the rain returns.
+
+Some changes never produce a snap at all. Russia sold Alaska to the United States in 1867 for $7.2 million. Among the reasons, historians count the decline of the sea otter fur trade. Decades of hunting had decimated the otters, and the colony was no longer profitable. Defense costs and the expense of the Crimean War did the rest. Nobody woke up to the loss of the otters; it happened a little each year. The sale was the visible event. The slow wearing away of an economic base, here and in fisheries and forests elsewhere, is a strong theme in conservation. It's a stretch, and stretches are hard to see from either end of the time scale.
+
+## Keeping the categories honest
+
+Categories are not the problem. People need them to act: a zone to choose a plant, a flood line to set a building height, a return period to price a policy. The problem is a category that stops being checked. The remedy is simple to state. Say which years the category came from, redraw it on a schedule, and count how often its lines are crossed. Every figure in this chapter does that with data anyone can download, and the code behind each one can be rerun next year, when the counts have changed. A category that is recomputed regularly stays useful. One that isn't becomes a frozen category.
+
+## Notes and sources {.unnumbered}
+
+- Southern California, January–February 1969: USGS Circular 601-B and Waananen (1969, USGS open-file report); NWS, "Significant California Floods" (nineteen stations beyond the 1,000-year storm).
+- The 100-year flood: USGS Water Science School (1-percent annual exceedance probability; adopted for the National Flood Insurance Program; "annual exceedance probability" preferred to "recurrence interval").
+- Hardiness zones: USDA Agricultural Research Service, "USDA Unveils Updated Plant Hardiness Zone Map" (November 15, 2023); C. Daly, PRISM Climate Group, Oregon State University (2023 map about 2.5 °F warmer than 2012; about half the country in a warmer half zone; some changes from more stations and better mapping).
+- P. C. D. Milly, J. Betancourt, M. Falkenmark, R. M. Hirsch, Z. W. Kundzewicz, D. P. Lettenmaier and R. J. Stouffer (2008), "Stationarity is dead: Whither water management?" *Science* 319:573–574.
+- High tide flooding: NOAA CO-OPS derived product API, annual (calendar-year) high tide flooding counts at the NOAA minor flood threshold; station flood levels and datums; sea level trends (Honolulu 1612340 since 1905; San Francisco 9414290 since 1897).
+- Tsunamis: NOAA NCEI/WDS Global Historical Tsunami Database, events of validity 3–4 from Pacific source regions and run-ups in Hawaiʻi (deaths as recorded there; the database lists 158 deaths in Hawaiʻi for 1946, against the usual figure of 159). K. Iida, D. C. Cox and G. Pararas-Carayannis (1967), *Preliminary Catalog of Tsunamis Occurring in the Pacific Ocean*, Hawaii Institute of Geophysics, HIG-67-10.
+- 2012: the death in Hawaiʻi recorded for the Haida Gwaii tsunami was a car crash on Oʻahu during the evacuation of more than 100,000 people (summary of NOAA reports in Wikipedia, "2012 Haida Gwaii earthquake"). First catalog entry: Iida et al. (1967), first data page.
+- Laupāhoehoe, 1946: the memorial at Laupāhoehoe Point (names and ages; photo K. W. Bridges); University of Hawaiʻi dissertation, *An Oral History of the April 1, 1946 Tsunami at Laupāhoehoe* (159 deaths in the islands, 24 at Laupāhoehoe); *Hawaii Tribune-Herald* (2019) on the memorial; *Earth* magazine (2016) on the warning system.
+- Tsunami stones: *Smithsonian* (2015), NBC News / *New York Times* (2011) on Aneyoshi.
+- T. A. Birkland (1997), *After Disaster: Agenda Setting, Public Policy, and Focusing Events*, Georgetown University Press.
+- Alaska and the sea otters: Library of Congress, *Meeting of Frontiers*, "The Alaska Purchase"; *Britannica*, "Why Russia gave up Alaska."

@@ -1,0 +1,56 @@
+project:
+  type: book
+  output-dir: _output
+  resources:
+    - "figures/**/*.mp4"
+
+book:
+  title: "Spells, Stretches and Snaps"
+  subtitle: "Reading the scale between weather and climate"
+  author:
+    - "K. W. Bridges"
+    - "Claude (Anthropic)"
+  date: today
+  # cover-image: S3_cover_art_text.png   (cover not yet made)
+  chapters:
+    - index.qmd
+    - prologue.qmd
+    - part: "The Missing Middle"
+      chapters:
+        - two_ends.qmd
+        - snaps.qmd
+        - event_time.qmd
+    - part: "Reading the Middle"
+      chapters:
+        - accumulation.qmd
+        - living_calendar.qmd
+        - envelope.qmd
+        - moving_landscape.qmd
+    - part: "Living with the Middle"
+      chapters:
+        - forward_backward.qmd
+        - friction.qmd
+        - rare_events.qmd
+    - closing.qmd
+  appendices:
+    - appendix.qmd
+    - moving_pictures.qmd
+  # navbar:
+  #   logo: S3_logo_art.png   (logo not yet made)
+
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+    embed-resources: false
+
+editor: visual
+
+toc: true
+number-sections: true
+number-depth: 2
+
+execute:
+  warning: false
+  error: false
+  message: false

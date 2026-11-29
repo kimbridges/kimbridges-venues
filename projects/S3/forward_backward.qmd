@@ -1,0 +1,132 @@
+# Forward and Backward
+
+I don't think you can forget the sight of a burning forest, especially if you are close enough to take in the immense breadth of the flames as they stretch over the hills and through the valleys. I was quite young and living in Southern California. I didn't really understand what was happening, but it left me with a strong visual memory. At night the whole scene was reduced to a thin, wavy, bright-red line that clung to the topographic contours. I can still see that line in my mind. It still fills me with fear.
+
+That fear is a memory carried forward. It is one of the ways people look ahead across the middle of the time scale: what happened before shapes what we expect, and what we prepare for. The other direction runs backward. Once a season is over, people judge it: was it a good year, a dry one, a vintage worth keeping?
+
+It is important to look both directions. Forward, a water manager asks whether to call for conservation before anyone knows how the wet season will turn out. Backward, a vintner, an insurer or an ecologist judges what the season was. The two directions form a loop: this year's backward judgment becomes part of the record behind next year's forward call. And almost nobody reports this scale to the public. The news gives the weather; assessments give the climate. The season in between is left to the people who must act on it.
+
+This chapter follows both directions. Fire and water look forward. Wine looks backward. One figure in the chapter does both, because it makes a forecast now and judges it later.
+
+```{r}
+#| label: setup-forward-backward
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## Looking forward: fire
+
+Fire managers are professional forward-lookers, and their tools are built on accumulation. One of the oldest is the Keetch-Byram Drought Index, which the U.S. Forest Service uses to assess fire risk. It represents the cumulative moisture deficiency in the deep duff and upper soil layers, the net effect of evaporation and rainfall over weeks and months. The index runs from 0, no deficiency, to 800, the driest possible. Every point on the scale is the amount of net rain, in hundredths of an inch, needed to bring the soil back to field capacity.
+
+One detail matters for this chapter. The index drops only when a day's rain exceeds 0.20 inch. A light shower doesn't count at all. The index is a stretch measured honestly: it remembers the deficit until enough rain arrives to repay it. People, as we'll see, are not so careful.
+
+The forest burns when the middle of the time scale allows it. Chapter 4 showed the process as accumulation: fuel builds up after each fire, a dry spell loads it, and a lightning strike or a spark is the snap that sets it off. The fire manager's job is to read the stretch and the spell before the snap arrives.
+
+## Looking forward: a call made before the season
+
+Water managers look forward too, and in Hawaiʻi this winter gives them a strong signal. The tropical Pacific is in a very strong El Niño: the Oceanic Niño Index for August–October 2026 was +2.46 °C. El Niño winters tend to be dry in Hawaiʻi. A forecast for this wet season can be made now, months before anyone knows the outcome.
+
+So we made one. @fig-live is built to be run again. The figure redraws whenever its code is rerun, with whatever rain has fallen since. But the call itself was written to a file on November 27, 2026, and is never recomputed. In May the record will judge it.
+
+![The wet season so far at Honolulu airport (A), the basis for the call (B), and the loop of a frozen forward call and its later judgment (C).](figures/drought_live/hnl_live_wy2027.png){#fig-live width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-live
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Honolulu airport wet-season rain since 1974-75, and the Oceanic Nino Index
+L <- live_get(refresh = TRUE)
+
+## every wet season (October-April): its rain and its El Nino class
+seasons <- live_season(L)
+
+## the forward call: made once (November 27, 2026), then only read back
+call <- live_call(L, seasons, yr = 2027, file = "forward_call_wy2027.rds")
+
+fig_live(L, seasons, call, yr = 2027)
+```
+
+The basis for the call is in panel B. Since 1974–75, 13 of the 18 El Niño wet seasons at Honolulu airport ended below the median, and 4 of the 5 strong ones did. Of the other 34 wet seasons, only 13 did. The call: a dry wet season is favored, about 3 chances in 4.
+
+Panel A shows the season so far against all the others. Through November 22 the airport had 57 mm, right at the typical amount for the date. That doesn't argue against the call. The El Niño seasons track the typical year until New Year, then fall behind from January through April. Even the one strong El Niño exception, 1982–83, owes much of its wetness to a single storm on October 27, 1982, which dropped 75 mm, a quarter of a typical season. A snap beat the load.
+
+What I like best about this figure is the rerun. It reinforces almost everything in this book. Looking at the middle of the time scale helps us understand the current situation, and here that is done by both the graphic and the code. The odds favor a dry season; they don't promise one. Either way the result teaches. If the call is right, the load did its work. If it's wrong, we learn again that odds are not outcomes.
+
+## When the rain returns
+
+Droughts have a cultural shape as well as a hydrological one. Don Wilhite, founding director of the National Drought Mitigation Center at the University of Nebraska, called it the *hydro-illogical cycle*. Drought brings awareness, then concern, then panic. Then it rains, and apathy returns, until the next drought. People judge a long deficit by a single wet day: a stretch by a snap.
+
+@fig-apathy measures the cycle at Honolulu airport. A drought here is a run of at least 90 days with the past twelve months' rain below 70 percent of the median. For each one we mark three days: the low point, the first day after it with an inch of rain or more, and the day the twelve-month total climbs back to the median. The first inch is when worry ends. The return to the median is when the deficit actually ends. The time between them is the *apathy gap*.
+
+![The hydro-illogical cycle measured at Honolulu airport, 1975–2026: eight droughts (A), a close-up of 1998–2002 (B), the cycle (C) and each drought's apathy gap (D).](figures/hydro_illogical/hydro_illogical.png){#fig-apathy width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-apathy
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Honolulu airport: rain over the past twelve months, as a percent of the median
+hnl <- ghcn_daily("USW00022521")
+twelve <- running_rain(hnl, from = "1974-10-01")
+
+## drought episodes and their apathy gaps
+episodes <- drought_episodes(twelve, thr = 70, min_days = 90, heavy = 25.4)
+episodes[, c("start", "low_pct", "first_inch", "back", "gap")]
+
+fig_apathy_gap(twelve, episodes)
+```
+
+Short droughts end almost as soon as the rain returns: 8 days in 2010, a month in 2003 and 2025. Long ones do not. The 1998–2002 drought bottomed out in November 1998 at 22 percent of the median. The first inch of rain came in October 1999. The twelve-month total didn't get back to the median until May 2002. Four days of an inch or more fell during those two and a half years, and the deficit stayed. The worst droughts have the longest gaps, so apathy is most wrong exactly when it matters most.
+
+The fire index above doesn't make this mistake. It ignores light rain and remembers the deficit. Giving a culture thinking tools like that has been one of our goals. A named cycle, a measured gap, a figure anyone can redraw for their own town: these are ways of seeing a stretch that a single wet day hides.
+
+## Looking backward: the vintage
+
+Traditionally, a vintage is a summary of the weather for a season. The grapes in a vineyard are genetically identical, a variety, and each plant growing in the same environment responds the same way as all the others. That shared response gives the wine its character and sums up the key weather events of the season. A characteristic vintage may be shared across many vineyards in a region. People remember special vintages, and pay a premium for them. It's a strong example of the middle time scale.
+
+The wine world has three answers to the year, and I've seen all three. In Bordeaux, where I arrived in October 2019 just as the harvest finished, the answer is to *celebrate* the year. The vintage names the wine, and some châteaux mark each one with an artist's label. The year is the product. At the Hendry Ranch in Napa, the answer is to *hedge* it. As George Hendry put it, a year might be hot or cold, wet or dry; each year is different, and you can't predict people's preferences or the weather. So the ranch plants many varieties and spreads its bets. At Palmaz, also in Napa, the answer is to *erase* the year. Aerial imagery guides the irrigation, a database tracks every block and barrel, and blending smooths out the effects of a wet or dry, hot or cold year. The aim is a consistent wine, year after year. All three are responses to the same fact: each year is different.
+
+Judging a vintage is a backward look, and it can be done by taste. In 1972 a friend poured me a glass of wine in his kitchen and brought it out without telling me what it was. To me it was just wine, until I took a sip. I remember that wine so well that I would likely recognize it if I were given another glass, though that isn't likely; a bottle cost hundreds of dollars even then. My friend had a remarkable palate, likely at the level of a Master Sommelier, and he was testing me. I'm not sure I passed. Taking the label away made the judgment rest on the wine.
+
+The market makes the same judgment with money. The economist Orley Ashenfelter and his colleagues showed in 1995 that the quality of red Bordeaux vintages, as judged by the prices of the mature wines, can be predicted from the weather of the growing season. They also noted, dryly, that proprietors commonly claim that every vintage is a good one, whatever the weather.
+
+Petrus, in Pomerol, makes the point with its own numbers. The fine-wine exchange Liv-ex sorts Petrus vintages into "on" and "off" years by what buyers pay. @fig-vintage shows the market prices of the 2008–2023 vintages beside the weather of each growing season at Bordeaux-Mérignac.
+
+![Petrus 'on' and 'off' vintages by market price (A), the weather of each vintage (B, C), and how to read them (D).](figures/vintage/petrus_vintage.png){#fig-vintage width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-vintage
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Petrus market prices by vintage (Liv-ex; a dataset in spellr)
+petrus_livex
+
+## the weather of each vintage at Bordeaux-Merignac, after Ashenfelter:
+## growing-season temperature, harvest rain, winter rain
+bordeaux <- ghcn_daily("FR000007510")
+weather <- vintage_weather(bordeaux)
+
+fig_vintage(petrus_livex, weather, cut = 3500)
+```
+
+The prices fall into two bands with a gap between them: no vintage sold for between €3,050 and €3,598 a bottle. The upper band holds every vintage Liv-ex itself named "on" in these years (2009, 2010, 2015 and 2016) plus 2018, 2020, 2022 and 2023. That split is an operational definition of a good year, made by the people paying for it. The weather offers a possible explanation. Seven of the eight "on" vintages had a growing season warmer than the 1991–2020 median, against four of the eight "off" vintages, and the "on" vintages had less rain at harvest on average. The exceptions are instructive: 2020 was "on" despite a wet harvest, and 2011 was "off" despite a warm season. Sixteen vintages, one estate and one weather station are not proof. The point is the scale. A vintage is one growing season, a stretch, judged long afterward, by palates and by prices.
+
+## The loop
+
+Forward and backward are not two separate activities. They are one loop seen from two sides. In May, the live figure's backward box will fill in, and the season it judges will join the record behind the next forward call. The vintages judged by today's prices become the history that growers, buyers and sellers lean on when the next harvest comes in. A drought's apathy gap, once measured, is a warning for the next drought.
+
+All of this happens at the middle of the time scale, the stretch of weeks to seasons that the nightly forecast is too short to see and the climate average too long to notice. It's where people actually decide things: whether to conserve water, how much fire risk to accept, which wine to buy. It's also where memory lives. A red line of fire on a hillside, seen once by a child, is still doing its work decades later.
+
+## Notes and sources {.unnumbered}
+
+- Keetch-Byram Drought Index: U.S. Forest Service Wildland Fire Assessment System, described at drought.gov; Texas A&M Forest Service KBDI fact sheet (net rainfall above 0.20 inch).
+- The forward call: frozen in `forward_call_wy2027.rds`, November 27, 2026. Rain: NOAA GHCN-Daily, Honolulu International Airport (USW00022521). Oceanic Niño Index: NOAA Climate Prediction Center.
+- The hydro-illogical cycle: D. A. Wilhite, National Drought Mitigation Center, University of Nebraska–Lincoln (for example, Wilhite 2014, "Changing the paradigm for drought management: Can we break the hydro-illogical cycle?" *Water Resources Impact*).
+- Wine stories: K. W. Bridges, *Finding Fine Wine* (Napa, 2018) and *Bordeaux* (2020), kimbridges-stories.
+- O. Ashenfelter, D. Ashmore and R. Lalonde (1995), "Bordeaux wine vintage quality and the weather," *Chance* 8(4):7–14.
+- Petrus prices: Liv-ex, Petrus brand sheet (April 2025) and Petrus profile (on-vintages); dataset `petrus_livex` in spellr. Weather: NOAA GHCN-Daily, Bordeaux-Mérignac (FR000007510).

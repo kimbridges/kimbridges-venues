@@ -1,0 +1,169 @@
+# This Year Against the Envelope
+
+Climate sits at one end of the time scale: an average of temperature and rain over many years. The nightly weather report sits at the other: hourly temperatures and the chance of rain over the next few days, mostly predictions. The scales in between are ones most people never meet. That middle is the realm of the ecologist, and the question I keep coming back to lives there. What is this year's rain like compared with the years before it, with the wettest and driest years marking the boundaries? Answering that question gives the context, and the variability, that reports from the two ends leave out.
+
+For a long time the answer was a diagram in my head and nowhere else. This chapter puts it on paper. It's a simple idea: draw this year's trace over an envelope made from the past years. Then it adds two things that make the envelope useful. The first is a set of words. People already have everyday words for the odds, and the envelope shows what those words mean. The second is the threshold. Some of the most important lines on the chart are not percentiles at all. They are the levels where water goes over a wall or into a street.
+
+```{r}
+#| label: setup-envelope
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## An envelope from a river
+
+The clearest everyday example we know of comes from a neighboring subject. The Mekong River Commission monitors water levels along the lower Mekong and posts two kinds of display for each station. One is a schematic cross-section of the river with the current water level drawn in. The other is the season's hydrograph, plotted against the long-term average and the highest and lowest levels on record. The Commission's weekly reports use the same reference lines in words. In July 2019, for example, it reported the river at Kratie, Cambodia, at 9.31 m, about 5.40 m below its long-term average for 1961–2018 but still 0.16 m above the lowest level ever recorded there.
+
+That sentence is the whole method. It gives one number for now and places it against three numbers from the past: the average and the two extremes. It doesn't need a model or a forecast. It needs a record long enough to show how far the river normally ranges, and a willingness to put this year inside that range.
+
+## Honolulu's rain against the envelope
+
+@fig-envelope applies the method to rain at Honolulu airport. The year is the water year, October through September, because its boundary sits in the dry-season trough (Chapter 3). For each day of the year we take the running total of rain since October 1 in each of the 51 past water years, 1975 through 2025, all from the same observing site. The shaded bands are the quantiles of those 51 totals, day by day. The bold red line is water year 2025–26. The dotted line is the new water year, 2026–27, so far.
+
+![This year against the envelope: rain at Honolulu airport, water year 2025–26 (A), and the same words applied to single days (B).](figures/envelope/hnl_envelope_wy2026.png){#fig-envelope width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-envelope
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Honolulu airport daily rain, arranged by water year (October-September)
+hnl <- ghcn_daily("USW00022521")
+x <- envelope_prep(hnl, start = "1974-10-01")
+
+## the bands, the single-day levels, this year's total and rank
+B <- envelope_bands(x, ref = 1975:2025, yr = 2026)
+B$total; B$rank
+
+fig_envelope(x, ref = 1975:2025, yr = 2026)
+```
+
+The year ended with 727 mm, the 5th wettest of 52. That puts it in the band labeled "unusually wet." But the label was decided late, and quickly. The year started dry. From late November to mid-December it ran below the 10th percentile, in the "unusually dry" band. Then a few December storms brought it back to "about average," where it stayed for nearly three months. On March 11 a storm sequence began. In ten days it dropped 328 mm on the airport, 45 percent of the year's rain, including 140 mm on March 13 alone. By March 13 the year had moved into "wetter than usual," and by April 7 it was "unusually wet." It stayed there through the long dry summer, because a running total can only go up.
+
+So one storm sequence relabeled a whole year. A summary that reports only the total would call 2025–26 a wet year at Honolulu, and it was. The envelope shows how it got there: nine months that looked ordinary or dry, and ten days in March that did not.
+
+Panel B uses the same idea for single days. Each past year has a wettest day. In a typical year the wettest day brings 73 mm; we call a day that wet "heavy." One year in ten, the wettest day reaches 137 mm; we call that "intense." The wettest day in the 51 years was 201 mm, in 2022. The March 13 storm, at 140 mm, was just over the "intense" line. Nothing else in the year came close.
+
+The dotted line in panel A is the start of the next water year. Through November 22 it had collected 56 mm, against a median of 58 mm for the date: about average so far. Chapter 8 makes a forecast for this season and freezes it; the envelope is where that forecast will be judged.
+
+## What an intense day looks like
+
+A 1-in-10-year day is a statistic. Here is what it looked like on the ground.
+
+Nancy and I were staying near Volcano Village on the island of Hawaiʻi when that storm sequence arrived. The rain came. The wind blew. A huge tree fell in the front yard of the place we were staying, almost crushing our rental car, which was, fortunately, protected by the carport. We lost power for several days. The photo in @fig-volcano is from the next morning, March 14, 2026.
+
+![The morning after: a tree down in the front yard near Volcano Village, March 14, 2026, during the storm sequence that relabeled Honolulu's year. Photo: K. W. Bridges.](photos/Tree_down_in_Volcano.jpg){#fig-volcano width=85% fig-align="center"}
+
+The gauge and the photo are on different islands, about 350 km apart. The 140 mm was measured at Honolulu airport; the tree fell at Volcano. Weather systems are bigger than islands, and this one hit both. But the place matters, as it did in Chapter 2. The envelope describes one gauge. Nobody at Volcano experienced the airport's rain total. They experienced the wind.
+
+## The folk words for the odds
+
+Snap, spell and stretch are folk words for duration. There is a second set of everyday words, and they describe probability. As I put it while we were building @fig-envelope: preparation is an evaluation of the odds. When you hear words like "average," "intense," and "historic" for the weather, you're getting the folk terms for the odds.
+
+Like the duration words, these words are used without stating their operations. "Unusually wet" compared with what? "Record" since when? @fig-envelope gives each word an operation, in the spirit of Bridgman (Chapter 2). @tbl-folk collects them.
+
+| Folk word | The operation in @fig-envelope | The odds |
+|---|---|---|
+| about average | between the 25th and 75th percentiles of the past years, on the same date | half of all years |
+| drier than usual, wetter than usual | between the 10th and 25th percentiles, or the 75th and 90th | about 1 year in 7, each |
+| unusually dry, unusually wet | beyond the 10th or 90th percentile, inside the range of the record | 1 year in 10, each |
+| record dry, record wet | beyond every year on file | fewer than 1 in 51; depends on the length of the record |
+| heavy (one day) | as wet as the median of each year's wettest day | in half of all years, some day is this wet |
+| intense (one day) | as wet as the 90th percentile of each year's wettest day | 1 year in 10 |
+| historic | none; usually "beyond living memory" | unstated |
+
+: The folk words for the odds, with the operations behind them in @fig-envelope. {#tbl-folk}
+
+Two of these words deserve a warning. "Record" changes meaning with the length of the record. At Honolulu airport, with 51 years on one site, a record is roughly a 1-in-50 event. At a station with 15 years it is roughly 1 in 15. The same word carries very different odds. "Historic" has no operation at all. It usually means beyond anyone's memory, which is a short record of a different kind. Chapter 10 takes up rare events and how memory measures them.
+
+## A loaded season: El Niño and hurricanes
+
+This year is what the news calls a Super El Niño. For the Pacific where I live, that means more cyclone activity. In May, NOAA gave the central Pacific a 70 percent chance of an above-normal hurricane season. This year, we did more than pay lip service to disaster preparations. We figured out what food and water we'd actually need to get through several weeks, and then we bought it. That's a big step for someone living in an apartment. Storage is a real cost, and we scrambled to find places to put our emergency goods. We also spent time watching storms that were still far away, and checking hurricane tracks against historical patterns became a frequent activity. Now the hurricane season has just ended. Just yesterday we put away the last of our large water containers, and we're beginning to eat the emergency food so we can reclaim the space. This was the first year we did all of this.
+
+We prepared because of a state, not a storm. El Niño sets up the season before any storm forms. It changes the odds. @fig-hurricanes shows how much. It compares hurricane tracks near Hawaiʻi in the 14 El Niño seasons since 1971 with the other 41, and then puts 2026 against both.
+
+![Hurricane tracks near Hawaiʻi: other seasons (A) and El Niño seasons (B), 1971–2025; 2026 (C); and the number of storms within 500 km of the islands, season by season (D).](figures/envelope/hawaii_hurricanes.png){#fig-hurricanes width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-hurricanes
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## eastern and central Pacific tracks (NOAA IBTrACS) and El Nino seasons (CPC)
+D <- hurricane_tracks(season_now = 2026)
+
+## storms within 500 km of the islands, season by season
+S <- hurricane_seasons(D, y0 = 1971, y1 = 2025, now = 2026, radius = 500)
+S$means; S$p
+
+fig_hurricanes(D)
+```
+
+On average, El Niño seasons brought 1.8 storms within 500 km of the islands, against 1.4 in other seasons. They brought 0.50 storms a season at hurricane strength, against 0.34. Those differences are in the direction everyone expects, but they are small next to the spread from season to season. Thirteen seasons had no storm near the islands at all. The busiest El Niño season, 2015, had 7. A season without El Niño, 2016, had 6. The difference in means is not statistically significant (p = 0.65).
+
+The clearest El Niño signal in the record is where the storms come from. The El Niño storms that reached the islands were first tracked farther south, at a median latitude of 10.8° N against 12.3° N for the others (p = 0.001). They start in warmer water and have a longer path to Hawaiʻi.
+
+And then there are the two storms Hawaiʻi remembers. Iwa, in 1982, came in an El Niño season. Iniki, in 1992, the most destructive hurricane in Hawaiʻi's recorded history, came in a season without one. El Niño is a load, not a trigger. It raises the odds of a busy season, but a quiet El Niño season and a deadly ordinary season both happen.
+
+2026 was not quiet. Five storms came within 500 km of the islands, and three of them, Lala, Lowell and Nolo, were at hurricane strength when they did. Only 2018 matched that count of hurricanes since 1971. Against panel D's envelope, 2026 lands near the top but not beyond it. That's the folk-word test again: "very busy," not "record."
+
+How strong is this El Niño? That depends on the operation, too. On the Oceanic Niño Index, the August–October value was +2.46 °C, close to the top of the record. Since February 2026, though, NOAA's Climate Prediction Center has used a different index, the Relative Oceanic Niño Index, which measures the Niño-3.4 region against the whole tropical ocean. On that index, 2026 through October was +1.97, below the big events of 1982–83, 1997–98 and 2015–16. "Super El Niño," a phrase heard often this year, is not a NOAA term. The size of the El Niño depends on which index you use.
+
+## A bit of height: thresholds
+
+On November 25, waves were battering the West Coast. Tides, El Niño and the weather were working together for record wave impacts. It looked as though there was just a bit of height added to the usual pattern that was making the difference. How do you show that? It's sort of the inverse of using log values to keep high peaks from dominating a chart. Now we needed to show that a small addition to the usual pattern has a large impact.
+
+The key is the threshold. Damage doesn't scale with the water level. It begins at a line, such as the top of a seawall or the level at which water backs up into the streets, and what matters is the part above the line. @fig-tides shows a week at the San Francisco tide gauge, one of the oldest tide gauges in the world, recording since 1854. Panel A is the predicted tide and the observed water, measured from mean higher high water, the average of each day's higher high tide. The red dashed line is the National Weather Service's minor flood level, 0.37 m. The solid line is NOAA's own minor flood threshold, 0.57 m. The dotted line is the station's record, 0.86 m, set on January 27, 1983, during the 1982–83 El Niño.
+
+![A small addition, a large impact: the San Francisco tide gauge, November 18–25, 2026. Predicted tide and observed water against the flood lines (A); the addition (B); hours above each flood line as height is added to the predicted tide (C).](figures/envelope/sf_tide_threshold.png){#fig-tides width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-tides
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## six-minute water levels, predicted tide and flood levels (NOAA CO-OPS)
+sf <- tide_get(station = "9414290", begin = "20261118", end = "20261125")
+
+## hours above each flood line as height is added to the predicted tide
+tide_hours(sf)[1, ]
+
+fig_tide_threshold(sf, place = "San Francisco")
+```
+
+The predicted tide alone, the pattern the astronomy guarantees, peaked at 0.36 m during the week. It never touched the National Weather Service line. The observed water ran above the prediction every hour of the week, by a median of 0.35 m (panel B). That's the bit of height: a raised sea level from El Niño, plus storm surge, wind and runoff. It is about an eighth of the week's tidal range. With it, the water spent 14.6 hours above the National Weather Service line and 6.0 hours above NOAA's. The peak, 0.73 m, came at 10:06 a.m. on Tuesday, November 24, with the highest tides of the week.
+
+Panel C is the inverse of the log scale I was looking for. It takes the predicted week and raises it, a centimeter at a time, and counts the hours above each line. Nothing happens until the tips of the highest tides reach the line. After that, the hours climb steeply. A 35-centimeter addition, which would barely show on a chart of the full tide, is the difference between a normal week and street flooding.
+
+The three words fit together here. El Niño raises the sea for months; that's a stretch, and it is the state. A sequence of storms adds surge and swell; that's a spell, the load. The highest tides of the month, arriving at the peak, are the snap, the trigger. None of them alone would have flooded the streets.
+
+One caveat matters. A tide gauge measures still water inside a protected well. Waves breaking on the shore run up well above it. The hours in panel C are a lower bound on what the coast experienced.
+
+## Floods: resource and hazard
+
+Coasts have tides. Inland, rivers are the analog, and a river's flood line is a threshold just like the tide gauge's. But a threshold has no meaning by itself. Our society sees floods as bad. Earlier societies depended on the annual floods, and many still do. On a trip to Siem Reap, near the temples of Angkor, one question kept coming back, and it went into my story *Wandering in Angkor*: why are traditional Cambodian houses on stilts? A short-term visitor isn't likely to see the flood. The local residents know it will come. It has long been a key to how their system works. Around the world, river floods have brought water and nutrients to floodplains and deltas.
+
+The Mekong shows both meanings at once. In the dry season, the Tonle Sap Lake in Cambodia drains into the Mekong through the Tonle Sap River. When the monsoon raises the Mekong, usually by July, the river reverses and the Mekong pushes water back up into the lake. The lake grows to about five times its dry-season area. The flood carries fish eggs and larvae into the lake, and it supports the largest freshwater fishery in the world, about 500,000 tons a year. Angkor was built just north of the lake. For the people who live around it, the danger is a flood that comes late or comes small. In 2019 the reversal didn't come until the end of August. Studies of the reverse flow found that it fell by more than half between the 1960s and the 2010s.
+
+The same line on the same gauge can be a hazard for one society and a resource for another. The value is not in the water. It's in the category we draw around it.
+
+Some of these events are fairly periodic, like the annual flood, and a society can learn them and build around them. Others, like tsunami inundations, are aperiodic and come on very long time scales. A society learns a periodic threshold. It tends to forget an aperiodic one between events. That difference is the subject of Chapter 10.
+
+## The envelope as a habit
+
+Every figure in this chapter makes the same move. It puts now inside the range of the past, and it marks the lines that matter. The Mekong River Commission does this for a river every week. A rain gauge, a hurricane season and a tide gauge can all be read the same way. The code behind each figure takes any record of the right kind, so the envelope can be redrawn tomorrow, or for another place. Drawn often enough, it becomes the supplement the nightly weather report is missing: not what will happen in the next few days, and not what the climate is, but where this year stands.
+
+## Notes and sources {.unnumbered}
+
+- Mekong River Commission displays: archived station pages ("Observed discharge in comparison with historical data"; "Schematic cross section with actual water level"), mrcmekong.org. Kratie, July 2019: MRC statement reported by *Cambodianess* (July 18, 2019) and *Smart Water Magazine*. The Commission's acronym, MRC, is spelled out here to avoid a clash with *Measurements Require Categories*.
+- Rain: NOAA GHCN-Daily, Honolulu International Airport (USW00022521), water years 1975–2026, one observing site (from the January 1974 move; see Chapter 2). Bands are daily quantiles of the running total across the 51 reference years; "1 year in 7" is the 15 percent between the 10th and 25th (or 75th and 90th) percentiles.
+- Photo: K. W. Bridges, near Volcano Village, March 14, 2026.
+- Hurricane tracks: NOAA IBTrACS v04r01, eastern and central Pacific list (1971–2025) and the provisional last-three-years list (2026, through November 12). "Near" means a track point within 500 km of Kauaʻi, Oʻahu, Maui or Hawaiʻi Island; "hurricane strength" means U.S. agency winds of 64 kt or more at such a point. El Niño season: legacy Oceanic Niño Index for August–October of 0.5 °C or more (NOAA CPC); the Relative Oceanic Niño Index could move a few borderline seasons. Season counts compared with a Wilcoxon rank-sum test; first-tracked latitudes likewise.
+- 2026 season: NOAA/NESDIS, "2026 hurricane season wrap" (November 24, 2026), on Lala, Lowell and Nolo. NOAA's May outlook for the central Pacific (70 percent chance of above normal): reported by KHON2 (May 31, 2026).
+- ENSO indices: NOAA CPC, "CPC adopts Relative Oceanic Niño Index (RONI)" (February 2026) and NWS Public Information Statement 26-05 (effective February 1, 2026). Values for 2026: CPC ONI and RONI files, November 2026 update.
+- Tide gauge: NOAA CO-OPS station 9414290, San Francisco, six-minute water levels (preliminary) and predictions, datum MHHW; NWS and NOAA minor flood levels and the station record from the CO-OPS metadata API, converted from station datum to meters above MHHW.
+- Tonle Sap: Stimson Center, "When will this year's Tonle Sap reversal occur?" (August 15, 2019), "Tonle Sap Lake finally begins to expand" (September 25, 2019) and "Mekong Floodpulse" (2024); reverse flow 48.7 km³ (1962–1972) to 31.7 km³ (2010–2018): *Hydrology and Earth System Sciences* 26:609 (2022).
+- K. W. Bridges, *Wandering in Angkor* (2017), kimbridges-stories.netlify.app/stories/wandering-in-angkor.html.

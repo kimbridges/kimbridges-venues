@@ -32,6 +32,18 @@ graphics.
 - GitHub: not yet
 
 ## Key Files
+- BOOK (2026-11-28): Projects/S3/_quarto.yml (Quarto book, 3 parts, prologue + 10 chapters + closing + appendix; cover/logo not yet made); chapter files named for topics (two_ends, snaps, event_time, accumulation, living_calendar, envelope, moving_landscape, forward_backward, friction, rare_events); renders to _output/ via quarto::quarto_render(as_job = FALSE)
+- snaps.qmd -- CH.2 DRAFTED 2026-11-28 (pilot; ~3,350 words, 5 figures, 2 tables); figures embedded as PNG; each dropdown shows the short spellr calls that made it (eval: false; the PNGs were regenerated from exactly that code)
+- forward_backward.qmd -- CH.8 DRAFTED 2026-11-28 (~3,300 words, 3 figures: hnl_live_wy2027, hydro_illogical, petrus_vintage -- regenerated from the chapter's spellr code; the forward call read from its frozen file)
+- event_time.qmd -- CH.3 DRAFTED 2026-11-28 (~2,600 words, 3 figures: event_time/troughs.png, irp_1973/irp_rain_calendar_vs_eventyear.png, event_time/rain_periods_honolulu.png -- all from the chapter's spellr code)
+- accumulation.qmd -- CH.4 DRAFTED 2026-11-28 (~3,300 words, 4 figures: degree_days_phoenix, co2_intervals, hardiness_topeka, fire_return; all regenerated from the chapter's spellr code)
+- living_calendar.qmd -- CH.5 DRAFTED 2026-11-28 (~2,340 words, 3 figures: living_calendar/cherry_phases [NPS 2004-2026], living_calendar/japan_fronts [JMA 1953-2025], living_calendar/tree_rings [co021 + Mesa Verde gauge]; all from the chapter's spellr code)
+- envelope.qmd -- CH.6 DRAFTED 2026-11-28 (~3,260 words, 3 figures: envelope/hnl_envelope_wy2026, envelope/hawaii_hurricanes, envelope/sf_tide_threshold + photo photos/Tree_down_in_Volcano.jpg + table of folk words for the odds; all figures from the chapter's spellr code)
+- rare_events.qmd -- CH.10 DRAFTED 2026-11-28 (~2,940 words, 3 figures: rare_events/return_periods, rare_events/flood_days [NOAA CO-OPS high tide flooding days, Honolulu + San Francisco], rare_events/tsunamis [NOAA NCEI, Pacific 1800-2026]; all from the chapter's spellr code)
+- friction.qmd -- CH.9 DRAFTED 2026-11-28 (~2,370 words, 1 figure: friction/irp_dates [IRP weekly readings vs HVNP HQ daily: the dates open the week], 1 table of records; from the chapter's spellr code)
+- moving_pictures.qmd -- APPENDIX B, Moving Pictures (2026-11-28, Kim's ruling): five MP4 animations made by standalone scripts in figures/ (Japan cherry and maple fronts; 500 hPa terrain week; particles aloft and at 10 m); appendix.qmd is Appendix A, The Catalog (stub)
+- PACKAGE spellr (2026-11-28, Kim named it): G:\My Drive\Projects\spellr -- companion R package; v0.1.0 installed; 77 exported functions + datasets irp_rain, petrus_livex, dc_cherry (ch.5 added fig_cherry_phases, jma_phenology, japan_fronts, fig_japan_fronts, tree_rings_prep, fig_tree_rings + dataset dc_cherry; Suggests dplR); earlier 71 (ch.9 added irp_date_check, fig_irp_dates; irp_rain dates = start of the collection week, ruled 11-28); earlier 69 (ch.10 added return_chance, fig_return_periods, flood_days, fig_flood_days, tsunami_events, fig_tsunamis); earlier 63 (ch.6 added envelope_prep, envelope_bands, fig_envelope, hh_islands, hurricane_tracks, hurricane_seasons, fig_hurricanes, tide_get, tide_hours, fig_tide_threshold; Suggests jsonlite, rnaturalearth, rnaturalearthdata, sf); earlier 53 (ch.8 added live_get, oni_cpc, live_season, live_call, fig_live, live_update, running_rain, drought_episodes, fig_apathy_gap, vintage_weather, fig_vintage; @import ggplot2); earlier 42 + irp_rain (ch.3 added event_year, rain_trough, asos_hourly_rain, rain_events, fig_event_years, fig_troughs, fig_rain_periods; ch.4 later added trap_model, fig_traps); earlier count 33 (ch.4 added dd_single_sine, degree_days, dd_dates, annual_extreme_min, hardiness_zone, co2_mauna_loa, interval_changes, fire_model, fig_degree_days, fig_hardiness, fig_intervals, fig_fire_return); ch.2 set: ghcn_daily, daily_normal, wet_days_by_year; three_words; ds_strict/gap/hyst/window/hmm, ds_all, ds_daymask, ds_summary, ds_agreement, ds_compare; station_move_ratio; fig_three_words, fig_spell_strip, fig_spell_operations, fig_two_gauges, fig_station_moves, save_png. Grows chapter by chapter. Not yet on GitHub; no proj file or function-reference appendix yet.
+- figures/three_words/three_words.R -- snap, spell and stretch on one winter (Topeka ASOS 2025-26), each by its own operation and baseline: tw_get(), tw_ops(), tw_fig() (ch.2)
 - figures/rain_periods/rain_periods.R -- periods of rain at a ladder of gap tolerances (ch.3)
 - figures/cherry_blossom/ -- Kim's 2022 DC cherry-blossom Rmd + 4 plots; NOTES.md lists code issues (ch.5)
 - figures/thresholds/sf_small_addition.R -- tide-gauge threshold view, any NOAA station (ch.6)
@@ -45,8 +57,8 @@ graphics.
 - figures/japan_fronts/japan_maple_animation.R -- maple and cherry front animations (event = "maple" or "cherry"), MP4 + GIF (ch.5, ch.7)
 - figures/dry_spells/dry_spells.R -- five implementations of 'dry spell' (one function each) + figures + station-move test; HNL 1974-2026; hnl_vs_manoa.R, airport vs Manoa 1983-2022 (ch.2)
 - figures/hurricanes/hawaii_hurricanes.R -- tracks near Hawai'i, El Nino vs other seasons, 2026 against both (ch.6, ch.10)
-- figures/envelope_folk/envelope_folk.R -- this year against the envelope, bands labeled with the folk words for the odds; HNL water year 2025-26 (ch.6)
-- figures/return_periods/return_periods.R -- what 'a 100-year event' means over a span and across many gauges (ch.10)
+- figures/envelope_folk/envelope_folk.R -- this year against the envelope, bands labeled with the folk words for the odds; HNL water year 2025-26 (ch.6) -- SUPERSEDED 2026-11-28 by spellr envelope.R; chapter figure now figures/envelope/hnl_envelope_wy2026.png
+- figures/return_periods/return_periods.R -- what 'a 100-year event' means over a span and across many gauges (ch.10) -- SUPERSEDED 2026-11-28 by spellr rare.R
 - figures/irp_1973/ -- Kim's IRP weekly rain Jan 1971-Jun 1975 (TR22 S1, TR38, TR59, TR70); irp_years_fig.R, transcribed and checked; K54 Kilauea Rain Forest + M42/M54/M66 Mauna Loa Road; irp_rain_fig.R (ch.9, ch.2)
 - figures/irp_1973/irp_eventyear_fig.R -- calendar year vs event year (July start), same IRP rain (ch.3)
 - figures/accumulation/co2_intervals.R -- Mauna Loa CO2 at four sampling intervals; 'a little number times a big number' (ch.4)
@@ -67,6 +79,10 @@ R on Kim's machine (ClaudeR bridge): destined for documentation; builds on the R
 gifski installed for the S3 figures (2026-11-25). Venue: kimbridges-documents.
 
 ## Design Decisions
+- **Animations (Kim, 2026-11-28):** animations live in Appendix B (Moving Pictures) as MP4 videos; they are made by standalone scripts, so the chapters' promise -- every figure from the spellr code shown -- stays intact.
+- **Figure exceptions (Kim, 2026-11-28):** like MRC, S3 may use PNG figures and side-by-side panels -- 'If the PNG figures don't reduce the type so that it is too small to read, then we can use side-by-side.' Check type size when a figure is placed.
+- **Voice (Kim, 2026-11-28, on the ch.2 draft):** 'I' for Kim's own stories, 'we' for shared analysis -- 'just right (and a reminder that we're sharing authorship).' Tone of ch.2 is the model for the rest.
+- **Companion package (Kim, 2026-11-28):** the code behind the dropdowns lives in an R package, **spellr** (Kim: 'it does match our naming conventions (and it is short)'), so the text shows a few readable calls instead of whole scripts -- as in earlier documents.
 - **Guiding principle (Kim, 2026-11-21):** keep the focus on the middle; every example must show what the meso
   scale adds that the two ends cannot.
 - **Scope (Kim, 2026-11-25):** the environment is central; excursions (markets, discovery) welcome as examples.

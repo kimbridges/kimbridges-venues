@@ -1,0 +1,64 @@
+# Moving Pictures
+
+Some patterns are easier to see in motion. This appendix collects the animations made while writing this document. Unlike the figures in the chapters, they aren't made by functions in the companion package. Each comes from a standalone R script in the document's `figures` folder, named below. They're here because they help explain a pattern, not as a tool to rerun.
+
+The videos can be paused and scrubbed. Stopping on a single frame is often the best way to read them.
+
+## Japan's two fronts in motion
+
+Chapter 5 drew Japan's cherry and maple fronts as lines on a chart of date against latitude. These two animations show the same seasons as they move across the country. Each frame is one day of the 1991–2020 normal, drawn over shaded terrain. The colors stand for stages of each tree around the date the Japan Meteorological Agency records. The stages are schematic; the dates come from the records.
+
+::: {#fig-anim-cherry}
+{{< video figures/japan_fronts/japan_cherry_front.mp4 >}}
+
+The cherry front, March 1 to June 4 (1991–2020 normals). Stages: bare branches, buds, first flowers (the JMA date), full bloom, petal fall, new leaves.
+:::
+
+The cherry front climbs north and uphill. The warm coasts and the large cities bloom first; Tokyo blooms with Fukuoka, 900 km to the southwest. The mountains bloom last.
+
+::: {#fig-anim-maple}
+{{< video figures/japan_fronts/japan_maple_front.mp4 >}}
+
+The maple front, September 15 to December 31 (1991–2020 normals). Stages: green, turning, peak (the JMA date), fading, bare.
+:::
+
+The maple front is the mirror image. The color starts on the peaks of Hokkaido and Tohoku, pours down the mountain flanks into the valleys, and reaches the Kanto plain and the coasts last. Watch Kyoto: the basin stays green while the hills around it turn. The same terrain and the same warmth send the two fronts in opposite directions.
+
+Script: `figures/japan_fronts/japan_maple_animation.R` (`jma_anim_frames()`, with `event = "maple"` or `"cherry"`).
+
+## Pressure as terrain: a week at 500 hPa
+
+Weather maps draw high and low pressure as lines. Upper-air charts can be read another way: as the topography of a pressure surface. The 500 hPa surface, which has about half of the atmosphere's mass below it, lies near 5,500 m. It rises over warm air and sinks over cold air. Forecasters call its features by terrain names: ridges, troughs and cut-off lows.
+
+::: {#fig-anim-z500}
+{{< video "figures/pressure_terrain/z500_animation_nov19-25/z500_terrain_nov19-25.mp4" >}}
+
+The 500 hPa surface over the North Pacific and North America, November 19–25, 2026: 25 analyses from NOAA's Global Forecast System, every 6 hours, with a fixed floor, color range and camera.
+:::
+
+A trough near the West Coast on November 19 moves inland and east over the following days. By November 25 it has closed off over the central United States, while a new trough deepens over the Gulf of Alaska. The landscape moves; weather has a speed.
+
+Script: `figures/pressure_terrain/pressure_terrain.R` (`pt_frame500()`).
+
+## Air moving along the contours
+
+Air doesn't roll downhill on that terrain. Higher up, it flows along the contours, circling the highs and lows. Near the ground, friction slows the wind and lets it drift toward the lows, and air converging into a low has to rise, which makes clouds and rain. These two animations show both, using the wind field of November 25, 2026, 18:00 UTC, held fixed.
+
+::: {#fig-anim-particles500}
+{{< video figures/pressure_terrain/particles_500_20261125_18z.mp4 >}}
+
+Aloft: 1,500 particles carried by the 500 hPa wind, about 40 hours of flow. They follow the contours, race through the jet stream and circle the closed low over Kansas.
+:::
+
+::: {#fig-anim-particles10m}
+{{< video figures/pressure_terrain/particles_10m_20261125_18z.mp4 >}}
+
+At the surface: particles carried by the wind 10 m above the ground, 60 minutes of flow per frame. Air spirals into the low over the Gulf of Alaska and out of the highs, and the streaks converge along a curving line southwest of the low, the cold front.
+:::
+
+Script: `figures/pressure_terrain/particles_500.R` (`particles_10m()` for the surface version).
+
+## Notes and sources {.unnumbered}
+
+- Japan: Japan Meteorological Agency phenological observations of designated sample trees, 1991–2020 normals; terrain shading from a 30-arc-second elevation model.
+- Pressure and wind: NOAA Global Forecast System analyses, November 19–25, 2026.

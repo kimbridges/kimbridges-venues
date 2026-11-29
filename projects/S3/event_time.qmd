@@ -1,0 +1,118 @@
+# Calendar Time and Event Time
+
+Working with Dieter Mueller-Dombois meant it was inevitable that I'd be making climate diagrams. They were his way of thinking about the year's weather, and he was the project director. I liked the climate diagram's usefulness, but I found its boundaries tied to a twelve-month temperate calendar. My research was examining seasonality, and the visualization was working against me. It imposed a structure that might work elsewhere, but not for my studies in Hawaiʻi.
+
+The calendar is the strongest template we have. Long ago, celestial mechanics and civilization together imprinted their units on us: 24 hours in a day, 7 days in a week, 12 months in a year. Those units shape how we think about anything that happens in time, and how we draw it. The alternative is to let things begin when they begin and end when they end, without fitting them into the template.
+
+This chapter is about the difference between those two kinds of time. *Calendar time* is laid over everything, the same for all. *Event time* is set by the thing itself: a rain spell, a wet season, the months when soil holds moisture. The calendar has a real virtue. Shared bins make different records comparable. Its cost is that every bin boundary cuts through whatever happens to be going on at that moment. Templates are for comparison; events are for understanding.
+
+```{r}
+#| label: setup-event-time
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## Where the year begins
+
+We report rainfall by the year. That fits part of a natural cycle into a system whose boundaries were set for a different purpose. Soil moisture is a seasonal pattern with its own beginning and end. It doesn't notice that the calendar moved from December to January.
+
+Some fields have already moved the boundary. In U.S. Geological Survey reports on surface water, the *water year* runs from October 1 through September 30, and it is named for the calendar year in which it ends. The reason is hydrological: late September and early October are when many U.S. drainage areas have their lowest stream flow. The USGS also keeps a second year for the opposite job. Most low-flow analyses use a *climatic year* that runs from April 1 to March 31, which keeps the low-flow period from being split between two years. The same agency puts its year boundary in two different places, each where its own subject is quiet.
+
+That is the principle: put the year's boundary in the trough, where little happens, so no single event is cut in two. A wet season split by January 1 becomes two half-seasons in two different years. The boundary manufactures noise.
+
+Where the trough falls depends on the place (@fig-troughs). In Honolulu the months from April to August are all dry, and the driest stretch is centered on June. A year that begins on June 1 keeps the winter rains together. Seattle's trough is high summer. Phoenix has two wet seasons, the winter storms and the summer monsoon, with a dry gap between them in late spring. Topeka is the case where the calendar works: its driest months are December through February, so January 1 already sits in the trough.
+
+![Average rain by month at four places, and where a year could begin without cutting a wet season in two.](figures/event_time/troughs.png){#fig-troughs width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-troughs
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## monthly rain, 1991-2020, and the middle of the driest three months
+troughs <- list(
+  Honolulu         = rain_trough(ghcn_daily("USW00022521")),
+  `Seattle-Tacoma` = rain_trough(ghcn_daily("USW00024233")),
+  Phoenix          = rain_trough(ghcn_daily("USW00023183")),
+  Topeka           = rain_trough(ghcn_daily("USW00013996")))
+
+## the suggested first month of each place's event year
+sapply(troughs, attr, "start_month")
+
+fig_troughs(troughs)
+```
+
+A rule this simple is a starting point, not a law. The thing being studied decides where its quiet time is. For rain in Honolulu it is early summer. For a coffee farmer in Kona, or for a vintner in Bordeaux, the year starts with the crop.
+
+## One storm, two seasons
+
+The rain records from the IBP Island Ecosystems project show what the boundary does. From 1971 to 1975 we read rain gauges every week at four sites in Hawaiʻi Volcanoes National Park: the Kīlauea rain forest and three elevations along the Mauna Loa Road. Those records survive in the project's technical reports. They're now transcribed and checked, and they come with spellr as a dataset.
+
+When I first saw the records plotted as cumulative rain from January 1, they showed the rainfall seasonality: steep early in the year, a plateau through the middle, steep again at the end. Rearranged, the early and late parts of the year would fit together nicely as one steep slope, followed by the drier plateau. Starting at January almost forces you to see two wet periods, early and late, on either side of a relatively dry middle.
+
+@fig-event-years puts the same weeks in both frames. The driest eight weeks, across all four sites and all the years, run from early June to late July, at about 6 to 9 mm a week. That compares with about 69 mm a week in January and 95 in November. So the event year starts on July 1.
+
+![Weekly rain at four IRP sites, 1971–1975, as cumulative totals: from January 1 (A) and from July 1, in the dry trough (B).](figures/irp_1973/irp_rain_calendar_vs_eventyear.png){#fig-event-years width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-event-years
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the IRP weekly rain records (a dataset in spellr)
+head(irp_rain)
+
+## which event year a date falls in, with a July start
+event_year(as.Date(c("1973-06-30", "1973-07-01")), start_month = 7)
+
+fig_event_years(irp_rain, start_month = 7)
+```
+
+The calendar frame does more than split the season. It invents a story. In calendar years, 1973 looks like the driest of the record's years through October, and then a single storm in November makes it the wettest year at the Kīlauea site (2,312 mm) and at the highest Mauna Loa site (1,692 mm). That story is false. In event years, July 1972 through June 1973 was the driest season at every site: 1,416 mm at Kīlauea and 818 to 924 mm along the Mauna Loa Road. The season that followed, with the November storm, was the wettest or nearly so: 2,742 mm at Kīlauea and about 1,950 to 2,200 mm on the road. Calendar 1973 was the second half of the driest season stitched to the first half of the wettest. The calendar manufactured a "wettest year" out of two different seasons.
+
+There is also a quieter template in these records. We read the gauges once a week, so the rain arrived in our notebooks in weekly packets. The field schedule decided the shape of the data before any analysis began.
+
+## Periods, not amounts
+
+We usually show rain as amounts: so many millimeters a day, a month, a year. A different picture shows the *periods* of rain, when it rained and for how long. Such a diagram has a different goal. It shows the shape of the wet weather rather than its quantity.
+
+Hydrologists separate one storm from the next by a minimum dry gap: rain separated by a shorter gap belongs to the same storm. Change the gap, and the storms change. @fig-rain-periods applies a ladder of gaps to one year of hourly reports from Honolulu airport. With gaps of an hour or less, the year holds 116 separate periods of rain, the trade-wind showers among them. With gaps of up to a day there are 47. At ten days there are 12. At twenty days the year collapses into 5 periods, and one of them, from December 11 to June 23, holds 585 of the year's 651 mm. That is the wet season, found by the rain itself rather than by the calendar.
+
+![Periods of rain at Honolulu airport, water year 2026, at six gap tolerances, above the usual view of daily amounts.](figures/event_time/rain_periods_honolulu.png){#fig-rain-periods width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-rain-periods
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## hourly rain reports from Honolulu airport (ASOS, Iowa Environmental Mesonet)
+hnl_hourly <- asos_hourly_rain("PHNL", from = "2025-10-01", to = "2026-09-30",
+                               tz = "Pacific/Honolulu")
+
+## periods of rain when dry gaps of up to 20 days are bridged
+rain_events(hnl_hourly, gap_h = 20 * 24)
+
+fig_rain_periods(hnl_hourly, place = "Honolulu airport")
+```
+
+Each row of the ladder answers a different question, and the middle rows are where our three words live. The rows of a few days to a couple of weeks are spells and stretches of wet weather. The gap tolerance is the critical choice, a category boundary of the kind *Measurements Require Categories* is about. Nothing in the record picks it for us. And the bars start and stop with the rain, not with the months.
+
+## The Hawaiian year
+
+Hawaiʻi already had an event year. Hawaiians divided the year into two seasons: *kau*, warm and dry, and *hoʻoilo*, cool and rainy. The new year, the *Makahiki*, began when Makaliʻi, the Pleiades, rose at sunset in late October or November. The Makahiki lasted four months, a season of harvest, peace and celebration dedicated to Lono, a god of rain and agriculture. The word *makahiki* also means "year." The rising of Makaliʻi marked both the new year and the change from kau to hoʻoilo.
+
+So the Hawaiian year began at the edge of the trough, where the dry season gives way to the rains, much as the water year does. It was set by an event in the sky that arrived with a change in the weather. The calendar it used was built around what mattered: the rains, the harvest, the season of Lono.
+
+## Templates for comparison, events for understanding
+
+None of this means abandoning the calendar. Shared bins let us compare one place with another and one record with another, and they keep a bank, a school and a farm on the same schedule. The point is to notice when the template is doing the work, and to move the boundary when it cuts through the thing we want to see. In the chapters that follow, a year is an event year wherever we can make it one. The envelope of Honolulu's rain in Chapter 6 runs from October to September, and the forward and backward judgments of Chapter 8 are made on wet seasons, not calendar years.
+
+## Notes and sources {.unnumbered}
+
+- Water year and climatic year: U.S. Geological Survey, "Explanations for the National Water Conditions," and USGS Scientific Investigations Report 2006-5035 (definitions); the reason for the October start: "Water year," Wikipedia, citing USGS.
+- IRP rain: K. W. Bridges and Carey, IBP Island Ecosystems IRP Technical Reports 22 (Supplement 1), 38, 59 and 70 (1972–1976); transcribed and checked 2026, dataset `irp_rain` in spellr.
+- Hourly rain: hourly precipitation reports (METAR) for Honolulu International Airport (PHNL), Iowa Environmental Mesonet ASOS archive. Monthly rain: NOAA GHCN-Daily, Honolulu (USW00022521), Seattle-Tacoma (USW00024233), Phoenix (USW00023183), Topeka (USW00013996).
+- Kau, hoʻoilo and the Makahiki: National Park Service, Haleakalā National Park, "Makahiki"; Kamehameha Schools, "Makahiki: The Rise of Makaliʻi Marks a Hawaiian New Year"; Kapiʻolani Community College Library, "Traditions of Oʻahu: Seasons & Months."

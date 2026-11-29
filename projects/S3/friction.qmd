@@ -1,0 +1,119 @@
+# Friction, Then and Now
+
+The "strip road," now called the Mauna Loa Road, is the way you drive up toward the inversion layer on Mauna Loa. The road stops at about 7,000 ft, just below the tree line. I've been up and down that road many times, almost never in the rain. Looking toward Hilo from the road, there are almost always clouds. Our IRP research project was located along this road, and that's where I had my rain and temperature instruments.
+
+In the early 1970s my job in the International Biological Program's Island Ecosystems project was to oversee the collection and processing of the weather data. We had a transect of stations, each with rain gauges and a paper-chart temperature recorder. Every week a field assistant drove the transect, measured the water in each rain gauge and replaced the chart paper. Back at the university, an assistant read the hourly temperatures off the charts and keypunched them, so the weather log could be printed. We did simple analyses and printed the data as technical reports. Using the data for any other purpose was hard, especially without the deck of cards. Data were expensive, sometimes difficult to collect, cumbersome to organize and generally hard to use.
+
+That effort between a question and an answer is what we call friction. It runs through this whole document. Every chapter so far has shown its figures with a few lines of code and suggested rerunning them. This chapter is about why that's new, what the old friction did to what we could see, and what it still does to how we think.
+
+```{r}
+#| label: setup-friction
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## What the method decided
+
+A collection method is never neutral. Ours made at least three decisions about the data before anyone analyzed it.
+
+The first was the time template. We read the gauges once a week, so the rain arrived in weekly packets. A storm that lasted three days and a week of light showers could produce the same number. The rain periods of Chapter 3, the ladder of storms, spells and wet seasons, could never have been drawn from our gauges. The field schedule decided the shape of the data.
+
+The second was the instruments. At two sites we had sixteen gauges of three kinds. In the great storm of November 1973, every one of the small gauges filled to the brim. The Tru-Check gauges topped out at 152.4 mm, the metric gauges at 231.0 mm, and only the standard 8-inch gauge caught the whole storm. The report's average of all the gauges therefore understated the year. At the Kīlauea site, that average gave 1,588 mm for 1973, while the standard gauge alone gave 2,176 mm. An instrument limit decided the measured year. That's Bridgman's point from Chapter 2, delivered by a rain gauge.
+
+The third decision we didn't know we had made until this year. The technical reports list each weekly reading with a date, and I remembered those dates as the days the gauges were read. Then we downloaded the daily record from the cooperative weather station at Hawaiʻi Volcanoes National Park headquarters, near our sites: 24,006 days from 1949 to 2015, in under three seconds. We compared each weekly reading with the rain at headquarters in the week before its printed date and in the week after. @fig-irp-dates shows the result.
+
+![The same readings, two date rules: weekly readings at M54 through the storm of November 1973, placed by each rule, against the daily record at park headquarters (A); the correlation between weekly readings and the daily record for every window, all four sites, 1971–1975 (B).](figures/friction/irp_dates.png){#fig-irp-dates width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-irp-dates
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the daily record at Hawaii Volcanoes National Park headquarters (GHCN-Daily)
+hq <- ghcn_daily("USC00511303")
+
+## which week does each IRP reading belong to?
+irp_date_check(irp_rain, hq)
+
+fig_irp_dates(irp_rain, hq, site = "M54", from = "1973-11-01", to = "1973-12-20")
+```
+
+The readings belong to the week after the printed date. The pattern holds at every site and in every one of the four reports. At M42, the correlation with the week before the printed date is 0.31; with the week after, 0.84. The November 1973 storm makes it plain. Headquarters had two pulses of rain, November 19–27 and November 29–December 2. At M54, the reading dated November 26 is 694.7 mm and the reading dated December 3 is 4.1 mm. If the dates closed the weeks, the second pulse would have vanished from every gauge on the mountain. If the dates open the weeks, everything fits.
+
+That was so long ago that the details are fuzzy in my head. It points out that sometimes we don't record the details of our procedures, such as how the rainfall was assigned to a date. Being able to cross-check helps, sometimes for records created long in the past. Nothing in the old data was wrong; the numbers matched the reports' own totals. What was missing was one line of procedure. The values in the companion dataset are unchanged, and its documentation now says what the dates mean.
+
+The cross-check itself is the point. In 1973 nobody could have checked our weekly readings against a daily record from another agency without writing letters and waiting for printouts. In 2026 it took two function calls.
+
+## The map that was never drawn
+
+Friction in collecting data is the familiar story. Friction in showing data is told less often, and it may have cost more.
+
+Not long ago, most science communication went through journals. Early in my career, graphics were discouraged, and production cost was among the reasons. A chart had to be black and white, with any shading done by screen patterns or stripes. Creating a visualization was a big problem.
+
+I once abandoned an interesting paper because I could not create a map showing the plant distribution. The site was international and hard to reach, and a lot of field effort and cost went into it. All of that was wasted because of a technical limitation. The trip was years before scanners, and the data from it are now lost, so the map can't be drawn even today. That kind of limit may have restricted creative thinking, because visualizations often give us insight.
+
+There's a deeper cost here. If a figure can't be drawn, nobody goes looking for what it would show. The idea behind this whole series is that you don't see something unless you have a concept of it. A visualization is often how a concept arrives. When drawing is expensive, some concepts never arrive at all.
+
+## 1985: the drawing friction begins to fall
+
+In January 1985, Sam Kim and I published *Scientific Chart Design: Computer-generated charts using TELL-A-GRAF*. Its preface describes the moment: "While automation has invaded the rest of the laboratory, illustrating remains a manual process. This is changing." It predicted that computer charting "will gain quick acceptance in the scientist's office and take its place beside the wordprocessor." That turned out to be right.
+
+The book's teaching strategy was simple: find the visualization of what you want, then see the code that creates that specific visualization. Each example put a finished chart beside its exact TELL-A-GRAF specification, with the important lines in bold, and the test data were kept deliberately small. That approach was quite successful.
+
+This document uses the same strategy. Every figure is shown first, and the code that made it is one click away. The difference is length. TELL-A-GRAF code was brief enough to print beside the chart; R code can run much longer. So here the code waits behind a button, and most of the length lives in the companion package, leaving only a few readable calls in view.
+
+## Six hundred sites by road and trail
+
+Some of the most creative work of that era was done with almost no equipment. In the 1970s Yasuo Noguchi, then a graduate student, set out to map the wind in Hawaiʻi using the trees themselves. He graded the deformation of 1,045 isolated trees at 590 sites on Oʻahu and Maui, sixty species in all, measuring the crowns' asymmetry and slant and the direction they leaned. He calibrated the species against one another, since some bend more easily than others, and turned the grades into maps of wind flow lines for both islands. He published the work in 1979 in the *Journal of Ecology*. I've always thought it creative. It shows that persistent trends are recorded in the vegetation. We usually think of those trends as related to water or temperature, but Noguchi showed that wind can be scaled by the deformation of many species.
+
+Where the tree maps disagreed with the instrument maps of the time, he wrote, the differences were "probably attributable to the differences in the periods of time represented." The instrument maps covered a few weeks of trade winds. The trees covered years. A tree's crown is a long average of the wind, a record of the middle-to-long scale written in shape. Chapter 5 returns to recorders like this.
+
+The friction is in the numbers. Five hundred ninety sites, reached by road and trail, each with a compass and a careful eye, before anyone had gridded wind data. Today a wind climatology can be downloaded for any point on either island. The trees are still the better record of persistence. What has changed is that the two can now be compared in an afternoon.
+
+## Recovering hard-won records
+
+Old records hold observations that can never be repeated, and much of their value is locked behind the friction of how they were kept.
+
+Robert D. Jones Jr., known as "Sea Otter Jones," was refuge manager at Izembek and Aleutian Islands National Wildlife Refuges from 1948 to 1974. His wildlife observations survived in 38 narrative reports, about 1,300 pages, as degraded typewritten scans. In 2026 we recovered them using a vision-language model to read the pages, with AI help to interpret them, and turned them into data, maps and narratives: *The Jones Collection*. Among other things, Jones counted sea otters, the animals whose collapse in the 1800s appears in Chapter 10.
+
+The IRP reports went through the same process for this document. Four technical reports, scanned from my own marked-up copies, became 847 weekly records in an afternoon. A built-in check, that each site's average must equal the weighted mean of its gauges, caught nine misreadings, and each was corrected from the page image. The annual totals matched the reports' own figures. Then the daily record from headquarters caught the date convention that the reports never stated. Friction that once took a field assistant, a chart reader and a keypunch operator has become an afternoon's work, and the recovered record is better documented than the original.
+
+## Scarcity habits
+
+What has changed is digital access, particularly access through application programming interfaces, the APIs that let a program ask a data service for exactly the records it needs. This is revolutionary. The problem is that most people in my research arena still think about data as they did in the past. In other documents we gained critical insight because we had access. The types of data have been astounding (who knew there was canopy height data?), and the spatial resolution equally amazing. Yet with easy access, we keep our old analysis and visualization tools. There were no shortcuts to getting data in the past. Now we have different access. We need to use it.
+
+The old methods were designed to economize on scarce data: monthly means instead of daily values, one station to stand for a whole zone, printed summary tables instead of the records themselves. Those habits made sense when every number cost effort. They make less sense when the whole record arrives in seconds. With abundance, the bottleneck moves from getting the data to having the concept to look for in them.
+
+@tbl-records lists the records behind the figures of this document. None of them was difficult to get.
+
+| Record | Chapters | What it holds | How we got it |
+|---|---|---|---|
+| NOAA GHCN-Daily, Honolulu airport | 2, 6, 8 | daily rain, 1974–2026 | `ghcn_daily("USW00022521")` |
+| Iowa Environmental Mesonet, Honolulu airport | 3 | hourly weather reports, water year 2026 | `asos_hourly_rain("PHNL")` |
+| NOAA CO-OPS, San Francisco tide gauge | 6 | six-minute water levels, predictions, flood levels | `tide_get("9414290")` |
+| NOAA IBTrACS | 6 | 67,217 track points of eastern and central Pacific storms, through 2026 | `hurricane_tracks()` |
+| NOAA CO-OPS high tide flooding | 10 | flood days a year, Honolulu and San Francisco | `flood_days("1612340")` |
+| NOAA NCEI tsunami database | 10 | 1,013 Pacific tsunamis since 1800; 2,138 run-ups in Hawaiʻi | `tsunami_events()` |
+| NOAA GHCN-Daily, park headquarters | 9 | daily rain, 1949–2015 | `ghcn_daily("USC00511303")` |
+| IRP technical reports, 1972–1975 | 3, 9 | 847 weekly readings at four sites | transcribed from scans; `irp_rain` |
+
+: The records behind this document's figures, and the one call that fetches each. {#tbl-records}
+
+Only the last row involved paper, and even that took an afternoon.
+
+## Friction, reintroduced
+
+Friction is a motif in this series, and it comes back from time to time on purpose. It's a kind way of saying that what we did in the past was OK. We worked with what we had, and the weekly readings, the keypunched temperatures and the printed reports did their job. We can simply make things smoother now if we're willing to change.
+
+The remaining friction is mostly habit: the monthly table, the single station, the figure nobody tries to draw because it used to be impossible. Again and again, this document makes the same suggestion: rerun the code. That suggestion would have been meaningless in 1973. Now it's the easiest part of the work.
+
+## Notes and sources {.unnumbered}
+
+- IRP weather records: K. W. Bridges and G. V. Carey, IBP Island Ecosystems IRP Technical Reports 22 (Supplement 1), 38, 59 and 70 (1972–1975), "Climate data for the IBP sites on Mauna Loa, Hawaii"; transcribed 2026 as the spellr dataset `irp_rain`. The date convention was established by comparison with NOAA GHCN-Daily, Hawaii Volcanoes NP HQ 54 (USC00511303), and confirmed by K. W. Bridges (November 28, 2026).
+- K. W. Bridges and S. Kim (1985), *Scientific Chart Design: Computer-generated charts using TELL-A-GRAF*, Honolulu (preface quoted).
+- Y. Noguchi (1979), "Deformation of trees in Hawaii and its relation to wind," *Journal of Ecology* 67:611–628.
+- *The Jones Collection*: kimbridges-collections.netlify.app/jones.html (published May 2026); R. D. Jones Jr., narrative reports, Izembek and Aleutian Islands National Wildlife Refuges, 1948–1974.
+- Download time for the park headquarters record (24,006 days): 2.7 seconds on November 28, 2026.

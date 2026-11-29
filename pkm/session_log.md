@@ -11,6 +11,25 @@ Mechanism 4.
 
 ---
 
+## 2026-11-28 -- S3: WRITING DAY -- CH.2, 3, 4, 5, 6, 8, 9, 10 DRAFTED; spellr PACKAGE; APPENDIX B
+
+**Date / duration:** 2026-11-28, with breaks, to 21:40 HST.
+
+**Active focus at start:** S3 (confirmed).
+
+**What was done (Projects/S3; each chapter and Kim's words filed in `ideas_three_documents.md`; files listed in `proj_S3.md`):**
+- **Book skeleton:** Quarto book (`_quarto.yml`), three parts, prologue + 10 chapters + closing + appendices; renders to `_output/`. Full render at the close: 15 files, no errors, no unresolved references.
+- **Chapters drafted (all render clean; every figure regenerated from the short spellr calls in its dropdown):** ch.2 *Snaps, Spells and Stretches* (pilot), ch.3 *Calendar Time and Event Time*, ch.4 *Accumulation*, ch.5 *The Living Calendar and Its Recorders*, ch.6 *This Year Against the Envelope*, ch.8 *Forward and Backward*, ch.9 *Friction, Then and Now*, ch.10 *Frozen Categories and Rare Events*. Remaining: ch.1, ch.7, prologue, closing, Appendix A (catalog).
+- **Companion package `spellr`** (named by Kim; `Projects\spellr`, v0.1.0 installed): 77 exported functions + datasets `irp_rain`, `petrus_livex`, `dc_cherry`. Not yet on GitHub.
+- **Appendix B, Moving Pictures** (Kim's ruling): five MP4 animations (Japan cherry and maple fronts; 500 hPa terrain week; particles aloft and at 10 m), made by standalone scripts, so the chapters' figure promise holds.
+- **New figures today:** cherry phases (NPS 2004-2026), Japan fronts, tree rings (all ch.5); envelope, hurricanes, SF tide threshold (ch.6); return periods, high-tide flooding days (Honolulu, San Francisco), Pacific tsunamis 1800-2026 (ch.10); IRP date check (ch.9).
+- **Rulings:** voice -- 'I' for Kim's stories, 'we' for shared analysis; PNG and side-by-side panels allowed if the type stays readable; IRP printed dates mark the START of each collection week (found by cross-check with HVNP HQ daily data; Kim: 'Good catch'); Laupahoehoe memorial = 5 teachers, 16 students, 3 small children; animations in Appendix B as MP4.
+- **Kim's photos added:** Tree down in Volcano (ch.6); Laupahoehoe memorial (ch.10).
+
+**Open / next:** draft ch.7 *The Moving Landscape* (figures built; GRIB scripts to port into spellr or keep as standalone with Appendix B), ch.1, the prologue and the closing (Asimov image ruled for the closing); Appendix A catalog and a spellr function reference; push spellr to GitHub and give it a proj file and index row; rerun `live_update()` periodically to Apr 30, 2027; verify list (ARS-6 authorship). C:\temp scratch folders can be cleared.
+
+---
+
 ## 2026-11-27 -- S3: SOURCES, CH.2 OPERATIONS, IRP TRANSCRIPTION, ACCUMULATION, FIRE, LIVE EL NINO CALL, HYDRO-ILLOGICAL, TREE RINGS, PETRUS
 
 **Date / duration:** 2026-11-27, with breaks, to 22:15 HST.

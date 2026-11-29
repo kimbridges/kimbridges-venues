@@ -1,0 +1,125 @@
+# The Living Calendar and Its Recorders
+
+My first flower memory comes from family picnic drives in the mountains above San Bernardino, California. I was about five. We rounded a corner on a remote mountain road, and there was a hillside covered with lupine. Dad stopped the car, everyone got out, and everyone was very excited. I can still picture the field, especially the color of the flowers.
+
+That hillside was luck. Nobody planned it or forecast it; we came around a bend on the right day. Most of the flowering I've chased since then has been planned. Nancy and I have chased phenological events, and we've been successful more often than not: the fall colors in Kyoto, the cherry blossoms at the Tidal Basin in Washington, D.C., and many trips to The Flower Fields in Southern California to see the ranunculus. The botany has generally come first in these trips; it isn't a secondary reason for going.
+
+Plants keep a calendar that the weather writes. This chapter reads it in three ways. Some plants mark a single event, a few days you can hit or miss. Some open a window of weeks. And some act as a gauge, showing how far the season has run. Then the chapter turns to the recorders, the organisms that keep every season they live through, so the calendar can be read backward as well as forward.
+
+```{r}
+#| label: setup-living-calendar
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## An event: the cherries at the Tidal Basin
+
+The Washington cherry blossoms were hard work. Flights and hotels have to be booked early, and predicting peak bloom was tricky. We missed twice, by a few days each time. The second miss was a trip on March 31 and April 1, 2018. Before trying again in 2022, I did what any data analyst would do: I gathered the National Park Service's records of the bloom stages and charted them. The third try hit it right on.
+
+@fig-cherry redraws that chart with the Park Service's records through 2026. The Park Service watches the Yoshino cherries around the Tidal Basin through six stages: green buds, florets visible, extension of florets, peduncle elongation, puffy white and peak bloom. Each stage is dated when 70 percent of the trees' buds have reached it. The Park Service also watches an indicator tree, its early guide to the season. Having that same sentinel, and the same stage definitions, year after year was a key to setting the dates. It's an operational definition of the kind Chapter 2 is about: the same tree and the same criteria make one year comparable with the next.
+
+![The Tidal Basin cherries, 2004–2026: each year's stages from green buds to peak bloom, with our 2018 visit boxed (A); how long each stage lasted, every year (B).](figures/living_calendar/cherry_phases.png){#fig-cherry width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-cherry
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## National Park Service bloom stage dates, 2004-2026 (a dataset in spellr)
+dc_cherry
+
+fig_cherry_phases(dc_cherry, trip = c("2018-03-31", "2018-04-01"))
+```
+
+Peak bloom moved around by more than three weeks over these years, from March 17 in 2024 to April 10 in 2014 and 2015. From green buds to peak took as few as 15 days and as many as 39. Panel B shows where that uncertainty sits. The first stage, green buds, lasted anywhere from 2 to 21 days. The middle stages were steadier, and once the trees reached puffy white, peak bloom followed within 2 to 8 days, usually 3 to 5. The early stages are the ones most sensitive to the weather. That's why a confident call on peak bloom comes only days ahead, and why a trip booked months earlier is a bet.
+
+Our 2018 trip lost that bet. The year started early, with green buds on February 25, and then stalled: green buds lasted 18 days, and florets visible another 11. Peak bloom came on April 5, four days after we left. In 2017 a different kind of event stepped in. A late frost on March 14–16 destroyed about half the blossoms, and the peduncle stage dragged on for 14 days. A frost is a snap. Its damage depended on the stage the trees had reached when it came, which is the gating idea of Chapter 2.
+
+A cherry peak lasts a few days. Against a forecast error of a week or so, a narrow window is easy to miss. That's the arithmetic behind three tries.
+
+## A window: Kyoto in the fall
+
+Kyoto's fall color was easier; we hit the peak on the first try. The reason is mostly duration. Maple color holds for weeks, not days, so the same forecast error matters less. A window forgives what an event doesn't.
+
+The Japan Meteorological Agency has kept a remarkable record of these seasons. Since 1953 its weather stations have watched designated sample trees, recording the day each cherry flowers and each maple's leaves turn. @fig-japan puts those records on one chart. Each station's normal date is plotted against its latitude, so the season's progress becomes a pair of lines.
+
+![Japan's two fronts: cherry flowering and maple coloring against latitude, 1991–2020 normals (A); the fronts in 1961–1990 and 1996–2025 (B); the national median date, year by year (C).](figures/living_calendar/japan_fronts.png){#fig-japan width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-japan
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## JMA phenological observations, 1953-2025, with station locations
+jd <- jma_phenology()
+
+## normals, front speeds, the season between the fronts, and trends
+J <- japan_fronts(jd)
+J$speed; J$season; J$trend
+
+fig_japan_fronts(J)
+```
+
+@fig-anim-cherry and @fig-anim-maple, in Appendix B, show the two fronts in motion over Japan's terrain. The cherry front moves north at about 26 km a day; the maple front comes south at about 28 km a day. That's a little over a mile an hour, a season you could walk beside. Between the fronts lies the growing season, about 244 days at 35° N and 177 days at 43° N. At any one station, a typical year's date varies by about two weeks.
+
+The chart also asks "why?" Three answers stand out. First, warmth moves the two fronts in opposite directions over the land. Cherries flower when spring warmth has added up after the winter, which is the accumulation of Chapter 4; maples color as autumn cools. So the warm Pacific coastal plains, warmed by the Kuroshio current and by the heat of large cities, are among the first places to bloom and the last to color. Tokyo's cherries bloom with Fukuoka's, 900 km to the southwest. Second, warmer isn't always earlier. Somei-yoshino cherries need enough winter cold to break bud dormancy, and at the warm southern end of their range, in southern Kyushu and on the southern islands, mild winters delay their flowering. Third, Kyoto's own maples, the city's sample tree, turn late, in early December. The famous temples on the cooler hills around the city peak earlier, in late November. That fits the setting of my story *The Garden at Nanzen-in Temple*, on the eastern hills.
+
+Panels B and C show the fronts moving apart. At 36° N the cherry front now arrives about 5 days earlier than in 1961–1990, and the maple front about 10 days later. Since 1953 the national median has shifted by about a day a decade earlier for cherries and nearly three days a decade later for maples. The autumn front is the more sensitive one. Panel C is also an envelope for a nation, in the sense of Chapter 6: each year judged against its own stations' normals.
+
+This set of two seasonal phenomena integrates events over many weeks. That's exactly what fits in the middle area. The nightly forecast looks narrowly at what's happening now; these fronts show what weeks of weather add up to.
+
+## A gauge: fireweed
+
+Nancy and I spotted our first fireweed just after leaving the airport in Valdez, Alaska. Our hosts, Peter and Carla, told us the local reading: fireweed blooms from the bottom of the spike upward, and when the top flowers open, summer is nearly over. We were on our way to their boat in the Valdez harbor. Its name was *Fireweed*.
+
+I've driven around Alaska quite a bit since then. Fireweed is a beautiful roadside plant and, indeed, a living calendar for the season. Unlike the turning of fall leaves, it shows seasonal time over a long period. Its flowers open in order up the stem through the summer, and Alaskans watch the climb. The Alaska Cooperative Extension puts it this way: summer has started when the lowest blossoms open, and its end is in sight when the blossoms reach the top. A longer saying runs, "When fireweed turns to cotton, summer will soon be forgotten."
+
+So fireweed is a third kind of signal. The cherry peak is an event. Kyoto's color is a window. Fireweed is a gauge, a continuous readout of how far the season has run. The spike is a progress bar, a running total drawn by a plant.
+
+People also amplify phenology. The Flower Fields at Carlsbad and Keukenhof in the Netherlands mass a single kind of flower so that its bloom fills a landscape and draws crowds. Nancy and I have enjoyed both more than once. Massing turns a botanical event into a cultural one, the same way hanami turns the cherry front into a national calendar.
+
+## The recorders
+
+Phenology reads the present. A fireweed spike shows this summer, then forgets it. Some organisms keep a record instead. They grow in cycles, and the details of each cycle are laid down in their structure and kept.
+
+The tree ring is the familiar one, and most people think of it as something to count. The real information is in the measurement. @fig-tree-rings uses a famous series: Schulman's Old Tree No. 1, a Douglas-fir stand at Mesa Verde in Colorado, with 35 cores running from 1176 to 1963.
+
+![Measuring rings, not counting them: two cores drawn to their measured widths, with the stand's narrowest years linked (A); one long core and the stand's ring-width index (B); the index against the rain gauge (C).](figures/living_calendar/tree_rings.png){#fig-tree-rings width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-tree-rings
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Schulman's Old Tree No. 1 (dplR's co021) and the Mesa Verde rain gauge
+mv <- ghcn_daily("USC00055531")
+D <- tree_rings_prep(mv)
+
+fig_tree_rings(D)
+```
+
+Panel A shows two cores from the same stand, drawn to scale. The trees grew at different rates, so the narrow years fall at different distances along each core, but in the same pattern. Matching that pattern, called crossdating, is a measurement. Counting alone can't do it. Panel B shows why it matters. The longest core in the set has 22 years with no ring at all along that radius, years so dry the tree laid down nothing there. A simple count of that core comes up 22 years short. Crossdating with the other cores finds the missing years. Averaged over the cores and adjusted for the tree's slowing growth with age, the widths become a ring-width index. The index shows the long drought of 1276–1299 that A. E. Douglass read in Mesa Verde timbers.
+
+Panel C checks the tree against a rain gauge at Mesa Verde National Park, 1923–1963. The tree doesn't follow the calendar year: the correlation with January–December rain is only 0.27. It follows the moisture of the cool season before growth. For October–June rain the correlation is 0.78. That's the event year of Chapter 3, kept by a tree.
+
+There's a geographical limit here, too. Annual rings need an annual pause, a cold winter or a long dry season that stops growth and starts it again. Most of the tropics, Hawaiʻi included, lack that pause. Growth runs year-round, ring boundaries are faint or missing, and a ring isn't reliably a year, though some tropical trees with a strong dry season do form usable rings. A measure works only where the process behind it works.
+
+Fish keep records too. My first "biology job" was as a seasonal aide for California Fish and Game, as it was then called, collecting and preparing otoliths and fish scales. It lasted nine months, a short break from school to find out whether I liked biology enough to make it a profession. Otoliths, the small ear stones of fish, carry annual rings like a tree. In 1971 G. Pannella showed in *Science* that the early annual rings of some cold-temperate fish are made of fine daily growth bands, about as many as there are days in a year. One small bone holds the snap and the year together.
+
+The trees that Yasuo Noguchi graded for Chapter 9 belong here as well. Their crowns record the wind, not the rain: a long average of persistence, written in shape. Rings, otoliths and wind-shaped crowns all give the backward view that a living gauge like fireweed can't. They let us read the middle of the time scale long after it has passed.
+
+## The calendar the weather writes
+
+The lupine hillside was a lucky hit. The cherries took planning and three tries; Kyoto forgave a week; fireweed told us where we stood in the summer. Each of these is a reading of the same thing, weeks of weather added up and shown by a plant. The recorders keep those readings for centuries. Neither the nightly forecast nor the climate average can show any of it. It lives in the middle.
+
+## Notes and sources {.unnumbered}
+
+- Tidal Basin cherries: National Park Service, "Bloom Watch," bloom stage dates by year, 2004–2026 (70 percent of the Yoshino cherry buds at each stage; the 2017 frost, March 14–16, cost about half the blossoms); the indicator tree as an early guide (NPS remarks reported March 2026). Dataset `dc_cherry` in spellr. K. W. Bridges, cherry blossom analysis (R Markdown, March 9, 2022).
+- Japan: Japan Meteorological Agency phenological observations of designated sample trees (cherry flowering, maple leaf coloring), 1953–2025; station coordinates from NOAA's Integrated Surface Database history. JMA reports cherry flowering earlier by 1.2–1.3 days a decade and maple coloring later by 3.0 days a decade (Climate Change Monitoring Report 2023; Climate Change in Japan 2025). Winter chill and the southern range: Katsuki et al. (2026), *International Journal of Biometeorology*; Miyawaki-Kuwakado et al. (2024), *Plants, People, Planet*. Urban warming and Kyoto: Christidis et al. (2022), *Environmental Research Letters*; JMA Kyoto Local Meteorological Observatory (2010). The warm Pacific coast: Britannica, "Kuroshio."
+- Fireweed: University of Alaska Fairbanks Cooperative Extension Service, "Fireweed"; the saying as quoted in the *Anchorage Daily News* (2020) and the *Peninsula Clarion* (U.S. Fish and Wildlife Service Refuge Notebook).
+- Tree rings: E. Schulman (1963), Old Tree No. 1, Mesa Verde (ITRDB co021, distributed with the R package dplR); A. E. Douglass on the Great Drought, 1276–1299. Rain: NOAA GHCN-Daily, Mesa Verde NP (USC00055531).
+- Otoliths: G. Pannella (1971), "Fish otoliths: daily growth layers and periodical patterns," *Science* 173:1124–1127.
+- Y. Noguchi (1979), "Deformation of trees in Hawaii and its relation to wind," *Journal of Ecology* 67:611–628.

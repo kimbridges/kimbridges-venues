@@ -1,0 +1,188 @@
+# Accumulation
+
+My favorite accumulation story is Darwin's worms. I've long summarized it as "a little number times a big number is always a big number." For me, the implication is that if you make frequent measurements, the change always looks small. With a longer sampling interval you're more likely to notice the change. The numbers are the same, and the long-term change is the same, but your perception is different.
+
+That is why accumulation belongs at the center of the middle scale. A day's worth of most slow processes is too small to see. A running sum adds the days together until the change is large enough to notice. The frog in the slowly warming pot reads differences from one moment to the next, and never sees a big enough one. An ecologist reads accumulations. (The frog is a parable, not biology; real frogs jump out. But the parable is right about people.)
+
+This chapter looks at accumulation four ways. Changing the time axis from calendar days to accumulated heat brings order to an insect's year. Changing the sampling interval makes a slow rise visible. Averaging a set of single cold nights produces a category gardeners use every spring. And a sum that builds up and is then wiped out sets how often a forest burns. The chapter ends with the most spectacular case: a desert that waits years for its rain to add up.
+
+```{r}
+#| label: setup-accumulation
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## Messy traps, clear degree-days
+
+I remember the story better than the name. In the 1970s many investigators were studying insects in Arizona's cotton fields, and I believe this one came from George Butler. What I'm sure of is the story: trap counts that looked chaotic from week to week suddenly made sense when they were plotted against degree-days instead of dates. The traps caught several species of moths, and each had its own degree-day requirements. On the calendar their generations were tangled together. On the degree-day scale each species fell into its own orderly sequence. That simplification was astounding, and it showed the researchers how important the finding was.
+
+George D. Butler Jr. worked for the USDA Agricultural Research Service in Phoenix. With Thomas Henneberry he published tables of how fast insects associated with cotton develop at each temperature. A 1984 USDA report on pink bollworm moths in central Arizona put the lesson plainly: accumulated heat units may give a more consistent indication than the calendar date of when the moths emerge.
+
+A *degree-day* is a measure of heat that an insect can use. Below a certain temperature, the lower threshold, the insect doesn't develop at all. Above it, development speeds up with temperature, until an upper threshold where it stops speeding up. Each day contributes the heat it supplies between the two thresholds, and the running sum tells how far along the insect is. An egg that needs 100 degree-days to hatch can take ten warm days or thirty cool ones. The calendar can't tell the difference. The insect can.
+
+A field model for the pink bollworm, developed in California's Palo Verde Valley just across the river from Arizona, makes this concrete. Its thresholds are 13.9 °C and 32.8 °C (57 °F and 91 °F), and the count starts on February 1. The first moths come out of the soil at about 227 degree-days, the spring emergence peaks at 510, and each generation after that takes about 492 more.
+
+@fig-traps shows what a trap would record. It is a model, not data: weekly catches built from the actual daily temperatures at Phoenix in two years, the cool spring of 1998 and the warm spring of 2016, with the degree-day model setting when each generation emerges. On the calendar (A), the lines are jagged, and the two years disagree. The second generation peaks on June 5 in 2016 and on July 4 in 1998, a month apart, and every other generation is just as far out of step. Plotted against degree-days (B), the same catches line up. In both years each generation peaks at the same heat total, one about every 500 degree-days. The insects aren't following the calendar. They're following the accumulated heat.
+
+![Weekly moth catches in a model of two seasons at Phoenix: on the calendar (A) and on a degree-day scale (B).](figures/accumulation/traps_phoenix.png){#fig-traps width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-traps
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Phoenix, Arizona: daily minimum and maximum temperatures
+phx <- ghcn_daily("USW00023183")
+
+## degree-days for pink bollworm (Beasley and Adams 1996),
+## counted from February 1, in a cool year and a warm year
+dd <- degree_days(phx, lower = 13.9, upper = 32.8, start = "02-01", years = c(1998, 2016))
+
+## a model of weekly trap catches: four generations, peaking every ~500 degree-days
+traps <- rbind(trap_model(dd, 1998), trap_model(dd, 2016))
+
+fig_traps(traps, place = "Phoenix", station = "USW00023183")
+```
+
+How far does the calendar wander? @fig-degree-days applies the same model to fifty years of temperatures at Phoenix. What you find in the field on a given date can differ by about a month between a cool year and a warm one.
+
+![The same insect stages at Phoenix, 1976–2025: reached at fixed degree-day totals (A), but on calendar dates that wander by weeks (B).](figures/accumulation/degree_days_phoenix.png){#fig-degree-days width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-degree-days
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the same model over fifty years
+dd <- degree_days(phx, lower = 13.9, upper = 32.8, start = "02-01", years = 1976:2025)
+
+## the stages and the degree-days each needs
+stages <- c(`first moths emerge`    = 227,
+            `peak spring emergence` = 510,
+            `second generation`     = 1002,
+            `third generation`      = 1494)
+
+## the calendar date each year reaches each total
+dates <- dd_dates(dd, stages)
+
+fig_degree_days(dd, dates, place = "Phoenix, Arizona")
+```
+
+On the calendar, the first moths came out as early as March 7 (in 2016) and as late as April 21 (in 1998), a spread of six weeks. The spring peak ranged from April 11 to May 20. Measured in degree-days, every one of those years reached the same stage at the same point. A trap emptied on the same date each year samples a different moment in the insect's life each time. That's why the counts looked chaotic.
+
+The spread also narrows as the season warms: 44 days for the first moths, 31 days for the third generation. In summer, heat piles up so fast that a fixed number of degree-days spans fewer calendar days.
+
+The lower threshold is a category boundary, the kind our earlier document, *Measurements Require Categories*, is about. It decides which days count at all. Set it a few degrees differently and the insect's clock runs at a different speed. Summing degree-days by hand was once tedious work. Now it's a line of R.
+
+## A little number times a big number
+
+Darwin's worms make the same point with soil. In 1842 a field near Darwin's home was spread with broken chalk. When a trench was dug across it in 1871, 29 years later, a line of white chalk nodules lay 7 inches below the surface. The worms had carried the soil up over it, a little at a time. Darwin estimated that worms bring up enough soil to bury the surface at about 0.22 inch a year.
+
+Look at that number at different intervals. A day's work is about 0.0006 inch, far too little to see. A decade's work is 2.2 inches, enough to notice if you're looking. Twenty-nine years buried a layer of chalk beyond reach. The worms work at the same pace the whole time. Only the interval of looking changes.
+
+The Mauna Loa carbon dioxide record is likely the most famous and consequential plot ever made. It's also a nice tie-in for me: the observatory sits right above the transect where I ran the rain gauges and temperature recorders of the IBP Island Ecosystems project, on the same mountain. @fig-intervals takes the record apart at four sampling intervals.
+
+![The Mauna Loa CO2 record (A), and the same rise seen as changes over a day, a month, a year and a decade (B).](figures/accumulation/co2_intervals.png){#fig-intervals width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-intervals
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the Mauna Loa record: daily, monthly and annual means (NOAA GML)
+co2 <- co2_mauna_loa()
+
+## changes over a day, a month, a year and a decade
+ch <- interval_changes(co2)
+aggregate(change ~ interval, ch, function(v) c(up = mean(v > 0), median = median(v)))
+
+fig_intervals(co2)
+```
+
+From one day to the next, carbon dioxide at Mauna Loa went up 49 percent of the time and down 50 percent of the time. The typical daily change was zero. The rise, about 0.005 parts per million a day, is buried in scatter a hundred times larger. From month to month it rose 63 percent of the time; the seasonal cycle of the Northern Hemisphere's plants sets the rhythm. From year to year it rose every single time, by a typical 1.7 parts per million. From one decade to the next it rose every time, by about 16. A person who checked the record every morning would see carbon dioxide fall slightly more often than it rose. The same record, read by the decade, shows one of the largest changes people have made to the planet.
+
+The same holds for anything we do a little at a time. I think of it with conservation programs. Planting a couple of trees a year goes unnoticed. Doing it for fifty years produces dramatic results. The sampling interval creates the pattern. For trees, the right interval is probably the decade.
+
+## An average of snaps
+
+Hardiness zones are a measure many people use and few look into. To many gardeners a zone is just a number on a nursery label, matched against a number someone said would be safe to plant.
+
+The number has a precise recipe. The USDA Plant Hardiness Zone Map takes each year's single lowest temperature, averages thirty of them, and sorts the average into zones 10 °F wide, each split into half-zones of 5 °F. The current map, released in 2023, averages the years 1991 to 2020.
+
+That makes a hardiness zone an average of snaps. Each year contributes one night, its coldest, and the zone comes from the average of those nights. A plant doesn't live through an average. It lives or dies by its coldest night.
+
+![Each year's coldest night at Topeka, Kansas, and the averages behind the 2012 and 2023 USDA maps.](figures/accumulation/hardiness_topeka.png){#fig-hardiness width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-hardiness
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Topeka, Kansas: each year's coldest night, and its hardiness zone
+topeka <- ghcn_daily("USW00013996")
+am <- annual_extreme_min(topeka)
+
+## the average behind the 2023 map, and its zone
+mean(am$tmin_f[am$yr %in% 1991:2020])
+hardiness_zone(mean(am$tmin_f[am$yr %in% 1991:2020]))
+
+fig_hardiness(am, place = "Topeka, Kansas", station = "USW00013996")
+```
+
+@fig-hardiness shows the recipe at the Topeka airport, the station of the winter in Chapter 2. Over 1991–2020 the coldest night of the year averaged −3.9 °F, which puts the station in zone 6b (−5 to 0 °F). Yet in 16 of those 30 years the coldest night fell below −5 °F, the bottom of zone 6b. In 1996 it reached −11 °F. A plant rated exactly for zone 6b would have met a night colder than its rating in more than half the years behind the label.
+
+The figure also shows the category moving. The average behind the 2012 map, from 1976 to 2005, was −8.0 °F, zone 6a. Fifteen years later the average had warmed by about 4 °F, and Topeka moved up a half-zone. Across the country, about half of all places moved to a warmer half-zone between the 2012 and 2023 maps. The zone is a fixed-looking label on a moving average. Chapter 10 comes back to categories that assume the world holds still.
+
+## Accumulate and reset: fire
+
+For a forest fire, the fuel is lost in the fire. It can take years for enough to accumulate for a similar fire to happen again. It's the biological process that extends the return of fire, sometimes beyond a human's memory.
+
+Ecologists call the average time between fires at a place the *fire return interval*. @fig-fire-return is a diagram of the process. Panel A is a model, not data. The same random weather falls on two landscapes: dry spells in about a quarter of the years, and ignitions, from lightning or a spark, in most years. Fuel builds up after each fire. A fire starts only when an ignition meets a dry spell while there is enough fuel to carry it, and the fire resets the fuel to nearly nothing.
+
+![Fire return intervals set by accumulation: a model of two landscapes under the same weather (A), and how often real places burn, against how long people remember (B).](figures/fire/fire_return.png){#fig-fire-return width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-fire-return
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## a model, not data: the same weather on slow- and fast-regrowing fuel
+fire <- fire_model(years = 300, seed = 1973)
+
+## the mean years between fires on each landscape
+fire$interval
+
+fig_fire_return(fire)
+```
+
+In the model, the native forest regrows slowly and burned about every 54 years. The invasive grass regrows fast and burned about every 7. The weather was identical. What differed is what limits the fire. The forest is *fuel-limited*: dry spells come and go, ignitions come and go, and nothing burns until the fuel has built back up. The grass is *weather-limited*: its fuel is ready again within a few years, so it burns at the next dry spell. Look at the stretch of about twenty model years with no dry spell, where the grass sits at full fuel and waits. In the forest, biology sets the interval. In the grass, the weather does.
+
+That difference matters in Hawaiʻi. Panel B sets real fire regimes against human time spans. Many forests burn on intervals longer than a lifetime, so each fire arrives as a surprise. Hawaiʻi's native settings had historical mean return intervals of roughly 12 to 525 years. Nonnative grasses regrow fuel in a year or two and pull the interval toward a few years. Biologists call this the grass/fire cycle: the grasses carry fire into forest, the fire kills the trees, and the grasses take over the ground the fire opened. Invasion turns a system controlled by a slow accumulation into one controlled by snaps.
+
+## A snap triggered by a stretch
+
+The desert superbloom is the most spectacular accumulation of all. Somewhat like fall color in the eastern states, the great wildflower blooms of the Southwest deserts draw crowds. Unlike fall color, they are not easily predicted, in either time or space. When one is reported, huge crowds head out to see it, with the traffic and parking problems you would expect.
+
+The National Park Service describes what it takes in Death Valley. A rainstorm of half an inch or more washes the protective coating off the seeds and lets them sprout. The best blooms follow an early, winter-type storm in September or October, then a wet winter. In October 2015, a series of unusual storms dropped locally heavy rain on the park, and enough winter rain followed to set off the bloom of 2016, the best in a decade. Death Valley's superblooms have averaged about one a decade; before 2016 they came in 2005 and 1998. The park reports another in 2026.
+
+All three of our words are in one event. The seeds wait in the soil for years, perhaps decades: that's a stretch. The season's rain has to add up to enough, soaking deep, month after month: that's a spell of the wet kind. The first big autumn storm is the trigger that starts it all: a snap. The bloom itself lasts only weeks. Whether it happens at all is decided by the middle of the time scale.
+
+## What accumulates
+
+Each case in this chapter has the same structure. Something small happens every day: a little heat, a little soil, a fraction of a part per million, a little fuel, a little rain. Day by day, it can't be seen. Added up, it becomes a moth, a buried layer of chalk, the Keeling curve, a forest ready to burn, a hillside of flowers. The right interval for looking is set by the process, not by the calendar.
+
+Some sums also run against a calendar that people chose. A degree-day total starts on February 1; a hardiness zone averages calendar years. The previous chapter asked where a year should begin; this one shows how much rides on the answer.
+
+## Notes and sources {.unnumbered}
+
+- George D. Butler Jr. and T. J. Henneberry (1976), *Temperature-dependent development rate tables for insects associated with cotton in the Southwest*. USDA Agricultural Research Service, Western Region. The 1984 report: USDA ARS, pink bollworm moth emergence in central Arizona (ARS-6).
+- Pink bollworm degree-day model: C. A. Beasley and C. J. Adams (1996), "Field-based, degree-day model for pink bollworm (Lepidoptera: Gelechiidae) development," *Journal of Economic Entomology* 89:881–890; summarized in the UC IPM phenology model database.
+- C. Darwin (1881), *The Formation of Vegetable Mould through the Action of Worms, with Observations on Their Habits*, chapter III. John Murray.
+- Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory (daily, monthly and annual means).
+- USDA Plant Hardiness Zone Map (2023): USDA Agricultural Research Service and the PRISM Climate Group, Oregon State University. The national shift between the 2012 and 2023 maps: Oregon State University news release, November 15, 2023.
+- Fire regimes: LANDFIRE Fire Regime Groups (USGS); Hawaiʻi fire regimes in the USFS Fire Effects Information System; the grass/fire cycle: R. F. Hughes, P. M. Vitousek and J. T. Tunison (1991), *Ecology* 72; C. M. D'Antonio and P. M. Vitousek (1992), *Annual Review of Ecology and Systematics* 23.
+- Death Valley wildflowers and the 2016 superbloom: National Park Service, Death Valley National Park (wildflower pages and the news release of February 19, 2016).
+- Temperature data: NOAA GHCN-Daily, Phoenix Sky Harbor (USW00023183) and Topeka ASOS (USW00013996).
