@@ -11,6 +11,23 @@ Mechanism 4.
 
 ---
 
+## 2026-11-29 -- S3 COMPLETE AND PUBLISHED (/s3/); spellr ON GITHUB
+
+**Date / duration:** 2026-11-29 (Sunday), about 10:15 to 19:30 HST, with breaks.
+
+**Active focus at start:** S3 (confirmed; Kim held the ideas-file archive move for later).
+
+**What was done (Projects/S3; Kim's words and rulings filed in `ideas_three_documents.md`; files in `proj_S3.md`):**
+- **Drafted and accepted:** ch.7 *The Moving Landscape* (0.5 deg grid), ch.1 *Two Ends and a Gap* (new `fig_time_scales`: 21 subjects on a log time axis), the Prologue *The Weathercast, Twice*, the Closing *An Open Psychohistory* (Kim: 'masterful'), the Preface (parallel to MRC's), and Appendix A *The Catalog* (picture-first gallery of all 33 figures linked to their chapters; functions, datasets and software read live; 13 data sources). Ch.6 opener trimmed to a back-reference to ch.1; ch.1 points back to the Prologue.
+- **Rulings:** subtitle 'Boundaries in time' (parallel to MRC); S3 = 'the second of three'; no combined bibliography; cover and logo = Kim's artistic rendering of his Cambodia stilt-house photo (flood added), credited in A.5.
+- **spellr 0.1.0 PUSHED** to https://github.com/kimbridges/spellr (public, MIT; commit 73a4c33; working clone `C:\repos\spellr`). Check fixes: non-ASCII escaped in hurricanes.R, ggrepel to Suggests, globals + stats/utils imports declared; R CMD check 0/0/0; README rewritten; `install_github` verified (88 exports).
+- **PUBLISHED** to kimbridges-documents as `/s3/`, the twenty-sixth document (see `proj_kimbridges_documents.md`). Verified live from R.
+- **Gotchas:** (1) a full book render emptied `_output` and Drive left a ghost folder that blocked rebuilding until Kim cleared it (cf. Finding 054); (2) files committed through the device bridge gain a ~5.8 KB C2PA chunk -- pixels identical, md5s differ; (3) a device_commit made seconds after a container write can pick up the pre-write file -- recommit under a new path.
+
+**Open / next:** rerun `live_update()` periodically to Apr 30, 2027 (the ch.8 forward call is judged in May); proj_spellr.md + index row created at this close; the ideas-file archive move (held by Kim; file now ~300 KB); C:\temp scratch folders can be cleared; next focus is Kim's choice (MWT is the trilogy's remaining document).
+
+---
+
 ## 2026-11-28 -- S3: WRITING DAY -- CH.2, 3, 4, 5, 6, 8, 9, 10 DRAFTED; spellr PACKAGE; APPENDIX B
 
 **Date / duration:** 2026-11-28, with breaks, to 21:40 HST.

@@ -1,5 +1,5 @@
 # PROJECT: kimbridges-documents
-_Last updated: 2026-09-03_
+_Last updated: 2026-11-29_
 _Status: Standing_
 _Focus readiness: Ready_
 
@@ -12,7 +12,7 @@ geographic analysis, cartography, and research methods. Each document is
 a self-contained reference with its own folder of pre-rendered HTML.
 
 ## Current Status
-Live on Netlify. **25 document folders**, the latest **mrc ("Measurements Require Categories", published 2026-11-06)**; voronoi was 2026-09-27; smart_car was 2026-09-03; llm_examples was 2026-08-03, ai_podcasts 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
+Live on Netlify. **26 document folders**, the latest **s3 ("Spells, Stretches and Snaps", published 2026-11-29)**; mrc was 2026-11-06; voronoi was 2026-09-27; smart_car was 2026-09-03; llm_examples was 2026-08-03, ai_podcasts 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
 2026-08-03)**; ai_podcasts was 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
 page with category filtering. Document landing page concept designed but not yet implemented. The
 site is now about 393 MB of resources, which makes a full render overrun the 60-second R-bridge
@@ -336,3 +336,6 @@ cover 2550x3300 -> 1275x1650 (8.9 -> 3.1 MB), logo 1024 -> 512 px. Stub `docs/mr
 50/50 -> 51/51). `_site` 1285 -> 1341 files, 0 removed; src/href walk 498 local refs, 0 missing; site ~449 MB. Kim dragged `_site` to the existing
 site. **Verified live from R:** index card present (26 grid items); /mrc/ title, subtitle and both authors; all 11 chapter pages + appendix 200;
 cover byte-identical (3,046,762 bytes). Companion project: proj_MRC.md.
+
+### 2026-11-29
+**Twenty-sixth document: *Spells, Stretches and Snaps* (`/s3/`)** -- subtitle 'Boundaries in time'; K. W. Bridges and Claude (Anthropic); categories Climate, Ecology, Data Visualization (all existing tags). Second of the trilogy published (MRC first; MWT to follow as `mwt`). Rendered in Projects/S3/_output (after a ghost `_output` from a full render, cleared by Kim); contents copied from R into a fresh `s3/` folder (76 files, md5-verified, no nesting); venue-only web copies: cover 2550x3300 -> 1275x1650 (8.4 -> 2.9 MB), logo 899 -> 512 px. Five MP4s ship with Appendix B. Stub `docs/s3.qmd`; `s3/**` in resources (binary edit, delta 13, CR/LF 51/51 -> 52/52). `_site` 1341 -> 1418 files, 0 removed; src/href walk 794 local refs, 0 missing, on both `s3/` and `_site/s3/`; site ~473 MB. Kim dragged `_site` to the existing site. **Verified live from R:** index card present (27 grid items); /s3/ title, subtitle and both authors; all 14 chapter/appendix pages 200; cover byte-identical (2,939,504 bytes). Companion projects: proj_S3.md, proj_spellr.md.

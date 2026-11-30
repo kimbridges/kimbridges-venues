@@ -108,11 +108,11 @@ fig_hurricanes <- function(D, y0 = 1971, y1 = 2025, now = 2026, radius = 500, bx
   m <- function(cl, v) mn[[v]][mn$cls == cl]; s <- function(cl) mn$seasons[mn$cls == cl]
   pA <- mapp(sA, sprintf("A.  Other seasons (%d), %d-%d", s("other"), y0, y1),
              sprintf("%.1f storms a season within %d km (dashed);\n%.2f at hurricane strength", m("other", "n"), radius, m("other", "h")), lab = hA$lab, hl = hA$seg, legend = TRUE)
-  pB <- mapp(sB, sprintf("B.  El Niño seasons (%d), %d-%d", s("El Nino"), y0, y1),
+  pB <- mapp(sB, sprintf("B.  El Ni\u00f1o seasons (%d), %d-%d", s("El Nino"), y0, y1),
              sprintf("%.1f storms a season within %d km;\n%.2f at hurricane strength", m("El Nino", "n"), radius, m("El Nino", "h")), lab = hB$lab, hl = hB$seg)
-  pC <- mapp(sC, sprintf("C.  %d: a very strong El Niño", now),
+  pC <- mapp(sC, sprintf("C.  %d: a very strong El Ni\u00f1o", now),
              sprintf("%d storms within %d km; %d at hurricane strength\n(%s)", S$now$n, radius, S$now$h, paste(S$now$names, collapse = ", ")), lw = 0.9, alpha = 0.95, lab = labC)
-  cnt$cls2 <- factor(ifelse(cnt$cls == "El Nino", "El Niño seasons", "Other seasons"), levels = c("Other seasons", "El Niño seasons"))
+  cnt$cls2 <- factor(ifelse(cnt$cls == "El Nino", "El Ni\u00f1o seasons", "Other seasons"), levels = c("Other seasons", "El Ni\u00f1o seasons"))
   pD <- ggplot(cnt, aes(cls2, n)) + geom_point(position = position_jitter(width = 0.14, height = 0, seed = 1), color = "grey45", size = 2) +
     stat_summary(fun = mean, geom = "crossbar", width = 0.45, color = "#2c5c8f", linewidth = 0.5) +
     annotate("point", x = 2.38, y = S$now$n, size = 3.8, color = "#b2182b") +
@@ -120,11 +120,11 @@ fig_hurricanes <- function(D, y0 = 1971, y1 = 2025, now = 2026, radius = 500, bx
     geom_text(data = cnt[cnt$n >= 5, ], aes(label = SEASON), nudge_x = 0.22, size = 3.4, color = "grey30") +
     scale_y_continuous(breaks = 0:10, name = sprintf("storms within %d km of the islands", radius)) +
     labs(x = NULL, title = sprintf("D.  Storms near Hawai'i, season by season (%d-%d)", y0, y1),
-         subtitle = sprintf("Blue bar: mean. El Niño loads the dice, but seasons vary widely\n(difference not significant, p = %.2f)", S$p)) + th +
+         subtitle = sprintf("Blue bar: mean. El Ni\u00f1o loads the dice, but seasons vary widely\n(difference not significant, p = %.2f)", S$p)) + th +
     theme(panel.grid.minor = element_blank(), axis.text.x = element_text(size = 12)) + coord_cartesian(xlim = c(0.5, 2.9))
   (pA | pB) / (pC | pD) + plot_annotation(
-    caption = paste0("Data: NOAA IBTrACS v04r01 (eastern/central Pacific; current season provisional). El Niño season: ONI (Aug-Oct) >= 0.5 °C (NOAA CPC).\n",
-                     "Intensity: US agency winds (tropical storm >= 34 kt, hurricane >= 64 kt). Black tracks: ", highlight[[1]][3], " (not an El Niño season) and ", highlight[[2]][3], " (El Niño)."),
+    caption = paste0("Data: NOAA IBTrACS v04r01 (eastern/central Pacific; current season provisional). El Ni\u00f1o season: ONI (Aug-Oct) >= 0.5 \u00b0C (NOAA CPC).\n",
+                     "Intensity: US agency winds (tropical storm >= 34 kt, hurricane >= 64 kt). Black tracks: ", highlight[[1]][3], " (not an El Ni\u00f1o season) and ", highlight[[2]][3], " (El Ni\u00f1o)."),
     theme = theme(plot.caption = element_text(size = 10, color = "grey40"))) }
 
 utils::globalVariables(c("SEASON", "NAME", "xe", "ye", "cls2", "near", "hur", "lat0", "lon0", "h"))

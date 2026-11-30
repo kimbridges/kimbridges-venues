@@ -6,12 +6,12 @@ project:
 
 book:
   title: "Spells, Stretches and Snaps"
-  subtitle: "Reading the scale between weather and climate"
+  subtitle: "Boundaries in time"
   author:
     - "K. W. Bridges"
     - "Claude (Anthropic)"
   date: today
-  # cover-image: S3_cover_art_text.png   (cover not yet made)
+  cover-image: S3_cover_art_text.png
   chapters:
     - index.qmd
     - prologue.qmd
@@ -35,8 +35,8 @@ book:
   appendices:
     - appendix.qmd
     - moving_pictures.qmd
-  # navbar:
-  #   logo: S3_logo_art.png   (logo not yet made)
+  navbar:
+    logo: S3_logo_art.png
 
 format:
   html:

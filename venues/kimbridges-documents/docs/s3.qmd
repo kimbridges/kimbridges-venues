@@ -1,0 +1,8 @@
+---
+title: "Spells, Stretches and Snaps"
+subtitle: "Boundaries in time"
+categories: ["Climate", "Ecology", "Data Visualization"]
+image: ../s3/S3_cover_art_text.png
+---
+
+[View Document](../s3/){.btn .btn-primary}

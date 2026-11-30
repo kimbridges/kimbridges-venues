@@ -1,3 +1,124 @@
 # The Moving Landscape
 
-_Draft pending._
+If we use images to help us think about things, then limitations in creating images will limit our understanding. Black-and-white images usually convey less information than those rendered in color; color can be an added bit of data. I lived in that world, constrained by technology and by the slow acceptance of changes in convention. We simply got used to how data were presented.
+
+I was actually timid in asking Claude about the weather charts that show the highs and lows. I knew the fundamentals. At least I thought I did. When I asked for a 3D visualization, it was clear I was wrong. The new visualization showed me where I'd made a bad assumption, and I'm pretty sure I'm not alone in making this conceptual error. For me, seeing the data presented in a new way opened a door to a number of new ways to examine how weather moves. To be realistic, it would have been difficult to do this without today's technology. The point, however, is that we now have the capabilities to portray complex systems like weather patterns much better. The enhanced visualization isn't limited to weather; weather just serves as a good example.
+
+This chapter follows that door. It treats the atmosphere's pressure as a landscape, with hills, valleys and ridges, then asks how air actually moves across it, and finally watches the landscape itself move. The middle of the time scale is where that motion lives. A weather system takes days to cross a continent, and a station feels it pass as a run of falling and rising pressure, a cold front, a week of cold.
+
+```{r}
+#| label: setup-moving-landscape
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## Where is 500 hPa?
+
+Upper-air weather charts are drawn for pressure levels, not heights, and the most common is 500 hPa. That number means little to most people, so @fig-where-500 puts it beside things people know. In the standard atmosphere, the 500 hPa level is about 5,570 m up, and half of the atmosphere's mass lies below it. Mauna Kea's summit, at 4,207 m, is near 600 hPa, with about 41 percent of the air below. The top of Everest is at about 314 hPa, above 69 percent of the air. Airliners cruise near the 250 hPa level, where the jet stream runs.
+
+![Where is 500 hPa? Standard-atmosphere heights of three pressure levels against familiar mountains, with the range of the real 500 hPa surface on November 25, 2026.](figures/moving_landscape/where_500hpa.png){#fig-where-500 width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-where-500
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## pressure and height in the standard atmosphere
+z_of_p(c(850, 500, 250))
+
+## one GFS analysis, November 25, 2026, 18:00 UTC (a dataset in spellr)
+fig_where_500hpa(gfs_20261125)
+```
+
+The real 500 hPa surface isn't flat. On November 25, 2026, over the North Pacific and North America, it ran from 5,065 m to 5,923 m. It rises over warm air, because warm air is less dense and the same mass of air takes up more height, and it sinks over cold air. Those differences of several hundred meters are the terrain.
+
+## Pressure as terrain
+
+Forecasters already think of upper-air charts this way. A 500 hPa chart maps the height of a pressure surface, literally its topography, and its features have terrain names: ridges, troughs, cut-off lows. @fig-terrain draws that surface as a relief model, with heavy vertical exaggeration, colored by the temperature at 500 hPa.
+
+![The 500 hPa surface as terrain, November 25, 2026, 18:00 UTC: height above the lowest point (vertical exaggeration arbitrary), colored by 500 hPa temperature, from cold (blue) to warm (red).](figures/moving_landscape/pressure_terrain.png){#fig-terrain width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-terrain
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## label three features with their heights (decameters)
+labels <- data.frame(lon = c(-145.1, -96.25, -155.5), lat = c(51.75, 39.5, 19.25),
+                     txt = c("Trough (522 dam)", "Closed low (556 dam)", "Subtropical high (588 dam)"))
+
+## renders with rayshader and writes the PNG
+fig_pressure_terrain(gfs_20261125, file = "pressure_terrain.png", labels = labels)
+```
+
+Three features stand out. A deep trough over the Gulf of Alaska drops to 522 decameters (5,220 m). A closed low sits over Kansas at 556 decameters. And the subtropical high, a broad plateau at 588 decameters, sits right over Hawaiʻi. The whole surface slopes down from the warm south to the cold north, a polar bowl with the waves of the westerlies around its rim. Those waves take days to a couple of weeks to form, travel and break. They're the middle of the time scale, made visible.
+
+## Air doesn't roll downhill
+
+Here is the assumption the picture corrected. If highs are hills and lows are valleys, it seems natural that air should flow downhill, from high pressure to low. Near the ground that's partly right. Higher up it's wrong.
+
+Away from the ground, the air flows along the contours, not down them. The pressure force pushes air toward lower heights, but the Earth's rotation turns moving air to the right in the northern hemisphere, and the two come into balance with the wind running parallel to the contours, low heights on its left. @fig-rivers tests that on the same day. At 500 hPa, the wind's direction was within 20° of the contours at 91 percent of the grid points north of 22° N, and the median angle was about 1°. The jet stream at 250 hPa reached 91 m/s, about 200 miles an hour, threading along the steepest slopes.
+
+![Rivers of air, November 25, 2026: 500 hPa contours and winds with the jet stream shaded (A); sea-level isobars and the wind 10 m above the ground (B); the angle between the wind and the contours, aloft (C) and at the surface (D).](figures/moving_landscape/rivers_of_air.png){#fig-rivers width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-rivers
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the angle between the wind and the contours, aloft and at the surface
+summary(wind_contour_angles(gfs_20261125, level = "500"))
+summary(wind_contour_angles(gfs_20261125, level = "10"))
+
+fig_rivers_of_air(gfs_20261125)
+```
+
+At the surface the picture changes. The wind 10 m above the ground crossed the isobars toward low pressure, by a median of 21°, and only 44 percent of the grid points were within 20° of the isobars. In panel B the air spirals into the low over the Gulf of Alaska. The integrative statement we settled on puts it this way:
+
+> It's what happens in the lowest kilometer or so, where friction slows the wind and lets it drift downhill toward the lows. That inflow matters: air converging into a low has to go up, and rising air makes clouds and rain. Higher up, friction is gone, and the air circles the terrain instead of descending it.
+
+The angle histograms in panels C and D are the key display. They turn a principle into a count. The two animations of particles in Appendix B (@fig-anim-particles500 and @fig-anim-particles10m) show the same thing as motion: streaks that follow the contours aloft and spiral into the lows near the ground.
+
+## The landscape moves
+
+The terrain doesn't stand still. @fig-anim-z500 in Appendix B runs the 500 hPa surface through six days, November 19–25, 2026, one frame every six hours. A trough near the West Coast moves inland and east, and by November 25 it has closed off over the central United States while a new trough deepens over the Gulf of Alaska. Weather has a speed, and at this scale it's measured in days.
+
+A weather station sits still while the landscape passes over it. Its barograph, the record of surface pressure, is a transect across moving terrain. @fig-barograph shows that week at Topeka, Kansas.
+
+![A station under the moving landscape, Topeka, Kansas, November 19–25, 2026: the height of the 500 hPa surface overhead (A); sea-level pressure (B); air temperature (C).](figures/moving_landscape/topeka_barograph.png){#fig-barograph width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-barograph
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## GFS values at Topeka every 6 hours, and hourly observations at KTOP (a dataset in spellr)
+fig_barograph(topeka_nov2026, place = "Topeka", station = "KTOP")
+```
+
+For two days the pressure fell, to a low of 1008.5 hPa on the afternoon of Saturday, November 21. That evening the temperature dropped from 18 °C to 7 °C in about five hours, and the pressure began a climb of 28 hPa that lasted until Tuesday morning. That's a cold front: a snap riding on a spell. A cold stretch near freezing followed. Panel C holds three scales at once: the daily cycle of warm afternoons and cold nights, the frontal step, and the multi-day cooling. Those are the snap, the spell and the stretch of Chapter 2, on one line.
+
+The last day holds a surprise. On Wednesday, November 25, the closed low aloft was overhead, with the 500 hPa surface down to 556 decameters, yet the surface pressure was high, about 1031 hPa. Cold, dense air at the ground sat under a low in the upper air. That's the three-dimensional structure I wanted to see, read from a single station.
+
+## The Hawaiʻi test: planes past the window
+
+After a day spent on air flow, I checked the flow over the Hawaiian Islands. It was a bit "backwards," as it's described locally. A few hours later, planes began landing at Honolulu in the opposite direction, on a flight path very close to my apartment window. Each plane that goes by is a reminder of the wind pattern and how it changes.
+
+Planes land into the wind, so the runway in use is a wind instrument that everyone under the flight path can read. Under the usual trade winds, Honolulu's arrivals come in from one side. When the Kona winds blow from the south or southwest, the traffic pattern reverses, and arriving planes make their final approach past Diamond Head, Waikīkī and Oʻahu's south shore. In the terms of this chapter, the surface high that usually sits northeast of the islands sends the trades. When a low moves in from the west, the landscape shifts, the wind turns, and the planes follow it.
+
+## Images and understanding
+
+Each figure in this chapter could, in principle, have been drawn decades ago. In practice, none of them were part of how most of us learned the weather. The 3D surface took a weather model's output, a rendering package and a few seconds. The angle histograms needed every grid point of an analysis, not a printed map. The barograph combined a model and a station, each fetched in a single call.
+
+The images changed what I understood. That's the real argument for them. When pictures are hard to make, we keep the ones we have and learn to think inside them. When they're easy, we can draw the picture that tests what we believe.
+
+## Notes and sources {.unnumbered}
+
+- Pressure and wind: NOAA National Centers for Environmental Prediction, Global Forecast System (GFS) 0.25° analysis for November 25, 2026, 18:00 UTC, via the NOMADS GRIB filter; aggregated to 0.5° as the spellr dataset `gfs_20261125` (`gfs_get()` and `gfs_grid()` make the same from any recent analysis).
+- Standard-atmosphere heights: the troposphere formula of the U.S. Standard Atmosphere (1976), in `z_of_p()` and `p_of_z()`. Landmark heights: Haleakalā 3,055 m; Mauna Kea 4,207 m; Kilimanjaro 5,895 m; Denali 6,190 m; Everest 8,849 m.
+- Topeka: GFS analyses every 6 hours, November 19–25, 2026; hourly ASOS observations at Topeka (KTOP) from the Iowa Environmental Mesonet; spellr dataset `topeka_nov2026`. Times in Central Standard Time.
+- Honolulu's reversed traffic pattern under Kona winds: HNL plane-spotters' guide (hnlrarebirds.blogspot.com), Runway 26L arrivals past Diamond Head and Waikīkī.
+- The 3D surface: rendered with the R package rayshader.

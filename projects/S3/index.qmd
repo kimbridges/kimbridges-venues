@@ -1,3 +1,17 @@
 # Preface {.unnumbered}
 
-_Draft pending._
+This document is named for three words that everyone uses and almost no one defines. A cold snap. A dry spell. A long stretch of trade-wind weather. We say them easily, and we understand each other when we do. But ask how cold a snap has to be, or how many rainless days make a spell, and the agreement falls apart. Still, the words point at something real. They name events longer than a day and shorter than a climate: the middle of the time scale, from weeks to years.
+
+That middle is where living things respond and where people make decisions. A farmer plans a crop year, a water manager watches a wet season, a vintner waits on a growing season, and a cherry tree adds up the warmth of a spring. It's also the scale that the reports we read and watch tend to leave out. The nightly forecast covers the next few days. Climate summaries cover thirty years. The claim of this document is that the middle deserves its own measurements, its own displays and its own words, and that providing them is now easy.
+
+The examples come mostly from the environment, because it's planet-wide in scope and underlies so much else. Many come from Hawaiʻi, where I live and do most of my work. Others come from the cherry trees around Washington's Tidal Basin, the maples of Kyoto, a Pomerol wine estate, a tide gauge in San Francisco and a barograph in Topeka. Personal stories run through them: the lupine hillside of my childhood, the rain gauges along the Mauna Loa Road in the early 1970s, the tsunami memorial at Laupāhoehoe. A scale is easier to grasp when you've lived through it.
+
+The chapters follow a path in three parts. The first, *The Missing Middle*, describes the gap and the words for what lies in it: snaps, spells and stretches, and the event time that frames them. The second, *Reading the Middle*, shows ways to see it: accumulation, the living calendar of plants and the recorders they leave, this year against the envelope of past years, and the moving landscape of the atmosphere. The third, *Living with the Middle*, follows the people who work at this scale, looking forward and backward; the friction that once kept the middle out of reach; and the frozen categories that fail when rare events arrive. A Prologue opens with two versions of the same weathercast, and a Closing borrows an idea from Isaac Asimov.
+
+Most figures are built from public data, fetched when the figure was drawn, and several are live. They show the weather of the week this document was written, in late November 2026, and a forecast for Honolulu's wet season that will be judged in May 2027. The R code behind each figure is one click away. It's short, because the work is done by spellr, a companion R package. Rerun the code and the figures update. Change the place and they become your figures. That's the intended use: here are examples; now find your own with the tools provided. Appendix A gathers the figures into a catalog, and Appendix B holds a few animations that show the middle scale in motion.
+
+This is the second of three related documents about boundaries. The first, *Measurements Require Categories*, is about boundaries in value. This one is about boundaries in time. The third will take up boundaries in space.
+
+It was written jointly by me and Claude, an AI model made by Anthropic. Claude helped find and check the data, build the figures and the spellr package, and draft the text.
+
+A forecast tells us what's next. A normal tells us what's usual. The middle tells us where this year stands.

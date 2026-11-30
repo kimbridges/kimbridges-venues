@@ -1,3 +1,425 @@
 # The Catalog
 
-_Draft pending._
+This appendix gathers the document's figures in one place, picture first. Each picture opens the figure in its chapter, where the code that drew it waits in a dropdown, and the line beneath it names the spellr function that does the work. After the pictures come the tools: the spellr functions by group, the datasets that ship with the package, where the data come from, the photographs and the cover, and the software. The animations are in Appendix B.
+
+```{r}
+#| label: setup-catalog
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+## formatted tables
+library(gt)
+```
+
+## The figures
+
+### 1 · Two Ends and a Gap
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/two_ends/time_scales.png)](two_ends.qmd#fig-time-scales)
+
+@fig-time-scales · The two ends and the gap\
+`fig_time_scales()`
+:::
+:::
+
+### 2 · Snaps, Spells and Stretches
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/three_words/three_words_topeka.png)](snaps.qmd#fig-three-words)
+
+@fig-three-words · Three words on one winter\
+`fig_three_words()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/dry_spells/hnl_station_moves.png)](snaps.qmd#fig-station-moves)
+
+@fig-station-moves · A station's moves in its record\
+`fig_station_moves()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/dry_spells/hnl_dry_spell_disagreement.png)](snaps.qmd#fig-disagreement)
+
+@fig-disagreement · Five operations, one word\
+`fig_spell_strip()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/dry_spells/hnl_dry_spell_operations.png)](snaps.qmd#fig-operations)
+
+@fig-operations · How dry, by operation\
+`fig_spell_operations()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/dry_spells/hnl_vs_manoa_dry_spells.png)](snaps.qmd#fig-across-street)
+
+@fig-across-street · Two gauges 13 km apart\
+`fig_two_gauges()`
+:::
+:::
+
+### 3 · Calendar Time and Event Time
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/event_time/troughs.png)](event_time.qmd#fig-troughs)
+
+@fig-troughs · Where a year could begin\
+`fig_troughs()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/irp_1973/irp_rain_calendar_vs_eventyear.png)](event_time.qmd#fig-event-years)
+
+@fig-event-years · Calendar year and event year\
+`fig_event_years()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/event_time/rain_periods_honolulu.png)](event_time.qmd#fig-rain-periods)
+
+@fig-rain-periods · Periods of rain, not amounts\
+`fig_rain_periods()`
+:::
+:::
+
+### 4 · Accumulation
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/accumulation/traps_phoenix.png)](accumulation.qmd#fig-traps)
+
+@fig-traps · Trap catches on two scales\
+`fig_traps()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/accumulation/degree_days_phoenix.png)](accumulation.qmd#fig-degree-days)
+
+@fig-degree-days · Degree-days and wandering dates\
+`fig_degree_days()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/accumulation/co2_intervals.png)](accumulation.qmd#fig-intervals)
+
+@fig-intervals · One record, four intervals\
+`fig_intervals()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/accumulation/hardiness_topeka.png)](accumulation.qmd#fig-hardiness)
+
+@fig-hardiness · A hardiness zone is an average of snaps\
+`fig_hardiness()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/fire/fire_return.png)](accumulation.qmd#fig-fire-return)
+
+@fig-fire-return · Fire return set by accumulation\
+`fig_fire_return()`
+:::
+:::
+
+### 5 · The Living Calendar and Its Recorders
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/living_calendar/cherry_phases.png)](living_calendar.qmd#fig-cherry)
+
+@fig-cherry · The Tidal Basin cherries, year by year\
+`fig_cherry_phases()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/living_calendar/japan_fronts.png)](living_calendar.qmd#fig-japan)
+
+@fig-japan · Japan's two fronts\
+`fig_japan_fronts()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/living_calendar/tree_rings.png)](living_calendar.qmd#fig-tree-rings)
+
+@fig-tree-rings · Measuring rings, not counting them\
+`fig_tree_rings()`
+:::
+:::
+
+### 6 · This Year Against the Envelope
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/envelope/hnl_envelope_wy2026.png)](envelope.qmd#fig-envelope)
+
+@fig-envelope · This year against the envelope\
+`fig_envelope()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](photos/Tree_down_in_Volcano.jpg)](envelope.qmd#fig-volcano)
+
+@fig-volcano · The morning after, Volcano\
+Photograph
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/envelope/hawaii_hurricanes.png)](envelope.qmd#fig-hurricanes)
+
+@fig-hurricanes · Hurricane tracks near Hawaiʻi\
+`fig_hurricanes()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/envelope/sf_tide_threshold.png)](envelope.qmd#fig-tides)
+
+@fig-tides · A small addition, a large impact\
+`fig_tide_threshold()`
+:::
+:::
+
+### 7 · The Moving Landscape
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/moving_landscape/where_500hpa.png)](moving_landscape.qmd#fig-where-500)
+
+@fig-where-500 · Where is 500 hPa?\
+`fig_where_500hpa()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/moving_landscape/pressure_terrain.png)](moving_landscape.qmd#fig-terrain)
+
+@fig-terrain · Pressure as terrain\
+`fig_pressure_terrain()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/moving_landscape/rivers_of_air.png)](moving_landscape.qmd#fig-rivers)
+
+@fig-rivers · Rivers of air\
+`fig_rivers_of_air()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/moving_landscape/topeka_barograph.png)](moving_landscape.qmd#fig-barograph)
+
+@fig-barograph · A barograph under the moving landscape\
+`fig_barograph()`
+:::
+:::
+
+### 8 · Forward and Backward
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/drought_live/hnl_live_wy2027.png)](forward_backward.qmd#fig-live)
+
+@fig-live · A forward call, frozen and judged\
+`fig_live()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/hydro_illogical/hydro_illogical.png)](forward_backward.qmd#fig-apathy)
+
+@fig-apathy · The hydro-illogical cycle measured\
+`fig_apathy_gap()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/vintage/petrus_vintage.png)](forward_backward.qmd#fig-vintage)
+
+@fig-vintage · On and off vintages\
+`fig_vintage()`
+:::
+:::
+
+### 9 · Friction, Then and Now
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/friction/irp_dates.png)](friction.qmd#fig-irp-dates)
+
+@fig-irp-dates · The same readings, two date rules\
+`fig_irp_dates()`
+:::
+:::
+
+### 10 · Frozen Categories and Rare Events
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/rare_events/return_periods.png)](rare_events.qmd#fig-return)
+
+@fig-return · What "a 100-year event" means\
+`fig_return_periods()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/rare_events/flood_days.png)](rare_events.qmd#fig-flood-days)
+
+@fig-flood-days · A fixed line, crossed more often\
+`fig_flood_days()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/rare_events/tsunamis.png)](rare_events.qmd#fig-tsunamis)
+
+@fig-tsunamis · A little number times a big number\
+`fig_tsunamis()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](photos/Laupahoehoe_memorial.jpg)](rare_events.qmd#fig-memorial)
+
+@fig-memorial · The Laupāhoehoe memorial\
+Photograph
+:::
+:::
+
+## The spellr functions
+
+spellr holds the functions behind every figure, so each chapter's code stays to a few lines. The table lists them by group, with the one-line description from each function's help page. In R, `?fig_envelope` (for example) opens the full page, with its arguments and an example.
+
+```{r}
+#| label: tbl-functions
+#| tbl-cap: "The spellr functions, by group."
+#| code-summary: "Show the code"
+
+## the groups, as in the package's own help page (?spellr)
+groups <- list(
+  "The time scales" = "s3_time_scales",
+  "Data" = c("ghcn_daily", "daily_normal", "wet_days_by_year"),
+  "Three words" = "three_words",
+  "Dry spells" = c("ds_strict", "ds_gap", "ds_hyst", "ds_window", "ds_hmm",
+                   "ds_all", "ds_daymask", "ds_summary", "ds_agreement", "ds_compare"),
+  "Records" = "station_move_ratio",
+  "Event time" = c("event_year", "rain_trough", "asos_hourly_rain", "rain_events"),
+  "Accumulation" = c("dd_single_sine", "degree_days", "dd_dates", "annual_extreme_min",
+                     "hardiness_zone", "co2_mauna_loa", "interval_changes",
+                     "fire_model", "trap_model"),
+  "The living calendar" = c("jma_phenology", "japan_fronts", "tree_rings_prep"),
+  "The envelope" = c("envelope_prep", "envelope_bands", "hurricane_tracks",
+                     "hurricane_seasons", "hh_islands", "tide_get", "tide_hours"),
+  "The moving landscape" = c("p_of_z", "z_of_p", "gfs_get", "gfs_grid",
+                             "wind_contour_angles"),
+  "Forward and backward" = c("live_get", "oni_cpc", "live_season", "live_call",
+                             "live_update", "running_rain", "drought_episodes",
+                             "vintage_weather"),
+  "Friction" = "irp_date_check",
+  "Rare events" = c("return_chance", "flood_days", "tsunami_events"),
+  "Figures" = sort(grep("^fig_", getNamespaceExports("spellr"), value = TRUE)),
+  "Saving" = "save_png")
+
+## the title line of each help page
+rd <- tools::Rd_db("spellr")
+names(rd) <- sub("\\.Rd$", "", names(rd))
+rd_title <- function(f) {
+  r <- rd[[f]]
+  paste(unlist(r[vapply(r, function(x) attr(x, "Rd_tag") == "\\title", logical(1))]),
+        collapse = "")
+}
+
+## one row per function
+fns <- data.frame(group = rep(names(groups), lengths(groups)),
+                  fn = paste0(unlist(groups), "()"),
+                  what = vapply(unlist(groups), rd_title, character(1)))
+fns$what <- sub("^Figure: ", "", fns$what)
+
+## every exported function should appear exactly once
+stopifnot(setequal(sub("\\(\\)$", "", fns$fn), getNamespaceExports("spellr")))
+
+gt(fns, groupname_col = "group") |>
+  cols_label(fn = "Function", what = "What it does") |>
+  tab_style(style = cell_text(font = "monospace"), locations = cells_body(columns = fn))
+```
+
+## The datasets
+
+Five datasets ship with spellr. They hold records that were transcribed by hand, are slow to fetch, or capture a moment that the live sources won't keep.
+
+```{r}
+#| label: tbl-datasets
+#| tbl-cap: "The datasets in spellr."
+#| code-summary: "Show the code"
+
+## the datasets, with the chapters that use them
+ds <- data.frame(
+  dataset = c("irp_rain", "dc_cherry", "gfs_20261125", "topeka_nov2026", "petrus_livex"),
+  chapter = c("3, 9", "5", "7", "7", "8"))
+## what each holds, from its help page, and its size
+ds$what <- vapply(ds$dataset, rd_title, character(1))
+ds$rows <- vapply(ds$dataset, function(d) {
+  x <- get(d, envir = asNamespace("spellr"))
+  if (is.data.frame(x)) format(nrow(x), big.mark = ",") else "list"
+}, character(1))
+
+gt(ds) |>
+  cols_label(dataset = "Dataset", chapter = "Chapter", what = "What it holds", rows = "Rows") |>
+  tab_style(style = cell_text(font = "monospace"), locations = cells_body(columns = dataset))
+```
+
+## Where the data come from
+
+Nearly every figure reads its data from a public source when the code runs. These are the sources, and the functions that read them.
+
+| Source | What it supplies | spellr functions |
+|----|----|----|
+| NOAA NCEI, Global Historical Climatology Network–Daily | daily rain and temperature at stations worldwide | `ghcn_daily()` |
+| Iowa Environmental Mesonet (Iowa State University) | hourly observations from airport (ASOS) stations | `asos_hourly_rain()` |
+| NOAA Global Monitoring Laboratory | the Mauna Loa carbon dioxide record | `co2_mauna_loa()` |
+| Japan Meteorological Agency | cherry flowering and maple coloring dates | `jma_phenology()` |
+| National Park Service, "Bloom Watch" | Tidal Basin cherry bloom stages | dataset `dc_cherry` |
+| International Tree-Ring Data Bank, via the dplR package | Mesa Verde Douglas-fir ring widths (co021) | `tree_rings_prep()` |
+| NOAA NCEI, IBTrACS | hurricane tracks in the eastern and central Pacific | `hurricane_tracks()` |
+| NOAA CO-OPS (Tides and Currents) | water levels, predictions, flood thresholds, sea level trends | `tide_get()`, `flood_days()` |
+| NOAA NCEP, GFS analyses via NOMADS | the atmosphere on a 0.25° grid | `gfs_get()` |
+| NOAA Climate Prediction Center | the Oceanic Niño Index | `oni_cpc()` |
+| Liv-ex | Petrus market prices by vintage | dataset `petrus_livex` |
+| IBP Island Ecosystems IRP technical reports | weekly rain on Mauna Loa and at Kīlauea, 1971–1975 | dataset `irp_rain` |
+| NOAA NCEI, Hazard Event Library (HazEL) | Pacific tsunami events and run-ups | `tsunami_events()` |
+
+: Public sources read by spellr. {#tbl-sources}
+
+Most of these calls take a few seconds. Several functions, `ghcn_daily()` and `tide_get()` among them, can keep a local copy of what they fetch, so a second run is faster; `live_get(refresh = TRUE)` fetches the latest wet-season data.
+
+## Photographs and the cover
+
+Both photographs are mine: the tree down near Volcano Village on March 14, 2026 (@fig-volcano), and the memorial at Laupāhoehoe Point (@fig-memorial).
+
+The cover and the logo are an artistic rendering of a photograph I took of stilt houses in Cambodia, which first appeared in my story *Wandering in Angkor*. The rendering added the flood. It wasn't flood season when I was there, but the houses are built for it (Chapter 6).
+
+## Software
+
+The document was built with Quarto, and the figures were drawn in R with spellr and the packages below.
+
+```{r}
+#| label: tbl-software
+#| tbl-cap: "Software used for this build."
+#| code-summary: "Show the code"
+
+## the packages spellr imports or suggests, read from its DESCRIPTION file
+desc <- utils::packageDescription("spellr")
+deps <- unlist(strsplit(paste(desc$Imports, desc$Suggests, sep = ","), ","))
+deps <- trimws(sub("\\(.*", "", deps))
+deps <- sort(setdiff(deps[nzchar(deps)],
+                     c("grDevices", "stats", "tools", "utils", "testthat")))
+pkgs <- c("spellr", deps, "gt")
+## their versions, with R and Quarto at the top
+ver <- function(p) tryCatch(as.character(packageVersion(p)), error = function(e) "not installed")
+software <- data.frame(
+  software = c("R", "Quarto", pkgs),
+  version = c(paste(R.version$major, R.version$minor, sep = "."),
+              as.character(quarto::quarto_version()),
+              vapply(pkgs, ver, character(1))))
+gt(software) |> cols_label(software = "Software", version = "Version")
+```

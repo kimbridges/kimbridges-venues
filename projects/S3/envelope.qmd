@@ -1,6 +1,6 @@
 # This Year Against the Envelope
 
-Climate sits at one end of the time scale: an average of temperature and rain over many years. The nightly weather report sits at the other: hourly temperatures and the chance of rain over the next few days, mostly predictions. The scales in between are ones most people never meet. That middle is the realm of the ecologist, and the question I keep coming back to lives there. What is this year's rain like compared with the years before it, with the wettest and driest years marking the boundaries? Answering that question gives the context, and the variability, that reports from the two ends leave out.
+Chapter 1 set out the two ends of the time scale and the gap between them. The question I keep coming back to lives in that gap. What is this year's rain like compared with the years before it, with the wettest and driest years marking the boundaries? Answering that question gives the context, and the variability, that reports from the two ends leave out.
 
 For a long time the answer was a diagram in my head and nowhere else. This chapter puts it on paper. It's a simple idea: draw this year's trace over an envelope made from the past years. Then it adds two things that make the envelope useful. The first is a set of words. People already have everyday words for the odds, and the envelope shows what those words mean. The second is the threshold. Some of the most important lines on the chart are not percentiles at all. They are the levels where water goes over a wall or into a street.
 

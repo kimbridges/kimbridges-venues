@@ -1,3 +1,51 @@
 # Closing: An Open Psychohistory {.unnumbered}
 
-_Draft pending._
+When I step back from these chapters and try to see them all at once, the picture that comes to mind is from Isaac Asimov's *Foundation*. A mathematical model holds the equations that state the probabilities of the kinds of events this document has been about: the late spring, the dry wet season, the flood that comes back sooner than its label says. A few scientists understand the model and guard it, to protect the generations that follow. It's a fun image. It's also a useful one. Where our work matches Asimov's, and where it doesn't, says a good deal about what the middle scale asks of us.
+
+## Seldon's science
+
+Asimov wrote the Foundation stories for *Astounding Science Fiction* between 1942 and 1950, and they were collected as three books: *Foundation* (1951), *Foundation and Empire* (1952) and *Second Foundation* (1953). In 1966 the trilogy won a one-time Hugo Award for Best All-Time Series.
+
+The story turns on Hari Seldon, a mathematician who invents psychohistory, "that branch of mathematics which deals with the reactions of human conglomerates to fixed social and economic stimuli." It can't predict what any one person will do. It can predict what a very large population will do, and Seldon's equations show that the Galactic Empire will fall. He can't stop the fall, but he can shorten the dark age that follows it. He sets up a Foundation at the edge of the galaxy and leaves a plan. At each turning point, a Seldon Crisis, his recorded image appears in a Time Vault to tell the Foundation where it stands. A hidden Second Foundation of psychohistorians watches over the plan and keeps it on course.
+
+Psychohistory rests on conditions. The population must be large enough for statistics to work. And the population must not know what the model predicts, because people who know will change what they do. A later character adds two more: society will not change in any fundamental way, and human reactions to stimuli will stay constant.
+
+## What we share with Seldon
+
+Much of this document is psychohistory on a smaller stage, and the parallels are close.
+
+Psychohistory predicts crowds, not people. A return period works the same way (Chapter 10). A "100-year" flood says nothing about which year the water comes. It's a statement about frequency, true only across many years: over a 30-year mortgage, about one chance in four. Chapter 8's forward call for Honolulu's wet season is the same kind of statement. Made on November 27, 2026, it says a dry season is favored, about 3 chances in 4. It's a prediction about a season, months of weather taken together, not about any one day.
+
+A Seldon Crisis is expected in kind but not in detail. So is a snap. A fire needs a stretch to build the fuel and a spell to dry it before a spark matters (Chapter 8). We can't say which afternoon brings the spark. We can say when the state and the load make a snap likely.
+
+The Time Vault is an external memory with a schedule. Chapter 10 gathered others: the tsunami stone above Aneyoshi, the Laupāhoehoe memorial, the map of hurricane tracks around Hawaiʻi. Each one holds a warning for people who weren't there. Chapter 8's forward call is a small vault of its own: frozen in a file in November, opened in May, when the season has had its say.
+
+And psychohistory's built-in assumption is ours too. "Fixed" stimuli and no fundamental change add up to stationarity, the assumption that the envelope of variability holds still. Asimov knew it was the weak point. In *Foundation and Empire*, a mutant called the Mule appears, a conqueror the plan never anticipated. When the Time Vault opens on schedule, Seldon's recording speaks to the crisis the plan expected, not the one at hand. That's a frozen category in fiction: a message prepared for a world that held still, played to one that didn't. The flood lines and hardiness zones of Chapter 10 are recordings of the same kind. They're useful only as long as someone checks them against the world.
+
+## Where we part company
+
+The difference is the second condition. Seldon's plan works only if people don't know about it. That's why the Second Foundation hides. Ours works only if people do. The second weathercast in the Prologue is useful because it's said out loud. "We usually get four or five big pulses" changes what a listener does: a gardener plants, a water manager weighs a call for conservation, a family clears the gutters. In Asimov's terms, telling people spoils the prediction. In ours, acting on it is the whole point. Around Siem Reap, the traditional houses stand on stilts because everyone knows the flood will come, and the knowledge is built into the houses (Chapter 6).
+
+The guardians are different too. Asimov's model lived in a few heads behind closed doors. When I started, ours wasn't much more open. The IRP weather records of the early 1970s went from rain gauges and paper charts to punched cards to printed reports, and anyone who wanted to ask them a new question had to start nearly from scratch (Chapter 9). That was friction, and it wasn't anyone's fault. What we did then was OK; it was what the tools allowed. The friction is mostly gone now. The records in this document came from public archives, the functions that read them are in a package anyone can install, and every figure can be redrawn with a few lines of code. The model isn't in a vault. It's on the table.
+
+So this document is an open psychohistory. It keeps Seldon's mathematics of large numbers, and his respect for the crisis that comes in kind if not in detail. It drops the secrecy. There's no Second Foundation. The guardians are anyone who reruns the code.
+
+## Keeping it open
+
+An open model needs a different kind of care from a secret one.
+
+It has to be rerun. The records grow every day, and important things are happening all the time: a tide that crosses the flood line on a calm morning, a cherry peak earlier than the last, a wet season that falls behind after New Year. A figure drawn once is a recording in a vault. A figure redrawn on a schedule is a conversation with the world.
+
+It has to be checked. Every envelope, zone and return period comes from a span of years. The span should be stated, and moved forward. When the world shifts, the categories should shift with it, openly, so that no one plays an old recording to a new crisis.
+
+And it has to be said. The middle scale has its words, snap, spell and stretch among them, and they carry the most when numbers come with them: four or five pulses, 3 chances in 4, 14.6 hours of water above the line. Those numbers belong in the evening news, in the water manager's briefing and in the gardener's notebook.
+
+Seldon left his plan to a few guardians and a sealed vault. We'd rather leave ours to the people on both sides of the evening broadcast: a forecaster willing to give the second weathercast, and listeners who know what it means. Then, when a cold front moves in on Thursday, someone will say that it should be the start of our rainy season, and that we'll keep track of the pulses as the season goes on. That's a small piece of psychohistory, said out loud.
+
+## Notes and sources {.unnumbered}
+
+- The Asimov image is mine (November 2026).
+- Isaac Asimov, *Foundation* (Gnome Press, 1951), *Foundation and Empire* (1952) and *Second Foundation* (1953). The stories first appeared in *Astounding Science Fiction*, May 1942 to January 1950. Hugo Award for Best All-Time Series, 1966.
+- Seldon's definition of psychohistory and its axioms (Seldon's two; Ebling Mis's two): Wikipedia, "Psychohistory (fictional science)"; *Social Science Space*, "Isaac Asimov's critique of algorithmic thinking" (2025).
+- The Mule, unforeseen by the plan, and the Time Vault: *Foundation and Empire*; EBSCO Research Starters, "The Foundation Trilogy by Isaac Asimov."
+- Stationarity: P. C. D. Milly and others (2008), "Stationarity is dead: whither water management?" *Science* 319: 573–574 (see Chapter 10).

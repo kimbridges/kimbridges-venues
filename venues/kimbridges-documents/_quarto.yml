@@ -20,6 +20,7 @@ project:
     - pubmaps/**
     - r_api/**
     - r_basics/**
+    - s3/**
     - seasonalityr/**
     - sitemaps/**
     - smart_car/**

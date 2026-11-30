@@ -1,3 +1,81 @@
 # Two Ends and a Gap
 
-_Draft pending._
+Early in my career, Helmut Lieth told me, in essence, that old ecologists become phenologists. The comment came out of the blue. Here was a famous person making a statement that was clearly close to his heart. If you had just a few minutes, toward the end of your career, to give advice to a beginner in your field, what would you say? That's how Lieth's comment felt to me. It's the sort of thing you don't forget. And he was right, but I only discovered that years later.
+
+Lieth is best known for the climate diagram he developed with Heinrich Walter, which fills a world atlas, and in 1974 he edited a book that made the case for phenology as a tool for studying ecosystems. As a young ecologist, I took his remark to mean that it takes years of study to see why the timing of flowering, leafing and migration matters. What I understood only later is that phenology lives in a particular part of the time scale. It isn't the weather of a single day, and it isn't the climate of a place. It's the season as it unfolds: weeks of warmth adding up to a bloom, a dry spell holding back the grass, a late frost catching the buds. That middle part of the time scale is the subject of this document.
+
+```{r}
+#| label: setup-two-ends
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/spellr")
+library(spellr)
+```
+
+## The two ends
+
+People interested in rain, temperature and the like focus on one of two things. One is the weather: daily or weekly, current measurements or short-term predictions. The other is climate: the long-term average of all that short-term data, with its own predictions at the scale of decades. The nightly news weather segment is the first end. It gives hourly temperatures and the chance of rain over the next few days, and most of it is prediction. The climate normal is the second end. It gives a single average for each month, computed from 30 years.
+
+This document is about what lies between: more than a day or two, and often a good part of the year. It's the scale a farmer uses to plan the year's crops, and the scale a wine connoisseur uses to judge a vintage. People generally don't meet this scale in the reports they read and watch. It's the realm of the ecologist.
+
+The document began as a visceral reaction to that nightly report, the first of the two weathercasts in the Prologue. The weather is presented without the context of the season. Thursday's rain is just Thursday's rain. Is it the start of the wet season or a stray shower in a dry year? Is this week cold for November, or only cold compared with last week? What's missing is context, and the context lives in the middle.
+
+There's another way to put it. Weather is experienced and climate is computed, but the middle scale is the one people remember. "The winter of '78." "A late spring." "A good vintage." Those phrases name seasons, not days and not averages, and we have everyday words for the patterns inside them. Chapter 2 starts with three of those words: snaps, spells and stretches.
+
+## Prediction pulled the focus
+
+How did the middle get lost? Here is my speculation.
+
+The nightly weather report isn't very old, and its emphasis is prediction: tomorrow, expect a high of 87. One local channel calls its segment "First Alert Weather." Its concern is the next big event, the storm coming at us. As the story I remember goes, we didn't know where weather came from until the telegraph. Communication drove forecasting, and satellites, with computer models, later lifted it to a higher level. Our prediction-oriented capabilities, and not just in weather, have pulled the focus away from what we once did with the middle.
+
+The history bears that out. In 1847 Joseph Henry, the first Secretary of the Smithsonian Institution, realized that storms in the United States generally move from west to east, and he saw that the telegraph could warn observers ahead of an advancing storm. By the end of 1849, about 150 volunteers were sending weather observations to the Smithsonian, many of them by telegraph, and Henry used the dispatches to make a large daily weather map. Forecasting was born to catch the sudden event, the news of a storm outrunning the storm. When the federal government took over weather reporting in 1870, its first job was storm warnings. "First Alert" is the same lineage.
+
+The middle didn't disappear. It went to specialists: crop and weather bulletins for farmers, drought monitors, water managers, seasonal outlooks that are issued but seldom broadcast. The public channel kept the storms.
+
+## The almanac and the averages
+
+Before daily forecasts, many people relied on an almanac. *The Old Farmer's Almanac*, published since 1792, offered long-range weather forecasts alongside planting charts and tide tables. Its time frame was the middle: the season, the coming winter, the right week to plant. Its method was weak. When independent meteorologists have checked its monthly forecasts against station records, they've found them right about half the time, no better than chance.
+
+In 1938 the almanac's editor, Roger Scaife, tried something radical. He dropped the weather forecasts and printed temperature and precipitation averages instead. The public outcry was so great that the forecasts came back the next year, and the decision went down as the almanac's greatest blunder.
+
+That episode captures the problem. Readers were offered the climate end, the averages, and rejected it. They wanted a forecast, even an unskilled one. Neither end answered the question they really had: what kind of season is this turning out to be? That's the question the almanac pretended to answer, and the question this document tries to answer with data.
+
+## The frog and the measurement interval
+
+There's an old parable about a frog in a pot of slowly heating water. The frog checks the water every few seconds. The change between readings is too small to notice, so it never sees the pattern. If it checked every minute, the change would be obvious. (Real frogs, given the chance, jump out. The parable is about attention, not frogs.)
+
+Daily weather is the same. From one day to the next the change is too small to see a pattern, except in the extremes. The pattern appears at a longer interval, a week or more, and especially when this season is set against the seasons before it. The middle of the time scale is partly a matter of choosing the right interval to look at, and partly a matter of adding things up. Chapter 4 shows how much a running total can reveal that daily values hide, and Chapter 6 sets this year against the envelope of past years.
+
+## A map of the scales
+
+@fig-time-scales lays out the subjects of this document on one time axis, from an hour to a thousand years. The nightly forecast covers the first week. The climate normal is a 30-year average. Between them lie the snap and the spell, a front passing a station, the waves of the westerlies, a cherry peak and Kyoto's maple color, a wet season, a vintage, an El Niño, a drought. At the far end, records kept by trees and catalogs of rare events stretch the middle out into centuries.
+
+![Two ends and a gap: the subjects of this document on a logarithmic time axis, with the chapter where each appears.](figures/two_ends/time_scales.png){#fig-time-scales width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-time-scales
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the subjects of this document, with their spans in days and their chapters
+s3_time_scales()
+
+fig_time_scales()
+```
+
+The document follows that map in three parts. Part I, *The Missing Middle*, names the gap and gives it a vocabulary: this chapter, then the three words (Chapter 2) and the question of when a year begins (Chapter 3). Part II, *Reading the Middle*, gives four ways to see it: running totals (Chapter 4), plants as a calendar (Chapter 5), this year against the envelope of past years (Chapter 6), and pressure as a moving landscape (Chapter 7). Part III, *Living with the Middle*, turns to people: looking forward and backward (Chapter 8), the friction that once kept the middle out of reach (Chapter 9), and categories that assume the world holds still (Chapter 10).
+
+## Keeping the focus on the middle
+
+As these ideas developed, one principle kept us on course. We often focus on the long-term and short-term ends and forget that the middle of the time scale is how we understand, through context, what is happening at the ends. At least, that's been my focus.
+
+The examples are mostly about the environment: rain, temperature, plants, fire, rivers, the sea. They come from all over the planet, and Hawaiʻi serves as a test throughout, a place where the usual temperate templates often don't fit. Some examples step outside the environment, because the same ideas apply to markets, health and memory.
+
+And every figure comes with the code that made it. Behind each one is a short call to the companion R package, spellr, that fetches public data and draws the picture. A generation ago most of these figures would have taken weeks of work, if they could be made at all. Now they can be redrawn tomorrow, for another place or another year. That's what makes the middle reachable. The data were always there; what was missing was an easy way to look.
+
+## Notes and sources {.unnumbered}
+
+- Helmut Lieth: Wikipedia, "Helmut Lieth" (the Walter–Lieth climate diagrams; *Klimadiagramm-Weltatlas*, with Heinrich Walter, 1960–1967; professor of botany at the University of Hawaiʻi, among other posts). H. Lieth, ed. (1974), *Phenology and Seasonality Modeling*, Ecological Studies 8, Springer.
+- Joseph Henry and the telegraph: Smithsonian Institution Archives, "Joseph Henry: Father of Weather Service" (F. R. Millikan) and "Joseph Henry: A Life in Science"; historyofinformation.com. The Army Signal Service's storm warnings from 1870.
+- *The Old Farmer's Almanac*: almanac.com, "History of The Old Farmer's Almanac" (Scaife, the 1938 edition, the reinstated forecasts); J. Walsh's check of its monthly forecasts (about 51 percent correct for temperature and 52 percent for precipitation), as reported by todayifoundout.com and *Skeptic*.

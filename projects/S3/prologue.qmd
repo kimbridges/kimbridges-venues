@@ -1,3 +1,32 @@
 # Prologue: The Weathercast, Twice {.unnumbered}
 
-_Draft pending._
+It's a November evening in Honolulu, and the weather segment follows the news. The forecaster stands in front of a map of the islands, with a band of cloud angling down from the northwest. The message is short:
+
+> "Rain is forecast for Thursday and it may last a few days."
+
+That's a good forecast. It's probably right, it tells me whether to carry an umbrella, and by Saturday I'll have forgotten it.
+
+Here's the weathercast I'd like to hear instead:
+
+> "That cold front that moves in on Thursday should be the start of our rainy season. We usually get four or five big pulses like we're expecting to start on Thursday. We'll keep track of them as the season progresses."
+
+It's the same rain, falling on the same Thursday. Nothing in the second version needs a better forecast. What it adds is context, and the context comes from three small changes.
+
+First, the rain is placed inside a season. Thursday stops being a date on the calendar and becomes the opening of something. The year that matters to the rain doesn't begin on January 1. It begins when the rain begins.
+
+Second, it carries a norm. "We usually get four or five" says what an ordinary season looks like, and so what an unusual one would look like. One storm is weather. One storm set against the usual run of storms is information.
+
+Third, it starts a count. "We'll keep track" turns a single event into a running total. By February we'd know whether this is a three-pulse year or a six-pulse year, and that's something a farmer, a water manager or a gardener can use.
+
+Season, norm, count. None of them is new. Gardeners count the days between frosts, vintners judge a growing season by the heat it piled up, and anyone who has lived through a drought knows the difference between a dry week and a dry year. But that knowledge lives mostly in people's heads. It rarely appears in the reports we read and watch, and when it does, it usually comes as a single average: the month's "normal."
+
+Why is the second weathercast so rare? Part of the answer is history. Forecasting was born to catch the sudden change, the storm on its way, and it has stayed focused on the next few days. Climate took the other end: averages over thirty years. The scales in between, from weeks to years, fell into the gap. Part of the answer is friction. For most of the last century, the second weathercast would have meant years of daily records gathered and tallied by hand, far too much work for an evening news show. That's no longer true. The records are public, and a short script can fetch them.
+
+There's also a vocabulary to recover. "Four or five big pulses" is a phrase about the middle scale. So are a cold snap, a dry spell and a wet stretch. We use these words all the time, but we rarely ask exactly what they mean, or how a computer would find one in a record.
+
+This document is about the second weathercast: what it takes to say it, what it shows that the first one can't, and how far the idea reaches. Most of the examples come from the environment, and many come from Hawaiʻi, where I live and do most of my work. Each chapter carries the R code that made its figures, so the second weathercast isn't only an idea. You can build it.
+
+## Notes {.unnumbered}
+
+- The second weathercast is my own wording, written in November 2026 as this document took shape. The first is a composite of the forecasts heard most evenings.
+- The three changes are the subjects of later chapters: the season in Chapter 3 (*Calendar Time and Event Time*), the count in Chapter 4 (*Accumulation*), and the norm in Chapter 6 (*This Year Against the Envelope*). The history is in Chapter 1, the friction in Chapter 9, and the vocabulary in Chapter 2.
