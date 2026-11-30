@@ -24,6 +24,8 @@ Mechanism 4.
 - **PUBLISHED** to kimbridges-documents as `/s3/`, the twenty-sixth document (see `proj_kimbridges_documents.md`). Verified live from R.
 - **Gotchas:** (1) a full book render emptied `_output` and Drive left a ghost folder that blocked rebuilding until Kim cleared it (cf. Finding 054); (2) files committed through the device bridge gain a ~5.8 KB C2PA chunk -- pixels identical, md5s differ; (3) a device_commit made seconds after a container write can pick up the pre-write file -- recommit under a new path.
 
+**Evening addendum (to ~20:40):** M7.4 Rat Islands earthquake (no tsunami threat to Hawai'i) prompted a dashboard idea for S3's live pieces and Kim's Doak Cox P-wave story (filed for a ch.10 revision). **MWT restarted:** new `ideas_MWT.md` (digest + verbatim MWT material from `ideas_three_documents.md`, which keeps its sections until the held archive move) and folder `Projects\MWT` (sources, background, data, figures, photos, R; README). Kim's 1975-76 computer cartography seminar papers saved to `MWT\sources\Geog750_Flier.pdf`: Thiessen polygons were NOT taught (evidence for 'the missing map'); TA Tom Giambelluca (Rainfall Atlas of Hawai'i); Tom Patterson (Equal Earth, adopted by the UN 2026-09-04; Natural Earth); Ev Wingert's conversion from the darkroom; the CIA World Data Bank tapes; tiles need a boundary, and the projection enters twice. No formal MWT intake yet.
+
 **Open / next:** rerun `live_update()` periodically to Apr 30, 2027 (the ch.8 forward call is judged in May); proj_spellr.md + index row created at this close; the ideas-file archive move (held by Kim; file now ~300 KB); C:\temp scratch folders can be cleared; next focus is Kim's choice (MWT is the trilogy's remaining document).
 
 ---

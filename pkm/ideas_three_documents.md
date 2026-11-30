@@ -3310,6 +3310,14 @@ Claude (NOT ruled): Kim's point puts all three S3 terms in one process -- fuel a
 - RULED: Appendix A accepted; the whole document judged complete. Next: spellr to GitHub (kimbridges/spellr), then S3 to kimbridges-documents as /s3/ (the slug planned at the MRC publication).
 - Kim (verbatim, 19:26): 'Sorry for the delay. I got interrupted. Good news! It all works well. The document is on the website and it looks very good. This has been an important project for me. Thanks for the collaboration. We've added something that's likely quite useful. We should both feel good about that.'
 - PUBLISHED 2026-11-29: S3 live at https://kimbridges-documents.netlify.app/s3/ (verified from R: index card present, 27 grid items; title, subtitle 'Boundaries in time' and both authors; 14 chapter/appendix pages 200; cover byte-identical, 2,939,504 bytes). spellr live at https://github.com/kimbridges/spellr.
+### 2026-11-29 evening -- after publication
+- Kim (verbatim, 19:35): 'Your reminder of the need to rerun live_update() again reminds me that a dashboard might be a future project. Nancy just showed me that there was just a 7.4 earthquake off Alaska. Something quite timely, right?'
+- Context: M7.4 Rat Islands, Aleutians, 5:08 p.m. HST 2026-11-29; PTWC at 6:27 p.m.: no tsunami threat to Hawai'i; warning for the Aleutians (Samalga Pass to Attu, Pribilofs).
+- Claude (NOT ruled): a dashboard of S3's live pieces (wet season vs the forward call; high-tide flood days; ONI; recent Pacific tsunamis/earthquakes; this year against the envelope), mostly built from existing spellr functions -- a candidate next project.
+- Kim (verbatim, 19:39): 'Yes, the tools are mostly there. A small story that sort of fits tonight. Doak Cox was also the tsunami reporter for Hawaii for some years. We were working on a research project together at the time. One day, as we sat around the conference table, a large earthquake shook the room. Doak, very composed, said something like "that's the p-wave, and here comes the ..." as he did the analysis of the wave pattern in real time.'
+- Kim (verbatim, 19:41): 'Thanks. It has also been a chance to remember Doak. He was a special person. I was glad to have known him.'
+### 2026-11-29 -- MWT moves to its own ideas file
+- At Kim's request (19:49) the MWT material was copied verbatim into `ideas_MWT.md` (with a digest); new MWT ideas are filed there. Project folder created: `Projects\MWT` (sources, background, data, figures, photos, R). This file keeps its MWT sections intact until the archive move Kim is holding.
 ## Next
 
 **2026-10-30: focus returned to the trilogy -- MRC round three (above).** Context moves the boundary

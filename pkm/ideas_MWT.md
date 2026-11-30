@@ -1,0 +1,566 @@
+# Idea capture -- Maps with Tiles (MWT): boundaries in space
+
+_Started 2026-11-29 at Kim's request: a fresh ideas file for the third document of the trilogy ("boundaries in value, space and time"). The MWT material below was copied verbatim from `ideas_three_documents.md` (the source stays intact; line numbers refer to it as of 2026-11-29). New MWT ideas are filed here, above `## Next`._
+
+_Status: CAPTURE ONLY. Formal Mechanism 1 intake (venue / track, `proj_MWT.md`, index row) NOT done. Folder: `G:\My Drive\Projects\MWT\` (sources, background, data, figures, photos, R). Related: `ideas_rehearsals.md` (the map-reading companion: gallery of examples, the cautions checklist), `proj_Voronoi.md` and `proj_tessellr.md` (the methods and the package), `proj_MRC.md` and `proj_S3.md` (the two published documents of the trilogy)._
+
+_Speaker convention: Kim's words and rulings are marked; Claude's proposals are marked NOT ruled unless Kim ruled on them._
+
+## Where things stand (Claude's digest, 2026-11-29; NOT ruled)
+
+- **Title:** working title *Maps with Tiles* (MWT); candidate *The Missing Map* (parallel to S3's missing middle). Subtitle by the trilogy pattern: *Boundaries in space*. The 'map tiles' title collision (web-map tiles) was raised 2026-08-11 and never resolved.
+- **Core idea (Kim, 2026-09-22):** only a few kinds of maps, classed by where boundaries come from (none / given / judged / computed) and by values vs categories at points; the missing cell is category data at points with computed boundaries -- the tile map, unfamiliar because it was too hard to draw by hand. Friction is a major theme (Kim's ruling); reproducible, not objective.
+- **Outline:** 11 chapters after round two (2026-09-23); reshaped 2026-09-25 when the Voronoi methods moved to *The Map That Never Got Drawn* (published 2026-09-27): MWT keeps the concept and cites that book for mechanics; Kipuka Puaulu (canopy-constrained Voronoi) stays as the worked example in the overlay chapter; chapters 5, 6, 9, 11 shrink to summaries.
+- **Later threads (2026-09-29, from the Rehearsals capture):** drought as a trilogy-spanning example; gauge-network change and METAR coverage; botanical gardens; walking-distance tiles around the Skyline station; SCALE as a theme (lawn -> garden -> kipuka -> city -> island).
+- **Open since September:** an expert vegetation map for the overlay; an invasive or diseased-plant point dataset for the counting chapter.
+- **What the two published documents suggest for this one:** a Quarto book in three parts with Prologue, Closing, Preface and a picture-first catalog; figures redrawn from short calls to a companion package (`tessellr` already exists); per-chapter Notes and sources; personal stories in Kim's voice; the inverse and friction as recurring threads. A question to open round three: what is this book's 'second weathercast' -- the everyday map that leaves out what the tile map would show?
+
+## Extracted from ideas_three_documents.md (verbatim)
+
+### A. The trilogy's origin, 2026-08-11 (lines 16-182)
+
+### Kim's outline, as given
+
+Three new documents, tightly to somewhat interrelated, to be **developed in
+parallel**. Working titles:
+
+1. **Baselines, Deviations & Spans**
+2. **Maps with Tiles**
+3. **Measurements Require Categories**
+
+**The overriding philosophical point:** *you don't see something unless you have
+a concept of it.*
+
+**Provenance, and its limits — Kim is explicit that neither prior body of work is
+the basis of the new document:**
+
+- **Maps with Tiles** ← linked to the **tessellation work with Tom Koch**, but
+  not built on it.
+- **Baselines…** ← materials developed for **Will McClatchey** on the span and
+  frequency of low temperatures, relating to the "Spans" section only.
+
+**Origin of the Baselines document:** a visceral reaction to nightly-news weather
+reporting. Weather is presented without climate context. *What's missing is
+context* — and that absence is what points at the third document.
+
+**Consequences Kim names:** because tessellations are unfamiliar to most people,
+and because the climate/weather visualizations will be new to many, the documents
+need **clear expositions and a lot of common-sense examples**. R packages will be
+built.
+
+---
+
+### Claude's response, 2026-08-11
+
+Recorded because the framing may be useful later, not because it is settled.
+
+#### The unification
+
+Not three applications of one philosophy — **one claim in three registers.** *A
+number without its frame is not information.* Categories frame **what**, tiles
+frame **where**, baselines frame **how much**. A complete decomposition rather
+than an assortment.
+
+#### Engines that may already exist — check before scoping
+
+- **`seasonalityr`** (built 2026-06-24) is most of the machinery behind
+  *Baselines*: indices, daylength channel, v2 cue-regime classifier, four
+  validated regional maps. Extend rather than rebuild.
+- **`Koch_voronoi`**, **`plainmaps`**, **`sitemaps`** cover part of *Tiles*.
+- **`bbstruct` / `bbSynth` / `coenosr` / `checklistr`** are the instrumentation
+  for *Categories*.
+
+#### Strongest version of each, and the trap
+
+**Baselines, Deviations & Spans.** Trap: the TV-weather critique is crowded
+ground. What is Kim's own is the three-way decomposition, and especially
+**span** — *the news reports extrema; organisms respond to durations.* A frost
+is not "it hit 30°F," it is "below freezing for seven hours." Degree-hours below
+threshold, not the nightly low. Botanically grounded; the McClatchey link.
+Second sharp point: **the baseline itself moves** — the 30-year normal is
+re-based each decade, so warming partly hides inside the redefinition of
+"normal."
+
+**Maps with Tiles.** Trap: a math-appreciation piece about attractive tilings.
+Strong version: **every map that shades by area has already chosen a
+tessellation, and the choice changes the answer** — the Modifiable Areal Unit
+Problem, Kim's own discipline, with gerrymandering as the example readers
+already have intuitions about. Voronoi as the contrast: a tessellation generated
+*by* the data rather than imposed on it. Thiessen polygons for rain-gauge
+catchments; area-per-plant in competition studies.
+
+**Measurements Require Categories.** Most philosophically exposed, so it needs
+the most instrumented example — and Kim owns the best one available.
+**Braun-Blanquet cover-abundance classes are a category system imposed on a
+continuum**; the classes are neither equal-width nor cleanly ordinal; every
+downstream analysis inherits the choice. COENOS is reconstructed, the oracles
+decoded, and `bbSynth` can show what different class boundaries do to identical
+vegetation. Plus species concepts — lumpers and splitters counting one plot and
+getting different numbers — where `checklistr` already handles determination
+conflicts.
+
+#### Open problems raised, not resolved
+
+1. **Title collision: "Maps with Tiles."** *Map tiles* are XYZ / slippy-map
+   raster and vector tiles served from a tile server. A technical reader will
+   expect a web-cartography how-to. The content is tessellation, partition and
+   areal units; the title should say so.
+
+2. **Order: discovery vs exposition.** Kim's listed order is the DISCOVERY order
+   — weather led to categories. Logical priority runs the other way: categories
+   are prior to partitions, which are prior to baselines. But abstraction has to
+   be earned pedagogically, which argues for Categories LAST, as synthesis.
+   These pull against each other and do not resolve by preference. **The answer
+   determines whether this is three documents or one book in three parts** —
+   the largest structural question on the table, deliberately left open.
+
+3. **The trilogy needs its own counterexample, or it is an advertisement.**
+   "You don't see it unless you have a concept of it" is true; the inverse is
+   equally true and more interesting — **a concept also makes you see what is
+   not there, and stops you seeing the alternatives.** Braun-Blanquet classes
+   make cover legible and simultaneously stop you noticing the continuum. Lens
+   and blinder in the same act. A critical reader looks for this chapter first.
+   Pointer: Bowker & Star, *Sorting Things Out*.
+
+4. **Package boundaries must be decided BEFORE parallel writing.** Three
+   parallel documents will generate three packages with overlapping utilities.
+   The photoPress / photobookr / Photo_Book consolidation has been open since
+   May for exactly this reason. Proposal to consider: **one shared grammar
+   package plus three thin domain packages** — the reader then learns a single
+   visual vocabulary (baseline, deviation, span, cell) that transfers across all
+   three documents. That binds the trilogy harder than cross-references do.
+
+5. **Parallel ideation, staged production.** The cross-pollination is real and
+   cheap now; develop all three outlines together. Writing three simultaneously
+   is the failure mode — 28 `proj_*.md` currently read Active, and the
+   fully-specified Smart_Car charter has been dormant since 2026-05-08.
+
+---
+
+### Kim's rulings, 2026-08-11
+
+Given at the close of the capture session, in response to the points above.
+
+1. **THREE DOCUMENTS, not one book** — though Kim is explicitly **open to
+   analysing this further**. Open problem 2 is therefore narrowed, not closed:
+   the format is decided, the exposition order is not.
+
+2. **Outlines first, and NOT all three written at once.** Confirms the
+   parallel-ideation / staged-production split. Kim: *"I don't want to get
+   ahead of myself on projects."*
+
+3. **Reuse the existing packages; do not reinvent.** Kim: there are a lot of
+   useful tools in the existing packages and they will be used. Open problem 4
+   (package boundaries) is still live, but the default is now extension of
+   `seasonalityr`, the Voronoi/mapping code and the Braun-Blanquet cluster.
+
+4. **Today's goal was documentation of thinking, not project initiation.**
+   Kim: *"That's one of the deep values of the PKM, in my view."* Recorded
+   because it names what this file is FOR, and guards the next session against
+   reading a capture note as a mandate.
+
+### ★ THE INVERSE — promoted by Kim to a general working principle
+
+**This is the most consequential item in this file, and it is Kim's ruling,
+not a suggestion in passing.**
+
+The point raised was that *"you don't see something unless you have a concept
+of it"* has an equally true and more interesting inverse: **a concept also
+makes you see what is not there, and stops you seeing the alternatives.** A
+category system is lens and blinder in the same act.
+
+Kim's response, 2026-08-11: *"That's the kind of thread that's needed in
+everything we do. It relates, in a vague way, to the way a scientist tries to
+disprove things."*
+
+**So this is not a chapter idea for one document.** Kim has connected it to
+falsification — the discipline of attacking one's own claim rather than
+accumulating support for it. That makes it a candidate for a PKM-level
+principle rather than a trilogy-level one, sitting naturally beside the
+absence-claims rule on `pkm_card.md`: *never assert something is missing
+without proving it* is the same instinct applied to evidence, and this is it
+applied to concepts.
+
+**Deliberately NOT acted on unilaterally.** Whether it belongs in
+`pkm_findings.md`, on the card, or stays here as a documents-level thread is
+Kim's call, and the card carries a hard 6 KB budget. Raised here so the next
+session finds it. *Raised by Claude, elevated by Kim, 2026-08-11.*
+
+
+### B. Friction ruling, 2026-09-22 (lines 387-397)
+
+#### ★ FRICTION -- a major component of S3 and of the trilogy (Kim's ruling, 2026-09-22)
+
+Kim: **"We need to add 'friction' as a major component to the S3 document ...
+We need to make sure we don't forget it."** It arose in the *Maps with Tiles*
+discussion below and applies to all three documents.
+
+The trilogy now has **two spines that feed each other**: a CONCEPTUAL one (no
+concept, no seeing) and a PRACTICAL one (friction). Friction keeps a concept
+unfamiliar; an unfamiliar concept never earns the effort to lower its friction.
+The documents exist to break that loop. (Same theme as the briefing-book method
+spine.)
+
+### C. MWT round two, 2026-09-22 (lines 405-492)
+
+### Maps with Tiles -- round two, 2026-09-22 (evening)
+
+_Title work deferred by Kim ("that can come later")._
+
+**Kim's perspective as an ecologist (vegetation bent).** The familiar maps: a
+base (street map or satellite image) with points, sometimes scaled for a value
+or coloured for a category; with values, an **isopleth** (contour) map after
+interpolating to a grid; a **choropleth** with predefined areas (census units,
+political boundaries) coloured by category with a legend. **Vegetation maps are
+generally the choropleth type: the ecologist does an "entitation"**, viewing the
+area to pick boundaries of relatively homogeneous stands. **What is missing: the
+map with CATEGORY data at points, where each point's category extends as far as
+it can before meeting an adjacent category's area -- a set of tiles -- showing
+each point's "influence."** Kim: we are not familiar with it because of the
+computational complexity of drawing the tiles; people do not do it by hand, as
+they do the others. **Overlooked** outside geography (and maybe public health):
+colleagues would not recognise "Voronoi tessellation" or "Thiessen polygons."
+For vegetation it may be the better way to show pattern from samples. **People
+find it hard to draw good maps; technical difficulty may also limit conceptual
+understanding.** Same shape as S3: familiar methods plus one overlooked one.
+
+**Claude: the five types as a grid** -- rows = where boundaries come from (none /
+computed / given / judged); columns = values vs categories at points. Voronoi
+fills the "categories + computed" cell: **the categorical counterpart of the
+isopleth.** The structure makes the missing type visible (the trilogy's thesis
+in a figure).
+
+**Kim's rulings and additions:**
+- **"Reproducible", not "objective"** (Kim accepted the correction).
+- **Voronoi's real role:** when clear pattern information exists, the expert
+  draws good lines; often it does not, **so no lines are drawn and the analysis
+  is incomplete.** Drawing a good vegetation map is a considerable barrier.
+- **"Friction is a really big idea for this."** If a simple map has high
+  friction, nobody considers complex ones (e.g., the arguments over grid
+  interpolation). **Mapping was hard; now, not so much -- examples will really
+  help** (Kim liked the short R code idea).
+- **Knowing there are just a few kinds of maps makes the problem of creating a
+  map much simpler.**
+- **Decision tree (Kim, 2026-09-22):** attached as a model -- Andrews, Klem,
+  Davidson, O'Malley & Rodgers (1981), *A Guide for Selecting Statistical
+  Techniques for Analyzing Social Science Data*, 2nd ed., ISR, Univ. of
+  Michigan. Map choice can be shown the same way; "for us, it is a much smaller
+  decision tree."
+- **No suitable vegetation map in hand**; Kim will try to find one (needed for
+  the overlay example: plots with coordinates + an expert-drawn map of the same
+  site).
+
+**Claude's proposals (not ruled):** two versions of the tile map -- RAW (tile
+size
+shows sampling density and extrapolation, i.e., its own uncertainty) and
+DISSOLVED (the category pattern); Voronoi's assumptions (boundaries halfway and
+straight, nothing between points counts, edge clipping) -- each method shows and
+hides; Braun-Blanquet link (preferentially placed releves re-encode the expert's
+entitation -- feeds *Measurements Require Categories*); the barrier moved from
+computation to concept (`sf::st_voronoi`, `deldir`); **overlay the Voronoi map on
+the expert map where one exists -- agreement = support, disagreement = the
+expert saw something between samples, or sampling is thin -- the same device as
+S3's disagreement map, possibly trilogy-wide**; good defaults end the
+interpolation arguments; **a spell is a one-dimensional tile** (shared visual
+element with S3); history to check with Tom Koch -- Thiessen 1911; Snow's
+equal-walking-distance line around the Broad Street pump.
+
+**Draft map decision tree (Claude, end of the evening sitting; not yet discussed):**
+
+```
+What is at your points?
++- Location only ---------------------------------> Dot map
++- A VALUE (a measurement)
+|   +- Where do boundaries come from?
+|       +- Given (census units, counties) --------> Choropleth (values)
+|       +- None; show each point -----------------> Proportional symbols
+|       +- Computed; a continuous surface --------> Isopleth (interpolate + contour)
++- A CATEGORY (a class)
+    +- Where do boundaries come from?
+        +- Given ---------------------------------> Choropleth (categories)
+        +- Judged; pattern visible in the field --> Expert vegetation map (entitation)
+        +- Computed; pattern not visible ---------> VORONOI TILES (raw -> dissolved)
+```
+
+Two questions, seven outcomes. Voronoi lands where no other method answers; if
+the expert branch also applies, it leads on to the overlay. Each terminal box to
+carry what Andrews's boxes carry: a one-line description, a few lines of R, and
+where to learn more. **Andrews parallels:** empty terminal boxes = "no known
+technique" (our empty cell); Appendix B, programs that compute each statistic
+(friction reduction, 1981); Appendix C, "new or rarely used techniques" (the
+overlooked method). His root question -- scale of measurement -- is the subject
+of *Measurements Require Categories*.
+
+
+### D. The trilogy as a set, 2026-09-23 (lines 617-648)
+
+### The trilogy as a set -- 2026-09-23
+
+#### Kim's rulings
+
+- **UNIFYING STATEMENT: "boundaries in value, space and time."** *Measurements
+  Require Categories* = value; *Maps with Tiles* = space; S3 = time. (Sharpens the
+  2026-08-11 what / where / how-much framing.)
+- **Reading order: *Measurements Require Categories* FIRST** in the series. Open
+  problem 2 (exposition order) is therefore settled; format (three documents) stood
+  already.
+- ***Maps with Tiles* kept as the working title; short name MWT.** Candidate later
+  title: ***The Missing Map*** -- parallel to S3's missing scale between weather and
+  climate.
+
+#### Claude's observations (accepted with the unifying statement)
+
+- The MRC backbone ("where do boundaries come from") contains MWT's four boundary
+  sources (none / given / judged / computed); S3's "endpoints definable, middle
+  ambiguous" is the same question in time.
+- The TILE runs through all three: a spell is a one-dimensional tile (a DISSOLVED
+  one); the Whittaker diagram is a tile map in climate space. The central element
+  of the shared visual language.
+- Judged vs computed boundaries in all three; disagreement-as-finding in all three
+  (one figure style could serve the trilogy).
+
+#### Writing ruling -- personal stories (Kim, 2026-09-23, at the close)
+
+Kim: **load the trilogy documents with personal stories** -- "We've done this with
+many other documents. I'd like to keep doing it here." Applies to all three. In
+hand already: the coconut-palm count on the islets of Ailinginae Atoll (optional
+opening for MWT ch.9) and the fuel-gauge ladder on remote Interstate legs (MRC).
+More to gather as writing begins.
+
+### E. MWT round two cont. and the Voronoi document, 2026-09-23 to 09-25 (lines 649-775)
+
+### MWT -- round two, cont. 2026-09-23
+
+#### Kim's rulings
+
+- **Chapter outline accepted** (below).
+- **Counterexample = the CONTINUUM** (Kim: "does work"). Vegetation often changes
+  gradually; tiles draw sharp lines through ecotones -- Gleason vs Clements; the
+  same move MRC criticises in Braun-Blanquet classes.
+- **The counting frame (the Koch method) is its own chapter.** Tiles generated
+  from one dataset, items counted within them from another. Kim: a vegetation map
+  with Voronoi tiles as units, then counting occurrences of a species or of
+  diseased plants within each unit to enhance the description of the vegetation;
+  "counting within units could be a very common application." **The point: the
+  items counted are located INDEPENDENTLY of the area mapping.**
+- **Example: neutral -- invasives or diseased plants.** Not coconut palms (Kim's
+  memory of counting them on the islets of Ailinginae Atoll; available as an
+  optional opening anecdote for the chapter, not required).
+
+#### Raw vs dissolved tiles (Claude's elaboration; Kim: "all of that makes sense")
+
+- RAW: one tile per sample, coloured by its category; all boundaries drawn. Shows
+  the EVIDENCE: tile size is the inverse of sampling density; large tiles =
+  extrapolation; edge tiles sized by the study-area clip, not the data.
+- DISSOLVED: adjacent same-category tiles merged; only category-change boundaries
+  remain -- the vegetation-map look, comparable to the expert map. Shows the
+  PATTERN; hides evidence (one-sample patch looks as solid as a thirty-sample one).
+- Each dissolved boundary is the halfway line between two disagreeing samples, so
+  its positional uncertainty is ~half their spacing -- LOCAL and COMPUTABLE. Figure:
+  boundaries drawn as bands of that width. Links to MRC ch.5 (error matters at
+  boundaries); here the tiles say how much.
+- A spell is a dissolved 1-D tile (S3 link). Code is a few lines of `sf`.
+
+#### Counting frame -- consequences (Claude; Kim: "all of that makes sense")
+
+- In the MWT grid it is the VALUE + COMPUTED-boundary cell (a choropleth whose
+  units come from data) -- it fills another cell, it does not compete with the
+  missing map. Tiles do two jobs: extend a category, or serve as a container.
+- Counts need a denominator (density, or observed vs area-expected -- the
+  epidemiological move).
+- Raw vs dissolved changes the counts: MAUP in miniature (links ch.6).
+- Independence can fail: plots placed BECAUSE the item was there (preferential
+  sampling; MRC link).
+- Counted items can carry their own category (healthy / diseased).
+- Sources of counted locations: GPS, aerial/drone imagery, herbarium records
+  (`checklistr`), iNaturalist.
+- Koch caution: credit the collaboration; do not depend on Tom's data or timing
+  (Phase 2 paused). The vegetation version is Kim's own (e.g. herbarium specimens
+  per relevé tile = collecting effort by vegetation type).
+
+#### Working outline -- Maps with Tiles (MWT), after round two
+
+1. **Only a few kinds of maps** -- the type grid (boundary source x values /
+   categories); the empty cell made visible.
+2. **The familiar maps** -- dot, proportional symbol, choropleth, isopleth; each
+   with its boundary source (MRC backbone link).
+3. **The ecologist's map** -- entitation; good lines when pattern is visible, no
+   lines when it is not.
+4. **The missing map** -- Voronoi tiles from category points; Thiessen 1911,
+   Snow's line (check with Tom Koch); reproducible, not objective.
+5. **Friction** -- mapping was hard, now not; short R code; good defaults.
+6. **Reading the tiles** -- raw vs dissolved; boundary uncertainty; assumptions
+   (halfway, straight, nothing between points, edge clipping / study area).
+7. **Choosing a map** -- the Andrews-style decision tree.
+8. **The overlay** -- tiles over the expert map; agreement / disagreement;
+   preferential releves (MRC link).
+9. **Tiles as containers** -- the counting frame; invasives / diseased plants.
+10. **The inverse** -- the continuum; ecotones; Gleason vs Clements.
+11. **Tiles beyond maps** (optional) -- spell as 1-D tile; Whittaker as climate-
+    space tiles.
+
+**Still open:** a worked site with plots + an expert vegetation map (Kim
+searching); an invasive / disease point dataset for ch.9.
+
+### MWT and the Voronoi document -- 2026-09-25
+
+#### Kim's reframe: a fair comparison needs boundary data
+
+A Voronoi map uses only category data at points. An expert vegetation map starts the same way (releve
+points -> categories) but its BOUNDARIES come from extra information -- once the air photo, now the
+satellite view. **Comparing the two is not fair: one used more data, specifically about boundaries.**
+Kim's question: can a small set of Voronoi sites plus **canopy height** -- in important ways equivalent
+to seeing vegetation-zone changes on imagery -- get closer to a professionally drawn map? His aims:
+**"the enemy of good is better"** -- a new, reproducible technique giving a good first approximation;
+few people know canopy-height data exist; it may cut the number of releves needed (releves are
+expensive = friction); **getting a map and judging whether it is "good enough" is a research strategy.**
+
+#### The prototype -- Kipuka Puaulu (accepted by Kim)
+
+Structure-constrained Voronoi: canopy height (Meta/WRI 1 m) -> four structure classes -> each cell takes
+the category of the nearest releve in the SAME class. 12 releves, 3 per class, stand-in categories.
+Plain vs constrained disagree on 66% of the area. Kim: "realistic boundaries and an appropriate
+classification"; "two relatively unknown technologies ... combine into something that's very
+informative." Detail, caveats and code: `proj_Voronoi.md`; `Projects\Voronoi\prototype\`.
+
+#### Claude's points (discussed; the design choices Kim took up)
+
+- Three ways to combine: segment-then-label; cost-distance (geodesic) Voronoi; nearest releve in
+  position + structure space. The prototype is the simplest variant of the first two.
+- Canopy height sees STRUCTURE, not composition: it finds forest / shrub / open and stand-age edges,
+  misses boundaries where species change at similar height; and it draws edges that are not type
+  boundaries (treefall gaps) -- hence smoothing and a minimum mapping unit.
+- Releve heights could set the structure breaks, so the data decide which height change is a
+  category change.
+- Test design: plain Voronoi / Voronoi + canopy / expert map; **agreement vs number of releves, with
+  and without canopy height** is the figure that answers "fewer releves".
+- Patches with no releve are flagged, not guessed: the map also says where the next releve goes.
+
+#### ★ Kim's ruling -- a SEPARATE Voronoi document, finished first
+
+The Voronoi technology gets its own methods document (`proj_Voronoi.md`), **completed before the
+technology is discussed in the trilogy.** Consequences for MWT:
+- MWT keeps the CONCEPT -- only a few kinds of maps; the missing map; boundary sources -- and cites the
+  Voronoi document for mechanics.
+- **One worked example stays in MWT: Kipuka Puaulu, in ch.8 (the overlay), as argument** -- a fair
+  computed map must borrow boundary information too. This refines ch.8: the comparison is plain
+  Voronoi / Voronoi + canopy / expert map.
+- Ch.5 (friction, R code), ch.6 (reading the tiles), ch.9 (tiles as containers) and ch.11 (tiles
+  beyond maps) shrink to summary + reference; their substance moves to the Voronoi document.
+- **The MWT type grid gains a cell:** categories at points + boundaries COMPUTED FROM A CONTINUOUS
+  SURFACE -- entitation made reproducible. The decision tree's "Computed; pattern not visible" branch
+  may split on whether an auxiliary surface exists.
+- Kim's outline for the new document (use cases; per-cell statistics; weighted Voronoi; "once
+  partitioned, ask") is recorded in `proj_Voronoi.md`; its line on the limit (no outside information,
+  e.g. rivers) is answered by the Kipuka Puaulu result.
+
+_Still open for MWT:_ an expert vegetation map for the overlay; an invasive / disease point dataset.
+
+
+### F. Rehearsals ideas that argue for the trilogy, 2026-09-29 (lines 776-792)
+
+### Rehearsals ideas that argue for the trilogy (2026-09-29)
+
+_Kim: "I'm wondering if we're building arguments for the trilogy." Claude's mapping, not yet ruled. Source notes: `ideas_rehearsals.md`._
+
+- **AI and borders** -> MRC backbone (where do boundaries come from) and MWT ch.1-2 (boundary sources none / given / judged / computed). AI makes computed boundaries cheap (FRICTION spine) and can pass a judged boundary off as computed: "a hand-drawn map in disguise". Honolulu's several official urban-core borders = one place, several boundary sources.
+- **Drought** -> ALL THREE, the first example to span the unifying statement: value (drought classes; "history sets categories" -- drought is defined against the historical record; several measurements -> one category, MRC ch.6), space (Thiessen tiles, MWT ch.4), time (a drought IS a spell, S3). Candidate running example for the trilogy.
+- **Gauge network change** -> MWT ch.6 (tiles show coverage; tiles grow as gauges close), S3 (a changing network breaks a baseline), MRC ch.8 (the inverse: "normal" computed from a network that changed).
+- **METAR coverage (Kim)** -> MWT ch.6: tile area and farthest border as the reach of the data; the nearest station can be the wrong one (MRC: distance is not similarity).
+- **Supplement, not replace; spectral maps fail to scale (Kim)** -> MWT ch.3 (the ecologist's map, entitation) and ch.8 (overlay); CONCEPT spine: the satellite's categories see only the canopy -- the inverse (a concept blinds as well as reveals); scale as a stated choice (MRC ch.5).
+- **Botanical gardens (Kim)** -> MWT ch.8 (the garden's unit map as the expert map); preferential sampling (MRC link already in the MWT outline); personal stories (Kim and Nancy's garden visits) per the 2026-09-23 writing ruling.
+- **Campsites in a purchased forest (Kim)** -> MWT ch.6 and ch.9 (reading tiles; trees counted in tiles); points placed by judgment.
+- **Skyline station a block from Kim's window** -> personal story; walking-distance tiles (Snow's line, MWT ch.4).
+- **The cautions checklist** -> THE INVERSE / falsification principle in practice: each item is a way to attack one's own map before trusting it.
+- **Choropleth vs tessellation (Kim, evening)** -> MWT ch.2 (the familiar maps and their boundary sources: given vs computed) and ch.6 (reading the tiles); candidate chapter title "the least information, the most color"; tiles as containers = a choropleth with computed boundaries (MWT ch.9).
+- **Points and their service areas; sprinklers vs traps (Kim)** -> MWT ch.1 (one operation, many uses) and ch.9 (counting in service areas -- the reader arrives "half way there").
+- **SCALE runs through everything (Kim's ruling, close)** -> S3 already opens on scale in time; the rehearsals add scale in space (lawn -> garden -> kipuka -> city -> island). Candidate thread for the trilogy beside the two spines (concept, friction).
+
+
+### G. Cross-references from the MRC and S3 work (lines as noted)
+
+_(line 1146)_
+  Raunkiaer's single trait is essentially a measurement: where the perennating buds sit relative to the ground in the
+  unfavourable season. And the biological spectrum (share of each life form in a flora) turns categories BACK INTO a
+  quantity that tracks climate. Friction ties MRC to S3/MWT.
+- Zone System: a category scale made dormant by a DEVICE (the meter now makes the judgement) -- ch.9. Contrast with
+  round two: devices teach the measurement but not the scale; here the device removes the need for the scale. Verify
+  ~11 zones (0-X), one stop apart; Adams & Archer c.1940.
+
+_(line 1931)_
+7. **Display forms uncatalogued.** Envelope, duration ladder, accumulation curve,
+   gauge, enriched climate diagram: a small set, perhaps chosen by a decision tree
+   like MWT's map-choice tree.
+
+Not a gap: personal stories (now plentiful; the two live wine stories on
+kimbridges-stories may serve the vintage group).
+
+_(line 2221)_
+  the pressure terrain and fronts appear as sharp color edges in the valleys.
+  Trilogy tie: a front is a boundary in space between categories (air masses) --
+  MWT's subject; the surface map is a judged-boundary tile map.
+- **Scale:** heavy vertical exaggeration needed, as in relief maps.
+- **S3 tie -- the moving landscape:** the terrain drifts east ("weather has a
+  speed"). A barograph trace at one station is a transect across a moving
+
+_(line 2416)_
+  persistence rather than seasons -- the middle-to-long scale written in shape.
+- **Trilogy-wide:** MRC -- an ordinal grade scale, calibrated across species (the same
+  wind read on instruments of different sensitivity). MWT -- category data at points
+  turned into isolines and flow lines (the map from points). Friction -- 590 sites by
+  road and trail with a clinometer and compass, before gridded wind data existed.
+- Possible then-and-now: Noguchi's tree-derived flow lines vs a modern high-resolution
+
+_(line 2462)_
+  people comes after the stretch that set it up -- stretch = state, spell = load, snap
+  = trigger, applied to society.
+- **Trilogy-wide:** MRC (moving category boundaries -- the zone map redrawn); MWT (flood
+  zones are tile maps); S3 (frequency of extremes, return intervals, memory).
+- Candidate closing chapter for S3: the forward direction made urgent.
+- Displays: chance over a lifetime or mortgage vs return period; memory span vs return
+
+_(line 3026)_
+> The HVNP rain pattern story has an additional twist. The "strip road" (now called the Mauna Loa Road) is the way you drive up to that 7200 ft inversion layer elevation (the road stops at about 7000 ft, just below the tree line). I've been up and down that road many times. Almost never in the rain. Looking toward Hilo from the road, there are almost always clouds. I've long thought the route for the road might be on an ancient Hawaiian trail that was placed where it would be dry, but near enough to where it rained a lot so that provisioning or hunting (e.g., bird catchers) had access. To me, this wet/dry boundary is a relatively persistent feature. Our IRP research project was located along this road. That's where I had my rain and temperature instruments.
+
+Claude (NOT ruled): a boundary in SPACE that persists in TIME -- the trilogy's theme in one road (value, space, time). Ties: ch.2 (place-named rain; across the street, at the scale of a mountain), ch.7 (the moving landscape vs a fixed edge), ch.9 (Kim's IRP rain and temperature instruments along this road -- the friction story told in the same place), MWT (space). Kim's trail hypothesis is his conjecture [verify: is the Mauna Loa Road on or near a traditional route? Known traditional route up Mauna Loa from the south is the 'Ainapo Trail from Kapapala; bird catchers (kia manu) worked the upland forests]. Possible figure: a rainfall profile from Hilo up Highway 11 and then up the Mauna Loa Road, from the Rainfall Atlas grid, with the cloud deck's usual edge and the IRP sites marked. Also: are the IRP climate data published (IBP Island Ecosystems technical reports / Mueller-Dombois et al. 1981)? If so, Kim's own transect data could be plotted.
+
+### Kim's IRP climate records: TR38 transcribed (2026-11-27)
+
+
+## 2026-11-29 -- MWT restarted in its own file
+
+- Kim (verbatim, 19:45): 'I'm in the mood to think a bit about the third part of the trilogy. Boundaries in space. Is there already an ideas file for it?'
+- Kim (verbatim, 19:49): 'I'd like to start a fresh ideas file for MWT. If you can extract the relevant materials from the current ideas file and put them in the new one, that should get us started. I also have found an old document that might add some interest. So I think we should also establish the folder structure so we have a place to store documents. Does that seem like the right way to move forward?'
+- RULED: a fresh ideas file for MWT (this file); a project folder for documents (`Projects\MWT`). Kim has an old document to add (to go in `sources/`).
+
+## 2026-11-29 -- Kim's old document: the 1976 computer cartography seminar (`sources/Geog750_Flier.pdf`)
+
+- Kim (verbatim, 19:53): 'Here is the document that I found. Created around 1975, scanned in 2003, and now important in 2026.'
+- **What it holds (three pages, as read by Claude):** (1) a flier: *Seminar on Computer Cartography, Geography 750*, a graduate seminar offered by the Geography Department in Spring 1976; 'the use of a variety of computer programs to generate maps ... discussion sections, selected readings, and hands-on experience'; 'No previous computer or cartographic experience is necessary'; contacts Dr. K. W. Bridges (St. John Plant Science Building, Room 505) or Dr. R. J. Fuchs (Chairman, Geography, Porteus 445). Four computer maps illustrate it: a plotted point map of Maui with tick-marked axes; a line-printer (overprinted character) map of O'ahu; a shaded zone map of Maui; a 3D wire-mesh surface. (2) Kim's handwritten note, 15 Sept 75: met with Fuchs; a .25 position for Spring 1976 discussed; needs clearance with Contois (Dean, A&S -- reading uncertain); teach a graduate seminar on a topic of choice, limited to 12 students; some possibility of the same arrangement next year; funds from a professor on sabbatical. (3) The syllabus, headed *Geography 710: Computer Cartography, Spring 1976* -- 15 sessions, Jan 20 to May 4: introduction, hardware vs software; sparse data, the problem of interpolation; isopleth algorithms; plotting isopleths, alternate strategies; isopleths vs surface displays; surface displays cont.; hidden line problems; an introduction to information systems; digitizing; data structures; choropleth plotting (two sessions); world map projections and display; digital-encoded images; summary, review.
+- Claude (NOT ruled): **the flier shows MWT's familiar maps** -- points, a line-printer surface, a judged zone map (the entitation look) and an isopleth surface -- and the syllabus covers interpolation, isopleths, surfaces and choropleths. **The tile map is not on either page**, though 'sparse data; the problem of interpolation' is exactly where Thiessen polygons (1911) answer for categories. Evidence for 'the missing map' from Kim's own teaching -- to check with Kim before using (was Thiessen covered inside the interpolation session?).
+- Claude (NOT ruled): **friction, then and now** -- hidden-line removal took a session in 1976; the S3 terrain render took seconds. Each session topic is now a line or two of R: a then-and-now table like S3's records table, or a figure that redraws the four 1976 maps in R beside the fifth, missing one (five maps, 1976 and 2026). A possible Prologue or chapter 1 opener, as the 1985 preface served S3 ch.9.
+- Claude (NOT ruled): a botanist teaching computer cartography to geographers is the trilogy's interdisciplinary stance in one document; the note shows how the seminar came about (a quarter-time position, a topic of choice).
+- **Questions for Kim:** which programs drew the four maps (the line-printer and wire-mesh styles look like the Harvard Laboratory for Computer Graphics' SYMAP and SYMVU -- to verify); what the Maui point and zone maps show; 750 on the flier vs 710 on the syllabus; how many students took it, and what came of it.
+- Kim (verbatim, 20:04): 'Some answers, but remember that this was a long time ago. 1. SYMAP was likely used. We did lean on the Harvard software. 2. The Maui map might be the vegetation zones. It is something I can check, so that's an open question. 3. This may have been Geography 710 the first offering and then 750 the next year. My records are incomplete on this. 4. We definitely didn't do Thiessen polygons. Interpolation wasn't very sophisticated at the time. 5. I had at least a half dozen students. I had a TA, too. Tom Giambelluca went on to become a well-respected hydrology professor at UH Manoa. After the second offering, the Geography Department hired a faculty member for this specialty. So there were some positive outcomes. (And it took a little pressure off me as I was getting a lot of responsibilities from other obligations.)'
+- RULED / ANSWERED: software likely SYMAP (Harvard Laboratory for Computer Graphics); the Maui zone map may be vegetation zones (Kim to check -- OPEN); probably Geog 710 the first offering, 750 the next year (records incomplete); **Thiessen polygons were definitely NOT taught** -- 'interpolation wasn't very sophisticated at the time' (supports 'the missing map'); at least six students and a TA; the seminar was offered twice, after which Geography hired a computer-cartography faculty member.
+- Verified (web, 2026-11-29): Thomas W. Giambelluca, Professor of Geography, UH Manoa (climate, ecohydrology); lead author of the *Rainfall Atlas of Hawai'i* (1986, with Schroeder and Nullet; isohyets drawn from more than 1,200 sites) and its 2011/2013 online successor (1978-2007 maps, each with a map of uncertainty).
+- Claude (NOT ruled): an arc for the book -- a student in a 1976 seminar where interpolation 'wasn't very sophisticated' went on to lead Hawai'i's rainfall maps, from hand-drawn isohyets (1986) to interpolated surfaces with uncertainty maps (2011). The isopleth branch of the map tree matured; the categorical branch (tiles) still had no one drawing it. Also: the Rainfall Atlas pairs every map with an uncertainty map -- the same move MWT proposes for tiles (raw tile size; boundary bands).
+## 2026-11-29 -- Equal Earth, the UN, and a UH hill shader
+
+- Kim (verbatim, 20:08): 'Another recent event was the adoption by the UN of a new geographic projection as the standard to replace the Mercator Projection. One of the authors of that projection was a student in Geography at the time. I don't think he too my class. But he was well known as one of the few "intuitive" hill shaders. A rare skill and he produced a lot of important maps.'
+- Verified (web, 2026-11-29): UN General Assembly adopted the non-binding 'Correct the Map' resolution on 4 Sept 2026 (164-1; the US against), discouraging Mercator except for navigation and encouraging equal-area maps, naming Equal Earth. Equal Earth (2018) by Bojan Savric, Bernhard Jenny and Tom Patterson (IJGIS, Aug 2018). Tom Patterson: M.A. Geography, UH Manoa; his shaded-relief interest began as a UH graduate student in 1980 on an atlas of American Samoa; got his start under UH geography professor Everett Wingert (HPR, 2026-02-05); senior cartographer, NPS Harpers Ferry Center (retired 2018); maps of Hawai'i Volcanoes and Haleakala; shadedrelief.com; co-developer of Natural Earth.
+- Claude (NOT ruled): (1) the 1976 syllabus had a session on 'World map projections and display'; fifty years later the UN changed the world's default map -- a projection is a choice that makes you see what is not there (Greenland as large as Africa): the INVERSE, in the map's own geometry. (2) Intuitive hill shading vs computed hillshade is MWT's judged vs computed boundary in another form -- the expert generalizes, the algorithm reproduces; the S3 terrain render (rayshader, seconds) is the computed side; 'reproducible, not objective' applies. (3) A third UH Geography thread beside Giambelluca: the isopleth and relief branches matured in expert hands; the tile map did not. Possible MWT material for ch.1-2 (the familiar maps and their choices).
+- Kim (verbatim, 20:16): 'Ev Wingert was a very good friend. I credit him as one reason I wanted to stay at UHM. We each had a key to the other person's office. And we often used the key. You did find the right person in Tom Patterson. Thanks for the reminder about the Atlas of Samoa. I once had a copy, but, alas, it was too big to scan. I think my copy went to the UHM Library map collection. Just a little aside about Ev and I. He was the absolute master of traditional cartography. Hand drawn maps processed with copy cameras in a huge darkroom. His lab was really a center of excellence for map making. He respected my digital attempts. But it took a long time for him to convert. When he did, he brought all his design skills to the new technology.'
+- Claude (NOT ruled): Ev's conversion is the friction story told from the master's side -- the barrier was not skill but a whole working setup: pen, copy camera, darkroom. Once crossed, judgment and design carried over and improved the new tools. The same pairing as Kipuka Puaulu (computation plus expert boundary information) and the hill-shading thread: computation supplements the expert, it does not replace him. A candidate personal story for the friction or 'familiar maps' chapter, in Kim's voice. The *Atlas of American Samoa* (Kim's copy likely in the UHM Library map collection) is a possible source to look up.
+## 2026-11-29 -- Friction: a world outline on a CIA tape
+
+- Kim (verbatim, 20:21): 'Here's another friction story that's kinda hard to believe today. In those "old" days, where did we get a digital outline of the world's landmasses? Basically, how could you draw a world map? We had to buy a 9-track digital tape (think mainframes). As I recall, it was a CIA tape. Very hard to read and process. I'm not sure we ever could do it successfully.'
+- Verified (web, 2026-11-29): the CIA's World Data Bank (WDB I; the prototype planned at about 50,000 coordinate points) and World Data Bank II (1977), distributed by NTIS. WDB II: coastlines, boundaries and rivers, about six million points, digitized at 1:1 to 1:4 million (average 1:3 million), delivered in a 20-character format on five 9-track EBCDIC half-inch magnetic tapes; long the unofficial standard digital shoreline. For a 1976 seminar the tape would most likely have been WDB I (WDB II came in 1977) -- Kim's recollection; not checked further.
+- Claude (NOT ruled): then and now -- a world outline was five mainframe tapes in EBCDIC that may never have been read successfully; today it is one call, `rnaturalearth::ne_countries()`, already used for the S3 hurricane map. And Natural Earth was co-developed by Tom Patterson, the UH Geography student and hill shader of the 20:08 entry -- the friction story closes its own loop in UH Geography. A row for a then-and-now table (with SYMAP, the copy camera and darkroom, hidden-line removal) in the friction chapter.
+## 2026-11-29 -- Tiles need a boundary: outlines, scale and projection
+
+- Kim (verbatim, 20:36): 'I guess my last thought for tonight gets us back to "tiles." The Voronoi tessellations need to have boundary. Sometimes that will be a landmass outline. That's where map projections come back in. At some scales, the purpose of the map will determine the shape of the outline. So this might be one of the parts of a chapter.'
+- Claude (NOT ruled): the projection enters twice. (1) THE OUTLINE: the clip boundary's shape depends on projection and on generalization -- a coarse world outline drops small islands and smooths coasts, so points can fall outside the land and edge tiles change size; the outline's scale should match the purpose. (2) THE TILES THEMSELVES: Voronoi's 'halfway line' is a distance rule computed in flat coordinates, so the projection decides what 'halfway' means; at a kipuka (Kipuka Puaulu) any local projection is fine, at island-chain or ocean scale it is not (Mercator stretches distances toward the poles; very large extents need spherical tiles). And if tiles are containers for counts, densities need true areas -- an equal-area projection (Equal Earth, the UN's new default) -- so purpose picks the projection: equal-area to count, local or equidistant to draw boundaries. Links: the Sept notes already flag edge tiles 'sized by the study-area clip, not the data'; Hawai'i rain gauges as tiles clipped island by island (ocean tiles meaningless). Placement: a section of 'Reading the tiles' (assumptions), or a short chapter 'The edge and the projection'.
+## Next
+
+Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.
