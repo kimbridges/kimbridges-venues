@@ -11,6 +11,21 @@ Mechanism 4.
 
 ---
 
+## 2026-12-02 -- MWT: STORY SESSION (capture); C:\temp cleared
+
+**Date / duration:** 2026-12-02 (Wednesday), about 19:00 to 20:45 HST.
+
+**Active focus at start:** S3 (published); Kim chose to chat about MWT. Active Focus NOT switched (formal MWT intake still pending). PubMaps: 0 inbox, 0 review, 0 failed.
+
+**What was done (all MWT material filed verbatim in `ideas_MWT.md`):**
+- **C:\temp cleared by Kim** (~430 MB) after a check that nothing there was a sole copy (the frozen S3 forward call lives in `Projects\S3\figures\drought_live`; spellr caches to its R user dir).
+- **Kim's working rulings:** FOUR basic map types by what happens to the points -- point, isopleth, tile, choropleth (hexbins/grids go with choropleth); 'practical and useful' reaches beyond tiles (hill shading with isopleths; the new world projections and how to get them -- Equal Earth, Natural Earth, Patterson all built into Kim's PROJ 9.7.1); a chapter/theme 'Maps are meant to deceive' (choosing a projection's properties), also a how-to; look for a way to draw the Fuller (Dymaxion) map.
+- **Kim's stories:** the Pacific-centered schematic map that made the Pacific learnable (candidate Prologue, 'The Pacific, twice'); Buckminster Fuller at UHM and the Cape Canaveral-Portland rocket puzzle (a great-circle check in R did not reproduce the recalled answer -- it meets eastern Indonesia and Brazil first; filed as material); Kim's hand-inked folded Fuller globe; Cook learning the plane table from Samuel Holland at Louisbourg and surveying Newfoundland (verified); nearly lost at sea between Ailinginae and Rongelap, saved by one stored GPS waypoint ('a point is enough').
+
+**Open / next:** Kim to hunt for examples -- Rongelap/Ailinginae photos, the GPS model, the Ailinginae map with its 'location is wrong' note, the Maui zone map's subject; verify the Rongelap resettlement context, Marshallese stick charts, Tupaia's chart, and median-line maritime boundaries before writing; candidate first builds: a Honolulu-centered azimuthal equidistant map, a Fuller map in R (gnomonic per face), the Pacific two ways. Formal MWT intake when Kim decides. Standing: `live_update()` to Apr 30, 2027; ideas-file archive move held.
+
+---
+
 ## 2026-11-29 -- S3 COMPLETE AND PUBLISHED (/s3/); spellr ON GITHUB
 
 **Date / duration:** 2026-11-29 (Sunday), about 10:15 to 19:30 HST, with breaks.
