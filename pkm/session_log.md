@@ -11,6 +11,22 @@ Mechanism 4.
 
 ---
 
+## 2026-12-03 -- MWT: SOURCES GATHERED (capture)
+
+**Date / duration:** 2026-12-03 (Thursday), 16:22 to 21:45 HST, with a break.
+
+**Active focus at start:** S3 (published); MWT capture continued. Active Focus NOT switched. PubMaps: 0 inbox, 0 review, 0 failed.
+
+**What was done (all filed verbatim in `ideas_MWT.md`; files in `Projects\MWT`):**
+- **Kim's new materials, read and described:** the boat and route (about 30 mi passage to passage vs 10 mi straight line -- the fuel lesson); Kim with GPS at a transect start; `SPC_map_revisited.pdf` = *Political Entities of the Pacific Islands* (2010, CPIS UHM; cartography Manoa Mapworks / Jane Wingert), a judged tile map whose note says the lines are not boundaries; Zimmerman 1948 fig. 5 (after Wentworth 1939), islands moved and height exaggerated; Thai village data (22 villages, three age groups, values look like consensus correlations -- to confirm).
+- **Saved to `sources/`:** Admiralty chart 984 (1931), *Islands and Anchorages in the Marshall Islands*, and its Rongelap-Ailinginae inset ('Sketch Survey' from 1929/1924 charts; longitudes tied to Tokyo Observatory).
+- **Found by Kim:** the expedition base map, `photos/Ailinginae_field_notes_maps.pdf` -- 'Provisional Working Copy' with the CAUTION box ('0.5 mile 129 deg from its charted position'; about 3 deg over the crossing, so not the cause of the 90-degree error), aerial islet images with transects; `GPS_perimeter_recording(2).jpg` (head-mounted GPS on Knox islet; likely Karen Joyce, UQ -- permission requested, route pending); `Will_with_GPS.jpg` identifies the unit as a Garmin eTrex Vista. Expedition June 2002 (Kim).
+- **Jon Morse's comment on S3** (likes the animations) -> animations as a trilogy feature; MWT candidates filed (projection morph, Fuller net folding, globe turning to the Pacific, tiles growing, gauge network, great circle).
+
+**Open / next:** Karen Joyce's permission; confirm the Thai values; were the aerial pages pre-trip; map 6026 at the UHM Library (Kim); facts to verify (Rongelap resettlement, stick charts, Tupaia); candidate first builds (Honolulu-centered distance map, Fuller map, the Pacific three ways: Wingert / Voronoi / EEZ, Ailinginae four generations). Formal MWT intake when Kim decides. Standing: `live_update()` to Apr 30, 2027; ideas-file archive move held.
+
+---
+
 ## 2026-12-02 -- MWT: STORY SESSION (capture); C:\temp cleared
 
 **Date / duration:** 2026-12-02 (Wednesday), about 19:00 to 20:45 HST.
