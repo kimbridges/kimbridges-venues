@@ -1,0 +1,201 @@
+anchor,basis,id,lat,lon,quote,radius_m,status
+"Hawaii Volcanoes NP, Puna side",knowledge,H001,19.36,-155.19,"Hawai‘i Volcanoes National Park, Pahoa, HI, US",15000,read
+Wailuku town,candidate,H002,20.88961,-156.50106,"Wailuku, HI 96793, USA",4000,read
+Pepeopae summit and bog,candidate,H003,21.11885,-156.89612,Locality: Pepeopae | Island: Molokai,1000,read
+Ocean View subdivision,knowledge,H004,19.1,-155.76,"Locality: Ocean View, HI, USA",8000,read
+Princeville,candidate,H005,22.21758,-159.47888,"Locality: Princeville, HI, US",3000,read
+Nahiku,candidate,H006,20.82492,-156.09135,Isle of Maui. Nahiku,5000,read
+"S High St, downtown Wailuku",candidate+offset,H007,20.8865,-156.5047,"54 S High St, Wailuku, HI 96793",500,read
+Kaneohe,candidate,H008,21.40929,-157.80092,"Locality: Kaneohe, HI, US",5000,read
+Waialua,candidate,H009,21.57332,-158.12777,Locality: Waialua | Island: Oahu,4000,read
+Haleakala NP summit district,knowledge,H010,20.73,-156.22,"Haleakalā National Park, Kula, HI, US",8000,read
+Kamuela (Waimea),knowledge,H011,20.02306,-155.67167,"Island of Hawaiʻi, Kamuela, HI, US",8000,read
+Pahoa town,candidate,H012,19.49404,-154.94431,"Locality: Pahoa, HI, US",6000,read
+Palolo Valley,candidate+offset,H013,21.305,-157.785,"Locality: Palolo, Honolulu, HI, USA",2500,read
+"Kaloko, North Kona",candidate,H014,19.70389,-155.96306,"Locality: Kaloko, HI 96740, USA",4000,read
+Waimea town,candidate,H015,20.02306,-155.67167,"Waimea, Hawái 96743, EE. UU.",6000,read
+none (Kaholuamano is on Kauai; island given as Oahu),coarse,H016,21.47,-157.98,Locality: Kaholuamanoa | Island: Oahu,40000,read
+lower Waimea Canyon at 137 m,candidate+offset,H017,21.995,-159.663,lower part of Waimea Canyon,3000,read
+Na Pali-Kona Forest Reserve,coarse,H018,22.1,-159.63,Locality: Napali-Kona Forest Reserve | Island: Kauai,10000,read
+Kailua-Kona,candidate,H019,19.63927,-155.99024,"Hao St, Kailua Kona, HI, US",4000,read
+Kaneohe,candidate,H020,21.40929,-157.80092,"Oʻahu, Kaneohe, HI, US",5000,read
+"Waimanalo Forest Reserve, Koolau slopes",candidate+offset,H021,21.335,-157.735,"Waimānalo Forest Reserve, Honolulu, HI, US",3000,read
+Hoolehua,candidate,H022,21.16752,-157.06881,"Locality: Hoolehua, HI, US",5000,read
+Kaneohe,candidate,H023,21.40929,-157.80092,Locality: Kaneohe | Island: Oahu,5000,read
+Lanai City,candidate,H024,20.82557,-156.91785,"Lanaʻi, Lanai City, HI, US",8000,read
+Waialeale summit,candidate,H025,22.07083,-159.49778,in summo monte Waialeale,1000,read
+Waialua,candidate,H026,21.57332,-158.12777,"Locality: Waialua, HI, US",4000,read
+Maunahui,candidate,H027,21.13966,-156.9514,Locality: Maunahui | Island: Molokai,1500,read
+Ahuimanu subdivision,candidate,H028,21.44472,-157.83778,"Halemanu Pl, ʻĀhuimanu, HI, US",1000,read
+Hilo,candidate,H029,19.72247,-155.08683,"Locality: Hilo, HI 96720, USA",6000,read
+Aiea,candidate,H030,21.38222,-157.93361,"Oʻahu, Aiea, HI, US",3000,read
+Kalaheo,candidate,H031,21.92416,-159.52686,"Kauaʻi, Kalāheo, HI, US",3000,read
+"Kalanianaole Ave, east Hilo",candidate+offset,H032,19.725,-155.06,"Kalanianaʻole St, Hilo, HI, US",2500,read
+upper Kawela near Puu Kolekole,candidate,H033,21.10556,-156.93222,"above Kawela, Kolekole",2000,read
+Lanai City,candidate,H034,20.82557,-156.91785,"Lanai City, HI 96763, USA",3000,read
+Hauula,candidate,H035,21.6076,-157.90868,"Koolauloa, Hauula, HI, USA",3000,read
+Wailuku,candidate,H036,20.88961,-156.50106,"Maui, Wailuku, HI, US",6000,read
+Honolulu Watershed FR ridges above East Honolulu,knowledge,H037,21.305,-157.74,"Honolulu Watershed Forest Reserve, East Honolulu",4000,read
+Kilauea summit,candidate,H038,19.42094,-155.28742,"Kīlauea, Captain Cook, HI, US",10000,read
+Nahiku,candidate,H039,20.82492,-156.09135,Isle of Maui. Nahiku,5000,read
+Piilani Hwy at Kanaio,candidate+offset,H040,20.64,-156.365,Along HI 31 in the Kanaio Area,3000,read
+Waimanu Valley trail,candidate+offset,H041,20.14,-155.61,Waimanu Valley Traic,4000,read
+Waimea Canyon State Park rim,knowledge,H042,22.06,-159.66,"Waimea Canyon State Park, Kaua'i",5000,read
+Kula upcountry,knowledge,H043,20.79,-156.33,Locality: Kula | Island: Maui,8000,read
+Kalaheo,candidate,H044,21.92416,-159.52686,"Kalaheo, HI 96741, USA",3000,read
+"Waimea, Kauai",candidate,H045,21.95707,-159.66893,"Waimea, HI 96796, USA",4000,read
+Haiku,candidate,H046,20.91547,-156.32185,"Maui, Haiku, HI, US",5000,read
+East Honolulu,knowledge,H047,21.29,-157.72,"Locality: East Honolulu, HI, US",6000,read
+Captain Cook,candidate,H048,19.49694,-155.92167,"Locality: Captain Cook, HI, USA",5000,read
+overlook on south side of Halawa Valley,knowledge,H049,21.155,-156.74,"south side of Halaua Valley, Molokai",2500,read
+HVNP Kahuku Unit,knowledge,H050,19.13,-155.69,Hawaii Volcanoes National Park Kahuku Unit,8000,read
+Kula upcountry,knowledge,H051,20.79,-156.33,"Locality: Maui, Kula, HI, US",8000,read
+Haiku-Pauwela,candidate+offset,H052,20.92,-156.32,Locality: Haiku-Pauwela | Island: Maui,4000,read
+Pupukea,candidate,H053,21.66373,-158.05241,"Locality: Pūpūkea, HI, US",3000,read
+below Maunahui at 610 m,candidate+offset,H054,21.125,-156.955,Locality: Near Maunahui | Island: Molokai,3000,read
+Mahaulepu coastal dunes,candidate+offset,H055,21.887,-159.418,"Koloa District,Maha'ulepu",1500,read
+"Wailua, Kauai",candidate,H056,22.04922,-159.33522,"Wailua, HI 96746, USA",4000,read
+Kukuihaele,candidate,H057,20.11823,-155.56953,"Kukuihaele, HI 96727, USA",2500,read
+Upper Waiakea Forest Reserve,knowledge,H058,19.58,-155.27,"Upper Waiakea Forest Reserve, Holualoa, HI, US",8000,read
+"Kapiolani Blvd and Harding Ave, Kaimuki",knowledge,H059,21.2845,-157.8125,corner of Kapiolani Blvd. and Harding Ave.,400,read
+Pearl City,candidate,H060,21.4039,-157.95755,"Pearl City, HI, USA",3000,read
+Honokaa,candidate,H061,20.07931,-155.46691,"Hawaiʻi, Honokaʻa, HI, US",3000,read
+gully east of Hosmer Grove,candidate+offset,H062,20.767,-156.232,First gulley east of Hosmer Grove.,800,read
+Palolo Valley,candidate+offset,H063,21.305,-157.785,"Palolo, Honolulu, Hawaï, États-Unis",2500,read
+Koko Head District Park,candidate+offset,H064,21.2795,-157.7065,"Koko Head District Park, East Honolulu",600,read
+Haleiwa,candidate,H065,21.58849,-158.11051,"Oʻahu, Haleiwa, HI, US",3000,read
+Aiea,candidate,H066,21.38222,-157.93361,"Locality: Aiea, HI, US",3000,read
+"Paliku cabins, Haleakala crater",knowledge,H067,20.708,-156.132,Remnant native forest adjacent to cabins,800,read
+"ZIP 96817 (Nuuanu, Kalihi, Liliha)",knowledge,H068,21.33,-157.85,"96817, Honolulu, HI, US",4000,read
+Honolulu,candidate,H069,21.30694,-157.85833,"Honolulu, Hawaii, United States",8000,read
+Kalaheo,candidate,H070,21.92416,-159.52686,"Locality: Kalāheo, HI, US",3000,read
+Pearl City,candidate,H071,21.4039,-157.95755,"Pearl City, HI 96782, USA",3000,read
+"Na Pali Coast State Wilderness Park, Kalalau Trail",knowledge,H072,22.2,-159.6,"Nāpali Coast State Wilderness Park, Princeville",6000,read
+Kamuela (Waimea),knowledge,H073,20.02306,-155.67167,Locality: Kamuela | Island: Hawaii,6000,read
+Kuliouou Forest Reserve,candidate+offset,H074,21.31,-157.72,"Kuliʻouʻou Forest Reserve, East Honolulu",2500,read
+Holualoa,candidate,H075,19.61979,-155.94831,"Island of Hawaiʻi, Holualoa, HI, US",5000,read
+Makawao,candidate,H076,20.84935,-156.31669,"Maui, Makawao, HI, US",4000,read
+"Kailua, Oahu",candidate,H077,21.40222,-157.73944,"Locality: Kailua, HI, US",4000,read
+"Hawaii Volcanoes NP, Kilauea area",knowledge,H078,19.42,-155.28,"Hawai‘i Volcanoes National Park, Captain Cook",15000,read
+Lahaina,candidate,H079,20.87429,-156.67663,Locality: Lahaina | Island: Maui,4000,read
+Kalaupapa,candidate,H080,21.18946,-156.98177,"Kalaupapa National Historical Park, Hoolehua",4000,read
+East Honolulu,knowledge,H081,21.29,-157.72,"Oʻahu, East Honolulu, HI, US",6000,read
+Upper Waiakea Forest Reserve,knowledge,H082,19.6,-155.24,"Upper Waiakea Forest Reserve, Hilo, HI, US",8000,read
+Lihue,candidate,H083,21.97408,-159.3649,"Lihue, HI 96766, USA",4000,read
+Round Top (Puu Ualakaa),candidate,H084,21.3152,-157.82003,"Round Top Forest Reserve, Honolulu, HI, US",2000,read
+NW face of Mauna Kea near summit,candidate+offset,H085,19.83,-155.48,NW face of Mauna Kea,2000,read
+"University Ave, Manoa, Honolulu (Oahu)",knowledge,H086,21.296,-157.821,Degeners' Oahu home. University Ave.,1000,read
+Lyon Arboretum,knowledge,H087,21.333,-157.802,"Oahu Island, Lion Arboretum, Honolulu",500,read
+Pihea Trail near Puu o Kila,knowledge,H088,22.146,-159.623,"Pihea Trail, Kokee State Park, on first half-mile",1000,read
+Puu Huluhulu on Saddle Road,knowledge,H089,19.6895,-155.46,"Kipuka Puʻu Huluhulu Trail, Holualoa",800,read
+"Mauna Iki Trail, Kau Desert",knowledge,H090,19.335,-155.33,"Mauna Iki Trail, Pahoa, HI, US",4000,read
+Keaiwa Heiau State Recreation Area,knowledge,H091,21.398,-157.902,"Keaīwa Heiau State Recreation Area, Halawa",800,read
+Mokuleia Beach,candidate,H092,21.57992,-158.1604,"Waialua, Mokuleia Beach, Degener's garden.",1500,read
+Footprints area,candidate,H093,19.35848,-155.36307,"vicinity of ""Footprints"" monument",1000,read
+Kahanu Garden at Kalahu Point,knowledge,H094,20.7985,-156.036,Kalahu Point. National Tropical Botanical Garden's Kahanu Garden.,600,read
+"University Ave, Manoa, Honolulu (Oahu)",knowledge,H095,21.296,-157.821,Degeners' Oahu home on University Ave.,1000,read
+Rainbow Falls,candidate,H096,19.71957,-155.10979,Rainbow Falls (type locality). Hilo.,500,read
+Kipuka Ki on Mauna Loa Road,knowledge,H097,19.441,-155.317,"Kipuka Ki, along Mauna loa Strip Road.",1000,read
+Olinda Road above Makawao,candidate+offset,H098,20.843,-156.304,"830 Olinda Rd, Makawao, HI, US",1200,read
+quarry below Olomana,candidate+offset,H099,21.355,-157.735,"Olomana Quarry, Waimanalo, windward side of Oahu",1500,read
+Volcano village,candidate,H100,19.42774,-155.23467,"Locality: Volcano, Degener's garden",2000,read
+head of Halawaiki Gulch,candidate+offset,H101,21.15,-156.745,"Hd of Halawaiki Gulch, E ridge",2500,read
+Manoa Falls trailhead,knowledge,H102,21.3325,-157.801,"Moist, at beginning of trail; in heavy shade",500,read
+Old Puu Oo Trail off Saddle Road,knowledge,H103,19.666,-155.39,"Old Puu Oo Trail, Holualoa, HI, US",4000,read
+Maunalei Arboretum above Kapalua,knowledge,H104,20.985,-156.645,"Maunalei Arboretum, Puu Kaeo Ridge.",2000,read
+Manoa Falls Trail,knowledge,H105,21.332,-157.801,"Manoa Falls Trail, Manoa Valley, Honolulu",1000,read
+University of Hawaii Manoa campus,knowledge,H106,21.2969,-157.8171,"University of Hawaii campus, Manoa Valley, Honolulu",700,read
+Kipuka Puaulu,knowledge,H107,19.438,-155.304,"Hawaii Volcano national park, Kipuka Puaulu",800,read
+between Piwai Reservoir and Kahuamoa,candidate+offset,H108,21.9355,-159.494,NW of Piwai Reservoir to Kahuamoa,800,read
+Manoa Falls Trail,knowledge,H109,21.338,-157.8,"Oahu: Manoa Falls Trail, Manoa Valley.",1000,read
+Kalahaku overlook on summit road,knowledge,H110,20.722,-156.243,Kalahaku overlook just below summit of Haleakala Crater.,800,read
+Haena beach at end of route 56,knowledge,H111,22.2205,-159.5826,northernmost terminus of coastal route 56,1500,read
+"Pacific Tropical Botanical Garden, Lawai",knowledge,H112,21.8865,-159.4985,"Pacific Tropical Botanical Garden, Lawai, near Kalaheo",1500,read
+Lyon Arboretum,knowledge,H113,21.333,-157.802,"Monoa Valley, Lyon Arboretum, Honolulu.",500,read
+Helemano Gulch at 300 m,knowledge,H114,21.53,-158.03,Helemano Gulch not far from Haleiwa,3000,read
+Waimanalo Beach,candidate,H115,21.33851,-157.70076,"Oʻahu, Waimānalo Beach, HI, US",2500,read
+Makapuu Beach Park,knowledge,H116,21.3113,-157.6603,"Makapuuu Beach Park, eastern tip of Oahu.",700,read
+restaurant on HI 19 in Waimea,candidate+offset,H117,20.0215,-155.6855,Huli Sue's Restaurant in Waimea on HI 19,800,read
+Puu Nianiau on Haleakala road,knowledge,H118,20.745,-156.268,between Puu Nianiau and Puu Luau,2500,read
+Dupont Trail near Kaala summit,candidate+offset,H119,21.509,-158.137,"Kaala Nat. Area Res., along Dupont Trail",800,read
+Kokee ditch trail south of Mohihi Road,knowledge,H120,22.115,-159.615,Ditch Trail from Mohihi Road heading south,2000,read
+junction of Waimea Canyon Drive and Kokee Road,knowledge,H121,22.03,-159.678,junction of Waimea Canyon road and Rte. 55.,1500,read
+Hwy 340 NW of Kahakuloa,candidate+offset,H122,21.003,-156.565,NW of Kahakuloa at mile 18 on highway 340,2000,read
+Haena beach at end of route 56,knowledge,H123,22.2205,-159.5826,morthenmost terminus of coastal route 56,1500,read
+"Haleakala summit road at about 2,440 m",knowledge,H124,20.745,-156.235,"Makawao District, Haleakala, outside along road",1500,read
+Kauaikinana Stream north of Mohihi Road,candidate+offset,H125,22.135,-159.623,Kauaikinana Stream N of Mohihi road,1500,read
+Kohala Mountain Road NW of Waiaka,candidate+offset,H126,20.05,-155.72,"Along Kohara Mountain Rd, NW of Waiaka",3000,read
+Mauna Kea road above Hale Pohaku,knowledge,H127,19.775,-155.46,along road above State Parki cabins (Halepohaku),1000,read
+Wiliwilinui Ridge,candidate,H128,21.32381,-157.75605,"Wiliwilinui Ridge Trail, Honolulu, HI, USA",1500,read
+Hilina Pali,candidate,H129,19.2906,-155.30375,"Island of Hawaii, Hilina Pali, Hawaii",1500,read
+Kamehameha Hwy at Kahana Valley Rd,candidate+offset,H130,21.552,-157.876,"Kamehameha Hwy + Kahana Valley Rd, Koolauloa",300,read
+Na Pali-Kona Forest Reserve,coarse,H131,22.1,-159.63,"Nā Pali-Kona Forest Reserve, HI, US",10000,read
+Kaukonahua Gulch near Poamoho experiment station,knowledge,H132,21.525,-158.085,Brink of Kaukonahua Gulch near University of Hawaii,2000,read
+University of Hawaii Manoa campus,knowledge,H133,21.2969,-157.8171,"University of Hawaii campus, Manoa Valley, Honolulu.",700,read
+Haena beach at end of route 56,knowledge,H134,22.2205,-159.5826,"Along beach at Haena, northernmost terminus",1500,read
+Kaluanui crater rim on Lauulu trail,candidate+offset,H135,20.729,-156.147,Kaluanui Crater rim along Lauulu trail NW of Paliku,800,read
+Haleakala Highway through Kula,knowledge,H136,20.8,-156.31,"Haleakala Hwy, Kula, HI, US",5000,read
+mouth of Kaluanui gorge below Sacred Falls,candidate+offset,H137,21.585,-157.907,KALUANUI STREAM valley below SACRED FALLS,800,read
+south crater wall west of Kapalaoa Cabin,knowledge,H138,20.697,-156.2,South wall of crater west of Kapalaoa Cabin.,1000,read
+Hanauma Bay parking lot,knowledge,H139,21.2745,-157.6942,"Hanauma Bay State Park (Koko Head), on ocean.",400,read
+Round Top Drive near Round Top,candidate,H140,21.3152,-157.82003,Along Round Top Drive en route to Round Top peak.,1500,read
+Lyon Arboretum,knowledge,H141,21.333,-157.802,"Lyon Arboretum, upper Manoa Valley, Honolulu.",500,read
+Bird Park (Kipuka Puaulu),knowledge,H142,19.438,-155.304,Bird Park on Mauna Loa strip road,800,read
+Haena beach at end of route 56,knowledge,H143,22.2205,-159.5826,"At Haena, morthenmost terminus of coastal route 56",1500,read
+NW of Piwai Reservoir,candidate+offset,H144,21.9355,-159.494,NW of Piwai Reservoir to Kahuanaoa,1000,read
+Puu Huluhulu on Saddle Road,knowledge,H145,19.6895,-155.46,"Puu Huluhulu, Saddle Road (Highway 220)",800,read
+Volcano village,candidate,H146,19.42774,-155.23467,"Locality: Degener garden, Volcano",2000,read
+ridge west of Hanapepe River,candidate+offset,H147,21.935,-159.585,on the ridge west of the Hanapepe River,4000,read
+Kilauea Iki Trail,knowledge,H148,19.4165,-155.2435,"Kīlauea Iki Trail, Pahoa, HI, US",1500,read
+Hanauma Bay,candidate,H149,21.27,-157.6935,Island of Oahu. Hanauma Bay,1500,read
+headwaters of North Fork Wailua River,knowledge,H150,22.07,-159.47,headwaters of the N fork of the Wailua River,2500,read
+Manoa Falls Trail,knowledge,H151,21.332,-157.801,"ABLS Stop 3, Manoa Falls Trail, Manoa Valley",1000,read
+Keaiwa Heiau State Recreation Area,knowledge,H152,21.398,-157.902,"Keaīwa Heiau State Recreation Area, Aiea",800,read
+Kuliouou Ridge Trail,candidate+offset,H153,21.305,-157.725,"Kuliouou Ridge Trail, Oahu",1500,read
+Kaukonahua Gulch,knowledge,H154,21.525,-158.085,Oahu. Brink of Kaukonahua Gulch near,2500,read
+Lyon Arboretum,knowledge,H155,21.333,-157.802,"Lyon Arboretum, Upper Manoa Valley",500,read
+lower Waimea Canyon at 152 m,candidate+offset,H156,21.995,-159.663,"Lower part of Waimea Canyon, along irrigation canal.",3000,read
+Mauna Kea road above Hale Pohaku,knowledge,H157,19.775,-155.46,along road above State Park] cabins (Halepohaku).,1000,read
+Keahua Arboretum on route 580,knowledge,H158,22.0604,-159.4206,"Keahua Arboretum, west of Wailua River Reservoir",700,read
+"Kohala Mountain Road at about 1,060 m",knowledge,H159,20.075,-155.725,Keaweroai Stream along Waimea-Kohala Road,2500,read
+"University Ave, Manoa, Honolulu (Oahu)",knowledge,H160,21.296,-157.821,"Degeners' Oahu home, University Ave., Honolulu",1000,read
+Kolekole Pass,candidate,H161,21.47438,-158.1138,beginning of the trail to Puu Kalena in the Kolekole Pass,600,read
+gully east of Hosmer Grove,candidate+offset,H162,20.767,-156.232,In small gully E of Hosmer Grove Campground,800,read
+Crater Rim Trail around Kilauea Caldera,candidate,H163,19.42094,-155.28742,Crater Rim Trail around Kilauea Caldera,3500,read
+top of Kaloko Road,knowledge,H164,19.703,-155.907,end of Kaloko Road off of HI 190,1500,read
+Kolekole Pass,candidate,H165,21.47438,-158.1138,beginning of the trail to Puu Kalena in the Kolekole Pass,600,read
+Kaluanui crater rim on Lauulu trail,candidate+offset,H166,20.729,-156.147,Kaluanui Crater rim along Lauulu trail NW of Paliku,800,read
+University of Hawaii Manoa campus,knowledge,H167,21.2969,-157.8171,"University of Hawaii campus, Manoa Valley, Honolulu, Oahu.",700,read
+Helemano Gulch at 245 m,knowledge,H168,21.54,-158.04,"Hawaii, Oahu, Haleiwa, Helemano Gulch.",3000,read
+Haena beach at end of route 56,knowledge,H169,22.2205,-159.5826,"At Haena, northernmost terminus of coastal route 56",1500,read
+Lyon Arboretum,knowledge,H170,21.333,-157.802,"Lyon Arboretum, upper Manoa valley, Honolulu, Oahu",500,read
+below Puu Kolekole above Kawela,knowledge,H171,21.105,-156.925,Locality: Below Puu Kolekole | Island: Molokai,2000,read
+Waahila Ridge,candidate,H172,21.32128,-157.78829,"Waahila Ridge Trail, Honolulu, HI, US",1500,read
+Kauluoa Point,candidate,H173,19.32406,-155.88973,"Near Kauluoa Point, South Kona district.",1500,read
+Volcano House hotel,knowledge,H174,19.43,-155.2575,Locality: Volcano House | Island: Hawaii,300,read
+headwaters of North Fork Wailua River,knowledge,H175,22.07,-159.47,N of Mt. Kawaikini and SE of Mt. Waialeale,2500,read
+Puu Hapapa,candidate,H176,21.46715,-158.10371,"Puu Hapapa, near Kolekole Pass",700,read
+Wahiawa Botanical Garden,knowledge,H177,21.4935,-158.0225,Wahiawa Botanical Garden (part of Honolulu Botanical Gardens),400,read
+junction of Waimea Canyon Drive and Kokee Road,knowledge,H178,22.03,-159.678,junction of Waimea Canyon Road and Route 55.,1500,read
+Lyon Arboretum,knowledge,H179,21.333,-157.802,"Upper Manoa Valley, Lyon Arboretum, Honolulu.",500,read
+Lyon Arboretum,knowledge,H180,21.333,-157.802,"Lyon Arboretum, University of Hawaii, head of Manoa Valley",500,read
+Punalau Point,candidate,H181,21.02479,-156.63038,"Lahaina District, Punalau Point, Honokohau",800,read
+Peacock Flats cabin,knowledge,H182,21.554,-158.193,Peacock Flats Trail. Trail just E. of cabin.,1000,read
+Makapuu Beach Park,candidate,H183,21.31106,-157.66008,"Mokapuu Park, east end of Oahu island.",600,read
+Koko Crater arch trail,candidate+offset,H184,21.284,-157.676,"Koko Crater Arch Trail, East Honolulu",1200,read
+head of Halawaiki Gulch,candidate+offset,H185,21.15,-156.745,Locality: Hd of Halawaiki Gulch | Island: Molokai,2500,read
+University of Hawaii Manoa campus,knowledge,H186,21.2969,-157.8171,University of Hawaii at Manoa,700,read
+Kohua Ridge,candidate,H187,22.10646,-159.62064,"Kohua Ridge Trail, Princeville, HI, US",2000,read
+7 km NNE of Lanai City on Keomuku road,candidate+offset,H188,20.8839,-156.892,"7 km NNE of Lanai City, along Koele_Keomuku Trail",1500,read
+0.5 mi NW of Puu Kolekole above Kawela,knowledge,H189,21.105,-156.926,"Kawela, 1/2 mi NW Puu Kolekole",2000,read
+1.5 mi W of Kilauea Military Camp,knowledge,H190,19.432,-155.296,1.5 mi w of Kilauea Military Camp,800,read
+Waimanalo Bay State Recreation Area,knowledge,H191,21.355,-157.7095,"Waimanalo State Park, 15 m from high tide line",800,read
+Kaluanui gorge below Sacred Falls,candidate+offset,H192,21.58,-157.91,KALUANUI STREAM valley below SACRED FALLS (alt. 700 ft.),1000,read
+Puu Huluhulu on Saddle Road,knowledge,H193,19.6895,-155.46,Puu Huluhulu Forest at mile marker 28,800,read
+Nuuanu Pali lookout,candidate,H194,21.36685,-157.79333,"Nuuanu Pali Cliff overlook, Koolau Range",400,read
+Kaluanui gorge below Sacred Falls,candidate+offset,H195,21.58,-157.91,"KALUANUI STREAM valley below SACRED FALLS, E. slope",1000,read
+"Kula Pipeline at Waikamoi Gulch, 3 mi E of Olinda",knowledge,H196,20.809,-156.236,"at Waikamoi gulch, 3 mi. due E of OKINDA",1500,read
+mouth of Kaluanui gorge below Sacred Falls,candidate+offset,H197,21.585,-157.907,open weedy woods and thickets at mouth of gorge,800,read
+Kula Pipeline 3 to 4 mi E of Olinda,candidate+offset,H198,20.809,-156.2285,3 to 4 mi due E of Olinda,1500,read
+0.5 mi NW of Puu Kolekole above Kawela,knowledge,H199,21.105,-156.926,Kawela; 0.5 mile N.W. of Puu Kolekole,2000,read
+Kau Desert 2 mi from end of Hilina Pali Road,candidate+offset,H200,19.3,-155.33,2 mi. from end of Hilina Pali rd.,3500,read

@@ -11,6 +11,23 @@ Mechanism 4.
 
 ---
 
+## 2026-12-06 -- lichens: GEOREFERENCING CHAPTER BUILT AND SENT
+
+**Date / duration:** 2026-12-06 (Sunday), 09:09 to 11:44 HST, with a break.
+
+**Active focus at start:** S3 (published); Kim chose to work on lichens. Active Focus NOT switched. PubMaps: 0 inbox, 0 review, 0 failed.
+
+**What was done (Kim's messages verbatim in `ideas_lichens.md`; files in `Projects\Hawaii_lichens`):**
+- **New chapter, 'From Place Names to Coordinates'** (second Doc tab, https://claude.ai/artifact/7njqM1knkVsPDMScUUc4VD#a002029d-17f0; PDF 19 pp). Kim asked for a strategy for converting place names to coordinates, with 'sizing the problem' as step 1 (ruled).
+- **Findings:** 12,286 of 16,664 records lack coordinates (10,733 with place text; 3,419 names; 250 names cover half the records). Precision rules 92% right on a fresh sample. Sources tested on known records: own records 86% within 2 km, collector-day 41%, USGS GNIS longest name 26%. Analyses need radius <= ~1 km. Checks (island, elevation, collector-day) filter but do not find. Blind AI test (200 records): collector labels median 0.86 km, 71% within 2 km vs GNIS 39%; AI radius overconfident (x3-4). Triage: top 378 places = half the expected gain (~5,170 records within 2 km in all).
+- **Errors found:** 91 KYO records (mostly U. Faurie) from Japan/Korea/Formosa filed as Hawaii; 7 stored points contradicted by labels (incl. 5 Degener records 'University Ave.' -- Kim lived on that street -- and 'Volcano' stored in South Kona); elevation conflicts. Correction list `data/corrections_20261206.csv` (472 records, 26 institutions).
+- Section 1 'head start' corrected from 3,987 to 2,434 records (empty fields had matched). Claude Science plugin used for the blind reading (read-many) and a preprint check (Fernando et al. 2025, arXiv 2512.14228).
+- Scripts: R/precision_, sources_, uncertainty_, checks_, blindtest_score_, triage_20261206.R. Kim sent the chapter to Cliff Smith; project PAUSED pending his reply.
+
+**Open / next:** Cliff's reply; then tier 1 corrections and tier 3 reading; fix Faurie/KYO counts in report v4. MWT pending items unchanged. Standing: `live_update()` to Apr 30, 2027; ideas-file archive move held.
+
+---
+
 ## 2026-12-05 -- NEW PROJECT: lichens (Hawaiʻi lichens in GBIF, for Cliff Smith)
 
 **Date / duration:** 2026-12-05 (Saturday), about 10:20 to 20:58 HST, with breaks.
