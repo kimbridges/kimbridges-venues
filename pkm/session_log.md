@@ -11,6 +11,22 @@ Mechanism 4.
 
 ---
 
+## 2026-12-05 -- NEW PROJECT: lichens (Hawaiʻi lichens in GBIF, for Cliff Smith)
+
+**Date / duration:** 2026-12-05 (Saturday), about 10:20 to 20:58 HST, with breaks.
+
+**Active focus at start:** S3 (published); MWT capture. Active Focus NOT switched.
+
+**What was done (Kim's messages verbatim in `ideas_lichens.md`; files in `Projects\Hawaii_lichens`):**
+- **Side request (10:29), became a project:** extract and analyze all GBIF lichen records from the main Hawaiian Islands for Cliff Smith (collection history and repositories; broad sweep; all spellings of Hawaii; percent with coordinates). rgbif `occ_search` with the new alphanumeric keys; big class split by order (10,000-record paging limit). 16,664 records; 26.3% with usable coordinates; 95 repositories; 1,091 species.
+- **Deliverables:** Claude Sheet (names, genus only, repositories, collectors, decades) and Claude Doc report https://claude.ai/artifact/7njqM1knkVsPDMScUUc4VD; PDFs first pass (7 pp) -> v2 (islands, era map, elevation, collector by island) -> v3 (rainfall, Rainfall Atlas of Hawaii) -> v4 (elevation x rainfall: rainfall the main driver, p < 0.001 given elevation; elevation p = 0.06, except 1,000-1,250 m at Kīlauea summit and Kōkeʻe). **Kim sent v4 to Cliff Smith.**
+- **Formal project at Kim's suggestion:** `proj_lichens.md` created; row added to `project_index.md` (Active R Projects). Scripts in order: `R/maps_20261205.R` -> `R/rainfall_20261205.R` -> `R/rain_elev_20261205.R`.
+- Claude Science plugin added; it runs in a VM without R or `G:` access, so the work stayed in RStudio.
+
+**Open / next:** wait for Cliff Smith's reply and adjust scope; Kim may work from the saved CSVs rather than re-download (no single fetch script yet; notes in `R/README_fetch_20261205.R`); NOT ruled: reconcile collector names, de-duplicate specimens, checklist check, GBIF DOI, refit without coordinates uncertain by > 1 km. MWT pending items unchanged. Standing: `live_update()` to Apr 30, 2027; ideas-file archive move held.
+
+---
+
 ## 2026-12-03 -- MWT: SOURCES GATHERED (capture)
 
 **Date / duration:** 2026-12-03 (Thursday), 16:22 to 21:45 HST, with a break.
