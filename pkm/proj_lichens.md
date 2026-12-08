@@ -1,7 +1,7 @@
 # PROJECT: lichens
 
-_Last updated: 2026-12-06_
-_Status: Paused -- waiting on Cliff Smith's reply to report v4 and the georeferencing chapter (both sent)_
+_Last updated: 2026-12-07_
+_Status: Active Focus (2026-12-07) -- georeferencing of the records without coordinates done for the whole worklist (7,811 records proposed, x3 radius); report sections 9-14 sent to Cliff Smith 2026-12-07; next: his response, bog anchors, corrections_
 _Focus readiness: Ready_
 
 ## Type

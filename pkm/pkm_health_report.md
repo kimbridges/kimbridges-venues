@@ -1,5 +1,5 @@
 # PKM Health Report
-_Generated 2026-12-06 11:46 by pkm_health.R. Regenerate; do not edit._
+_Generated 2026-12-07 21:40 by pkm_health.R. Regenerate; do not edit._
 
 ## Summary
 
@@ -9,11 +9,11 @@ _Generated 2026-12-06 11:46 by pkm_health.R. Regenerate; do not edit._
 - **Broken _Log: pointers:** 0  |  **orphaned log files:** 0
 - **Projects drifting from their code:** 0
 - **Files over size budget:** 2
-- **Active Focus block:** 2.9 KB (budget 6)
+- **Active Focus block:** 3.1 KB (budget 6)
 - **Venues without a source repo:** 5 of 5
 - **Repo/clone mismatches:** 0
 - **Legacy pages awaiting account deletion:** 58
-- **Build scratch in C:/temp:** 2 folder(s), 86 MB
+- **Build scratch in C:/temp:** 2 folder(s), 91 MB
 
 ## Reconciliation failures
 
@@ -31,14 +31,14 @@ None.
 
 | file | class | kb | budget_kb | over | splittable |
 |---|---|---|---|---|---|
-| ideas_three_documents.md | REFERENCE | 295.3 | 200 | 95.3 | FALSE |
-| project_index.md | HOT |  32.0 |  30 |  2.0 | FALSE |
+| ideas_three_documents.md | REFERENCE | 296.3 | 200 | 96.3 | FALSE |
+| project_index.md | HOT |  32.2 |  30 |  2.2 | FALSE |
 
 ## Active Focus size
 
 | line | kb | budget_kb | over |
 |---|---|---|---|
-| 8 | 2.9 | 6 | -3.1 |
+| 8 | 3.1 | 6 | -2.9 |
 
 ## Venues without a source repo
 
@@ -58,8 +58,8 @@ None.
 
 | folder | age_days | MB | past_threshold |
 |---|---|---|---|
-| cherry_20261125 | 1.0 | 45 | FALSE |
-| lichens_20261205 | 0.1 | 41 | FALSE |
+| cherry_20261125 | 0.0 | 50 | FALSE |
+| lichens_20261205 | 1.5 | 41 | FALSE |
 
 ## Legacy pages by platform
 
@@ -75,4 +75,4 @@ None.
 None.
 
 ---
-_Ran in 95.8 s._
+_Ran in 92.3 s._

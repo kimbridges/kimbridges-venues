@@ -3318,6 +3318,9 @@ Claude (NOT ruled): Kim's point puts all three S3 terms in one process -- fuel a
 - Kim (verbatim, 19:41): 'Thanks. It has also been a chance to remember Doak. He was a special person. I was glad to have known him.'
 ### 2026-11-29 -- MWT moves to its own ideas file
 - At Kim's request (19:49) the MWT material was copied verbatim into `ideas_MWT.md` (with a digest); new MWT ideas are filed there. Project folder created: `Projects\MWT` (sources, background, data, figures, photos, R). This file keeps its MWT sections intact until the archive move Kim is holding.
+### 2026-12-07 -- S3 feedback (Will, everyone)
+- Kim (verbatim, 2026-12-07 15:00): 'We're mostly done with S3 for now. I've talked to Will and gotten quite a bit of positive feedback from him on S3. Mostly, it has gotten him thinking. As you know, it's pretty dense so it is taking Will a while to work through the entire document. The animations are a big hit with everyone. And I'm getting more positive feedback from Cliff Smith on the lichen work. He hasn't yet said we should work on upgrading the locations by analyzing the place names. One of his observations is that people collected where it was interesting to go, such as to see the volcano. Places that he knows are rich is lichens have been difficult for collecting such as needing permits. Later, I'll try to get some of his observations summarized so we can add them to the document. My news feeds show that there is a lot of interest in GBIF, especially in Europe. We're on the right track with this.'
+- Summary: S3 mostly done for now; Will finds it dense but it has him thinking; animations a hit with everyone.
 ## Next
 
 **2026-10-30: focus returned to the trilogy -- MRC round three (above).** Context moves the boundary

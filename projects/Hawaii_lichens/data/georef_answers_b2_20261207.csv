@@ -1,0 +1,823 @@
+id,lat,lon,radius_m,anchor,basis,island_check,quote,status
+P379,20.705,-156.4,4000.0,Kamaole Gulch at 305 m,candidate+offset,agrees,Kamaole Gulch,read
+P380,22.1,-159.665,7000.0,"Hwy 55/550 Waimea-Kokee road, upper part",knowledge,agrees,along hwy 55 between waimea and kokee,read
+P381,22.07,-159.62,12000.0,"Gay mountain house, likely Kaholuamano",knowledge,agrees,"Kauai, Fr. Gay Summer House",read
+P382,22.11989,-159.68326,1500.0,"Makaha Valley, Na Pali-Kona FR",own,agrees,Na Pali-Kona Forest Reserve. Makaha Valley.,read
+P383,22.15,-159.625,2000.0,Pihea Trail from Puu o Kila lookout,knowledge,agrees,Pihea Trail from Puu O Kila lookout,read
+P384,22.145,-159.62,3500.0,ridge between Kawaikoi and Kalalau,knowledge,agrees,Kawaikoi-Kalalau ridge,read
+P385,21.57,-157.99,7000.0,Kawailoa trail to Koolau summit,knowledge,agrees,Kawailoa Fence Trail,read
+P386,21.1,-156.925,2500.0,"below Puu Kolekole, Kawela",candidate+offset,agrees,"Kawela, below Puu Kolekole, Molokai.",read
+P387,20.68,-156.06,2500.0,Kipahulu Valley east of Puaaluu Gulch,candidate+offset,agrees,"Kipahulu Valley, east of Puaaluu Gulch",read
+P388,20.712,-156.105,3000.0,"upper Kipahulu Valley West Camp, 1585 m",candidate+offset,agrees,"Kipahulu Valley, West Camp, transect 4",read
+P389,19.455,-155.33,3000.0,"Mauna Loa Strip Road, lower third",knowledge,agrees,Mauna Loa Strip Road ca. 1/3 way up,read
+P390,20.12166,-155.79144,1500.0,Hwy 250 mile markers 18-19,own,agrees,"Kohala Mtn Rd, Hwy #250, between mile markers 18 & 19",read
+P391,22.10646,-159.62064,2500.0,Kohua Ridge,candidate,agrees,"Kohua ridge, Kawaia trail",read
+P392,21.96,-159.505,2500.0,"ridge trail from end of Akemama Road, Lawai",candidate+offset,agrees,"trail from end of Akemama Road, Lawai",read
+P393,21.505,-157.95,7000.0,Wahiawa side of Koolau Range,knowledge,agrees,"Koolau Range, Wahiawa, trail below ranger cabin",read
+P394,21.994,-159.66,1500.0,"Kukui Trail near rim, 823 m",knowledge,agrees,Kukui Trail from rim to bottom of Waimea Canyon,read
+P395,21.324,-157.723,800.0,Kuliouou west ridge below summit,knowledge,agrees,"Kuli'ou'ou west ridge, about 300 m makai from summit",read
+P396,21.935,-159.395,2500.0,Hoary Head ridge east of Kipu Kai gate,knowledge,agrees,"Hoary Head range, east of Kipu Kai gate",read
+P397,21.33271,-157.81486,600.0,Tantalus (Puu Ohia) summit,candidate,agrees,Pu'u 'Ō'hia trail at the summit,read
+P398,21.3,-157.81,3500.0,Manoa Stream,candidate+offset,agrees,Manoa Stream,read
+P399,20.66,-156.115,3500.0,ridge east of Kaupo Gap,candidate+offset,agrees,"Ridge east of Kaupo gap, Kipahulu forest reserve",read
+P400,21.33271,-157.81486,1500.0,Tantalus,candidate,agrees,Mount Tantalus,read
+P401,22.12,-159.62,4000.0,Kokee Ditch Trail,knowledge,agrees,"Na Pali-Kona Forest Reserve, Ditch Trail.",read
+P402,22.105,-159.605,3500.0,"Mohihi-Waialae Trail, western part",knowledge,agrees,"Na Pali-Kona Forest Reserve, Mohihi-Waialae Trail.",read
+P403,21.565,-158.195,2500.0,"Kealia, N end Waianae Range",candidate+offset,agrees,N end Waianae Mt. Range - Kealia,read
+P404,20.1,-155.76,6000.0,"Kohala Mountain Road, upper part",knowledge,agrees,Road from Waimea to Hawi,read
+P405,20.93153,-156.61136,2500.0,"Haelaau, Honokowai Gulch",candidate,agrees,N side Honokawai Gulch Haelaau,read
+P406,20.92,-156.6,3000.0,"N rim Honokowai Gulch, 1333 m",knowledge,agrees,N side of Honokawai Gulch,read
+P407,20.918,-156.598,2500.0,"Puu Kukui Trail, N side Honokowai",knowledge,agrees,"N side of Honokawai Gulch, Puu Kukui Trail",read
+P408,20.02,-155.5,12000.0,contour road Waimea-Kukaiau,knowledge,agrees,"NE Mauna Kea, contour road, Waimea to Kukainau",read
+P409,20.02,-155.5,12000.0,contour road Waimea-Kukaiau,knowledge,agrees,Waimea to Kukainau contour road,read
+P410,20.80931,-156.28284,2000.0,Olinda,candidate,agrees,"NW Haleakala, above Olinda Prison Camp",read
+P411,21.371,-157.798,1200.0,falls on Nuuanu Pali,candidate+offset,agrees,"Nu'uanu Pali, Waipuilani falls, at base of falls",read
+P412,22.20723,-159.49824,2000.0,Hanalei beach,own,agrees,"on beach near Hanalei, N coast of Kauai",read
+P413,21.11,-157.01,4500.0,Kaunakakai Gulch,candidate+offset,agrees,On Molokai. Kaunakakai Gulch.,read
+P414,21.945,-159.56,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the Falls",read
+P415,21.367,-157.794,3500.0,Nuuanu Pali,knowledge,agrees,,read
+P416,21.11885,-156.89612,1000.0,Pepeopae,candidate,agrees,Pepeopae Bog,read
+P417,19.47,-154.88,8000.0,"1955 flow, lower Puna",knowledge,agrees,"Puna, Ilewa, 1955 flow",read
+P418,21.331,-157.815,800.0,Puu Ohia (Tantalus),candidate,agrees,"Pu'u 'Ōhi'a (Tantalus), near fenced restoration site",read
+P419,19.74024,-155.86221,1000.0,Poohohoo crater,candidate,agrees,"Puuwaawaa, Poohohoo crater",read
+P420,19.48,-155.39,9000.0,Mauna Loa Strip Road and above,knowledge,agrees,to end of Mauna Loa Strip Road,read
+P421,18.915,-155.68,3000.0,South Point (Ka Lae),knowledge,agrees,"South Point, Pahala",read
+P422,19.8,-155.36,12000.0,SE Mauna Kea contour road at 1905 m,knowledge,agrees,"SE Mauna Kea, contour road, Hanaula to Kakaiau",read
+P423,19.8125,-155.4775,500.0,cliff north of Lake Waiau,candidate+offset,agrees,Cliff-face north of Lake Waiau,read
+P424,19.818,-155.477,800.0,south of Puu Hauoki,knowledge,agrees,just south of western edge of Puu Hauoki,read
+P425,19.825,-155.475,800.0,saddle N of Puu Hauoki and Puu Poliahu,knowledge,agrees,Saddle north of Puu hauoki and Puu Poliahu,read
+P426,22.1,-159.665,7000.0,"Hwy 55/550 Waimea-Kokee road, upper part",knowledge,agrees,Along highway 55 between Waimea and Kokee,read
+P427,21.93,-159.56,7000.0,between Hanapepe and Wahiawa rivers,knowledge,agrees,between the Hanapepe and Wahiawa Rivers,read
+P428,22.14,-159.64,2500.0,"Kumuwela overlook, Kokee",knowledge,agrees,Kumawela Overlook. Upland forest.,read
+P429,21.94,-159.58,6000.0,ridge west of Hanapepe River,knowledge,agrees,on the ridge west of the Hanapepe River,read
+P430,22.148,-159.63,4000.0,"road end beyond Kokee, Alakai edge",knowledge,agrees,"Alakai area, along road from Kokee",read
+P431,22.072,-159.661,600.0,Waimea Canyon Lookout,knowledge,agrees,"Waimea Canyon Overlook, Kauai.",read
+P432,22.10646,-159.62064,2500.0,Kohua Ridge,candidate,agrees,"Waimea, Kohua ridge, Kawaia trail",read
+P433,20.02,-155.5,12000.0,contour road Waimea-Kukaiau,knowledge,agrees,N.E. slopes Mauna Kea contour Rd,read
+P434,20.02,-155.5,12000.0,road Waimea-Kukaiau,knowledge,agrees,"Waimea to Kukainau, NE slopes, Mauna Kea Road",read
+P435,20.02,-155.5,12000.0,contour road Waimea-Kukaiau,knowledge,agrees,"Waimea to Kukairau, NE slopes Mauna Kea contour rd",read
+P436,20.1,-155.6,3500.0,Waipio Valley stream and falls,candidate+offset,agrees,"Waipio Valley, Hamakua, along stream with falls",read
+P437,20.918,-156.598,2500.0,"Puu Kukui Trail, N side Honokowai",knowledge,agrees,"Kukui Trail, N side Honokawai Gulch",read
+P438,20.965,-156.615,2500.0,"Alaeloa south rim, 610 m",candidate+offset,agrees,"Alaeloa, south rim near old unpaved road",read
+P439,21.015,-156.615,1500.0,Pohakupule Gulch at 305 m,candidate+offset,agrees,"Pohakupule Gulch, east slope near gulch bottom",read
+P440,20.93,-156.6,2500.0,"Honokowai Valley, Amalu/Kapaloa ridge",knowledge,agrees,ridge separating Amalu and Kapaloa Gulches,read
+P441,20.8906,-156.5872,1000.0,Puu Kukui summit,knowledge,agrees,"W Maui, Puu Kukui",read
+P442,20.8906,-156.5872,1500.0,Puu Kukui summit,knowledge,agrees,"West Maui, Puu Kukui, near top",read
+P443,20.89,-156.59,2000.0,ravine below Puu Kukui summit,knowledge,agrees,"Puu Kukui, ravine below summit",read
+P444,19.81,-155.83,4000.0,Hwy 190 at 1859 flow,knowledge,agrees,near 1859 lava flow on State Highway 190,read
+P445,19.81167,-155.445,1500.0,2 km NE of Puu Kanakaleonui,own,agrees,2 km NE of Puu Kanakaleonui,read
+P446,21.295,-157.74,1000.0,Pia Valley floor above water tank,candidate+offset,agrees,about 200 m up from water tank,read
+P447,21.505,-157.95,7000.0,"Wahiawa forest, above forester cabin",knowledge,agrees,"Wahiawa, 1 mi. above forester cabin",read
+P448,21.305,-157.757,1200.0,"Wailupe Valley, west gulch",candidate+offset,agrees,about 1 km above end of housing development,read
+P449,22.14,-159.665,1500.0,head of Awaawapuhi Valley,candidate+offset,agrees,"Awaawapuhi Valley head, Honopu",read
+P450,19.481,-155.933,400.0,"Cook Monument, Kaawaloa",knowledge,agrees,Captain Cook Memorial.,read
+P451,20.77,-156.12,2000.0,UTM point in Hanawi NAR,knowledge,agrees,Northing: 2298669; Easting: 800295,read
+P452,21.31,-157.8,2000.0,east slope Manoa Valley,candidate+offset,agrees,East slope Manoa Valley,read
+P453,21.1189,-156.9045,1500.0,near Pepeopae,own,agrees,Forest near Pepeopae,read
+P454,20.70477,-156.21589,3500.0,"Kula pipeline, Haleakala",candidate,agrees,"Haleakala, Kula pipe line",read
+P455,19.6,-155.5,100000.0,none,coarse,agrees,,read
+P456,19.6,-155.5,100000.0,none,coarse,agrees,,read
+P457,22.097,-159.645,4000.0,Halemanu to Kaholuamano,candidate+offset,agrees,"Halemanu to kaholuamano, plateau of maimea",read
+P458,22.20169,-159.50312,7000.0,Hanalei,candidate,agrees,Hanalei,read
+P459,21.94,-159.57,5000.0,Hanapepe Valley,candidate+offset,agrees,Hanapepe Valley,read
+P460,21.6076,-157.90868,3000.0,Hauula,candidate,agrees,"Hauula, Koolauloa. Oahu.",read
+P461,19.72247,-155.08683,4000.0,Hilo town,candidate,agrees,secus viam in urbe Hilo,read
+P462,19.84589,-155.33681,4000.0,"Hopuwai, Mauna Kea",candidate,agrees,"in monte Mauna Kea, Hopuwai",read
+P463,19.443,-155.301,800.0,"Tree Molds, HVNP",knowledge,agrees,"Hawaii Volcanoes National Park, Tree Molds Area",read
+P464,21.335,-157.84,1000.0,"Dowsett Ave, Nuuanu",knowledge,agrees,"Honolulu, Dowsett Ave",read
+P465,21.475,-158.1,10000.0,"Kanehoa, Waianae Mts (uncertain vs Kaneohe)",knowledge,agrees,"Honolulu, Kaneohe [Kanehoa]",read
+P466,19.4597,-154.8423,500.0,"Isaac Hale Park, Pohoiki",knowledge,agrees,Isaac Hale Park,read
+P467,21.325,-157.82,2500.0,Tantalus,candidate+offset,agrees,"Island of Oahu, along Tantalus",read
+P468,21.15667,-157.02389,6000.0,Kahanui,candidate,agrees,"Kahanui. Molokai, Hawaiian Islands.",read
+P469,20.62,-156.25,8000.0,"Kahikinui, Maui (not Oahu)",knowledge,conflicts,Kahikinui,read
+P470,22.097,-159.645,4000.0,Halemanu to Kaholuamano,candidate+offset,agrees,"plateau of waimea, halemanu to kaholuamono",read
+P471,21.565,-158.2,1500.0,Kealia at 366 m,candidate+offset,agrees,"Kealia, Oahu, Hawaii",read
+P472,19.9151,-155.33544,2500.0,Keanakolu,candidate,agrees,"Keanakolu, Humuula, Hilo Forest Reserve",read
+P473,19.4375,-155.3036,600.0,Kipuka Puaulu (Bird Park),knowledge,agrees,"Kilauea, Bird Park",read
+P474,21.31,-157.73,2500.0,Kulepeamoa Ridge,knowledge,agrees,"Kulepeamoa, Ko'olau Mnts.",read
+P475,20.98,-156.63,2500.0,Honokahua at 240 m,candidate+offset,agrees,"Lahaina District, Honokahua",read
+P476,22.05662,-159.49661,800.0,Kawaikini summit,candidate,agrees,Kawaikini summit area,read
+P477,22.04,-159.46,3000.0,North Waiahi drainage,knowledge,agrees,North Waiahi drainage,read
+P478,20.89306,-156.92083,4000.0,"Mahana, Lanai",candidate,agrees,Mahana Valley,read
+P479,20.805,-156.29,1500.0,Olinda,candidate+offset,agrees,"Makawao, Olinda, Dove Cottage",read
+P480,21.315,-157.805,3500.0,Manoa Valley,candidate+offset,agrees,Manoa,read
+P481,20.715,-156.07,2500.0,Kawakoe basin between Kipahulu and Waihoi,knowledge,agrees,boggy area near Kipahulu Valley and Waihoi Valley,read
+P482,20.745,-156.225,3000.0,"east of Ukulele camp, Haleakala",knowledge,agrees,Maui. Haleakala E of Ukulele.,read
+P483,20.97,-156.62,4000.0,Honokahua drainage,candidate+offset,agrees,Maui. Honokahua Drainage Basin.,read
+P484,20.8,-156.33,50000.0,none,coarse,agrees,"Hawaiian Islands, Maui, Makanao.",read
+P485,20.75,-156.245,1500.0,"Ukulele camp, Haleakala",knowledge,agrees,Maui. Ukulele.,read
+P486,19.757,-155.456,1000.0,below Onizuka visitor station,knowledge,agrees,just below Ellison S. Onisuka Astronomy Complex,read
+P487,19.50228,-154.84616,4000.0,Kapoho,candidate,agrees,"Near Kapoho, Puna",read
+P488,22.07083,-159.49778,1500.0,Waialeale summit,candidate,agrees,Near summit of Waialeale,read
+P489,21.354,-157.826,1500.0,"Jackass Ginger, Nuuanu",knowledge,agrees,JackAss Ginger. Foliicolous.,read
+P490,21.46,-157.98,40000.0,Oahu,coarse,agrees,,read
+P491,21.385,-157.745,1000.0,"Manulani St, Kailua",knowledge,agrees,"Kailua, 1200 block, Manulani St.",read
+P492,21.36667,-157.76667,1500.0,base of Olomana,own,agrees,"Oahu, Olomana",read
+P493,21.325,-157.835,2500.0,Pauoa Valley,candidate+offset,agrees,"On the Island of Oahu, in Pauoa.",read
+P494,21.11888,-156.89616,1000.0,Pepeopae,own,agrees,Pepeopae,read
+P495,22.11,-159.66,8000.0,Waimea plateau (Kokee),knowledge,agrees,Plateau of Waimea,read
+P496,20.8,-156.33,50000.0,Maui,coarse,agrees,"Hawaiian Islands, probably Maui.",read
+P497,19.44482,-154.86167,3500.0,coast between Opihikao and Pohoiki,own,agrees,SE coast between 'Opihikao and Pohoiki,read
+P498,20.84,-156.93,2500.0,"Kaiholena Valley, Lanai",knowledge,agrees,Lanai: Kaiholena valley.,read
+P499,19.75,-155.47,12000.0,south flank Mauna Kea,coarse,agrees,s flank of mauna kea,read
+P500,21.37,-158.09,2500.0,above Makakilo,knowledge,agrees,"Southern end of Waianae Mountains, above Makakilo.",read
+P501,21.325,-157.82,2500.0,Tantalus,candidate+offset,agrees,"On the Island Oahu, along Tantalus.",read
+P502,21.345,-157.83,3500.0,Nuuanu Valley,candidate+offset,agrees,"On the Island of Oahu, in Nuuanu.",read
+P503,20.22318,-155.76558,3000.0,"Halawa, North Kohala",candidate,agrees,"Hawaii: Halawa, Hawaii Island",read
+P504,22.20169,-159.50312,7000.0,Hanalei,knowledge,agrees,"Hanaley, Kauai Island",read
+P505,19.72,-155.12,20000.0,Hilo and uplands,candidate+offset,agrees,"Hilo (prope Hilo), Hawaii Island",read
+P506,19.72247,-155.08683,5000.0,Hilo,candidate,agrees,"Near Hilo (prope Hilo), Hawaii Island",read
+P507,21.47445,-158.11354,800.0,Kolekole Pass,own,agrees,"Waianae Mts., Kolekole Pass",read
+P508,21.49,-158.17,3500.0,upper Makaha Valley,candidate+offset,agrees,"Makaha Valley, Kaala Range",read
+P509,21.46,-157.98,40000.0,Oahu; name unidentified,coarse,agrees,,read
+P510,20.85,-156.54,3500.0,Waikapu Valley,candidate+offset,agrees,Waikapu Valley,read
+P511,22.07,-159.64,2500.0,Poomau Canyon at 488 m,knowledge,agrees,"Waimea, Poomau Canyon",read
+P512,22.18,-159.55,2500.0,lower Wainiha Valley,candidate+offset,agrees,Wainiha Valley,read
+P513,19.06776,-155.61203,1000.0,Waiohinu,candidate,agrees,Waiohinu,read
+P514,21.47417,-157.98194,6000.0,"Waipio, Oahu",candidate,agrees,Waipio Valley Headlands,read
+P515,21.96969,-159.33087,300.0,Ahukini Point,candidate,agrees,Ahukini Point,read
+P516,19.4,-154.92,9000.0,"Hwy 137, Puna coast",knowledge,agrees,Along Hwy 137.,read
+P517,21.318,-157.815,1500.0,Round Top Drive,candidate+offset,agrees,along Round Top Drive en route to Round Top peak,read
+P518,19.785,-155.853,1500.0,"Puuwaawaa ranch road entrance, Hwy 190",knowledge,agrees,At entrance to PuuWaawaa ranch road,read
+P519,22.14,-159.61,2500.0,"Alakai Swamp trail, first mile",knowledge,agrees,"Alakai bog trail, mile 0 to mile 1",read
+P520,22.1508,-159.6468,1500.0,Kalalau Lookout,knowledge,agrees,"Kokee Park, Kalalau Lookout area",read
+P521,21.13,-156.75,4000.0,"Hwy 450, far east Molokai, ~210 m",knowledge,agrees,"Far eastern Molokai, along Kamehameha V Highway",read
+P522,19.69,-155.13,4000.0,"1880-81 flow, Kaumana",knowledge,agrees,Flow of 1880-1 near Hilo.,read
+P523,20.74,-156.15,2500.0,Koolau (Keanae) Gap,knowledge,agrees,"Haleakala Crater, Kaeanae Gap",read
+P524,21.93,-159.53,4000.0,Wahiawa River,candidate+offset,agrees,"Hanapepe, Wahiawa River",read
+P525,20.12,-155.67,6000.0,"upper Hamakua ditch, Kohala Mts",knowledge,agrees,"Kohala Mts., Hamakua ditch trail",read
+P526,19.137,-155.503,1500.0,Punaluu Black Sand Beach,knowledge,agrees,Northeastern end of Black Sand Beach,read
+P527,20.03,-155.62,15000.0,Parker Ranch near Waimea,coarse,agrees,Insula Hawaii; Parker Ranch,read
+P528,19.425,-155.262,2500.0,Crater Rim Trail near Volcano House,knowledge,agrees,between Field Center and Volcano House,read
+P529,19.443,-155.313,1200.0,Kipuka Ki,knowledge,agrees,"in mesic forest, Kipuka Ki",read
+P530,19.443,-155.313,1200.0,Kipuka Ki,knowledge,agrees,"Kipuka Ki, along Mauna Loa Strip Road",read
+P531,20.93,-156.61,2500.0,"Haelaau, Honokowai ridge",knowledge,agrees,Honokowai ridge near Haelaau,read
+P532,21.94797,-159.54409,4000.0,between Hanapepe and Wahiawa rivers,candidate,agrees,between the Hanapepe and Wahiawa Rivers,read
+P533,22.15,-159.628,1000.0,Pihea Trail first half mile,knowledge,agrees,On first half mile from parking area,read
+P534,22.155,-159.645,1500.0,below Kahuamaa Flat,candidate+offset,agrees,"Kalalau Valley, below Kahuamaa Flat",read
+P535,22.1508,-159.6468,1500.0,Kalalau Lookout,knowledge,agrees,"kokee park, kalalau lookout area",read
+P536,22.0628,-159.4205,600.0,Keahua Arboretum,knowledge,agrees,"Keahua Forestry Arboretum, Kuamoo Road",read
+P537,21.46,-157.98,40000.0,none (Moore collected on Oahu),coarse,not given,,read
+P538,22.1508,-159.6468,1500.0,Kalalau Lookout,knowledge,agrees,"Kokee Park, Kalalau Lookout area.",read
+P539,21.958,-159.505,2500.0,"trail from end of Akemama Road, Lawai",candidate+offset,agrees,"along trail from end of Akemama Road, Lawai",read
+P540,21.8735,-159.437,500.0,Keoniloa Bay east end,candidate+offset,agrees,"Keoniloa Bay, east end",read
+P541,21.965,-159.515,2500.0,powerline road Alexander Reservoir-Wahiawa bog,knowledge,agrees,between Alexander Reservoir and Wahiawa bog,read
+P542,21.333,-157.801,700.0,Manoa Falls trailhead,knowledge,agrees,at the beginning of the trail,read
+P543,21.335,-157.735,1500.0,Koolau summit between Kulepeamoa and Hawaii Loa,knowledge,agrees,between Kulēpaemoa ridge and Hawai'i loa ridge,read
+P544,21.32,-157.725,800.0,Kuliouou west ridge,knowledge,agrees,about 800 m makai of summit,read
+P545,22.14,-159.64,2500.0,"Kumuwela overlook, Kokee",knowledge,agrees,Kumawela Overlook. Alakai area,read
+P546,22.01,-159.355,2000.0,Kalepa Ridge (Lihue),candidate+offset,agrees,"Kalepa Ridge, Kalepa Forest Reserve",read
+P547,21.33306,-157.80167,500.0,Lyon Arboretum office,own,agrees,big tree in front of main office,read
+P548,21.33333,-157.8,800.0,Lyon Arboretum,own,agrees,"Lyon Arboretum, University of Hawaii",read
+P549,21.33294,-157.80151,800.0,Lyon Arboretum,own,agrees,"Lyon Arboretum, upper Manoa valley",read
+P550,21.33294,-157.80151,800.0,Lyon Arboretum,own,agrees,"Lyon Arboretum, upper Manoa Valley, Honolulu",read
+P551,21.33294,-157.80151,800.0,Lyon Arboretum,own,agrees,"Lyon Arboretum, upper Manoa Valley, Honolulu, Oahu.",read
+P552,21.615,-157.96,2000.0,upper Malaekahana Stream at 518 m,candidate+offset,agrees,Malaekahana Stream,read
+P553,21.298,-157.817,800.0,Manoa Stream at UH campus,candidate+offset,agrees,Manoa Stream at campus,read
+P554,20.745,-156.222,2000.0,Halemauu Trail,knowledge,agrees,Halemauu Trail from Hwy. 378,read
+P555,20.88,-156.64,8000.0,"Lahaina District, ridge unidentified",coarse,agrees,Lahaina District: Puu Kaeo Ridge,read
+P556,20.64005,-156.37642,800.0,Kulanapahu cone,candidate,agrees,"Kulanapahu Cone, Ulapalakua",read
+P557,20.775,-156.3,3500.0,Haleakala road at ~1200 m,knowledge,agrees,near the road on the western slope,read
+P558,20.905,-156.59,2000.0,trail to Puu Kukui at 1494 m,knowledge,agrees,"puu kukui, trail to summit",read
+P559,20.905,-156.59,2000.0,trail to Puu Kukui at 1494 m,candidate+offset,agrees,"Maui puukukui, trail to summit",read
+P560,19.8,-155.3,10000.0,"Wailuku River upper gulch, E Mauna Kea",knowledge,not given,"mauna kea, east slope, wailuku gulch.",read
+P561,21.97379,-159.50616,1000.0,Kanaele Swamp,candidate,agrees,"Wahiawa Bog, Kanaele Swamp",read
+P562,21.367,-157.794,2500.0,Nuuanu Pali,knowledge,agrees,"Nuuanu Valley, Pali",read
+P563,21.367,-157.794,3000.0,Nuuanu Pali,knowledge,agrees,"Oahu, at the Pali",read
+P564,21.32,-158.115,1500.0,"Malakole Road, Barbers Point harbor",knowledge,agrees,off Malakole Road in area which is to become deep draft harbor,read
+P565,21.3165,-157.859,300.0,Foster Botanical Garden,knowledge,agrees,"honolulu, foster botanical gardens",read
+P566,21.345,-157.845,700.0,top of Alewa Heights Drive,candidate+offset,agrees,Top of Alewa Heights Drive.,read
+P567,21.32128,-157.78829,2000.0,Waahila Ridge,candidate,agrees,"waahila ridge, E of mamoa valley",read
+P568,21.49,-158.155,2000.0,Waianae Kai trail to Kawiwi-Kaala ridge,knowledge,agrees,ridge from Pu'u Kawiwi to Ka'ala,read
+P569,21.023,-156.628,1000.0,"Pohakupule bluffs, Hwy 30",knowledge,agrees,bluffs above Pohaku Pule Rock between Mile Posts 35 & 36,read
+P570,21.94797,-159.54409,4000.0,between Hanapepe and Wahiawa rivers,candidate,agrees,between the Hanapepe and Wahiawa Rivers,read
+P571,21.945,-159.565,3500.0,ridge west of Hanapepe near falls,knowledge,agrees,"Ridge West of the Hanapepe River, near the Falls",read
+P572,22.14893,-159.62439,1500.0,Pihea Trail first half mile,own,agrees,on first half-mile toward Alakai Swamp trail,read
+P573,19.22,-155.72,8000.0,1919 Mauna Loa flow at 1300 m,knowledge,agrees,"s slope of Mauna Loa, 1919 flow",read
+P574,21.535,-157.93,2500.0,Poamoho trail near Koolau summit,knowledge,agrees,"Poamoho trail, Ko'olau summit",read
+P575,20.91441,-156.59252,1500.0,"Puu Kukui Trail, N side Honokowai",candidate,agrees,"Puu Kukui Trail, N side of Honokawai Gulch",read
+P576,21.381,-157.813,700.0,Puu Lanihuli summit,knowledge,agrees,"Pu'u Lanihuli, Ko'olau Mnts.",read
+P577,19.85,-155.62,18000.0,"Saddle Road, Pohakuloa-Waimea (Hawaii Island)",knowledge,agrees,Saddle Road from Pohakuloa to Waimea.,read
+P578,21.33,-157.818,1500.0,Tantalus trails,candidate+offset,agrees,Tantalus trail,read
+P579,21.945,-159.56,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the falls",read
+P580,21.367,-157.794,3000.0,Nuuanu Pali,knowledge,agrees,"Island of Oahu, at the Pali",read
+P581,21.94,-159.58,6000.0,ridge west of Hanapepe River,knowledge,agrees,on the ridge west of the Hanapepe River,read
+P582,21.945,-159.56,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the falls",read
+P583,19.85,-155.62,18000.0,"Saddle Road, Hawaii Island (not Kauai)",knowledge,conflicts,Saddle Road from Pohakuloa to Waimea.,read
+P584,19.68894,-155.86444,2000.0,Hualalai summit,candidate,agrees,Top of Hualalai,read
+P585,21.299,-157.817,700.0,UH Manoa campus,knowledge,agrees,UH campus,read
+P586,21.333,-157.8015,1000.0,Lyon Arboretum,knowledge,agrees,"University Arboretum, Manoa Road",read
+P587,21.505,-157.95,7000.0,"Wahiawa forest, above ranger cabin",knowledge,agrees,Wahiawa. Ridge trail above ranger cabin,read
+P588,21.44,-158.07,2000.0,upper Ekahanui Gulch,candidate+offset,agrees,"Waianae Mts., Ekahanui Gulch",read
+P589,21.455,-158.085,2000.0,Contour Trail SW of Maunauna,candidate+offset,agrees,"along the ""Contour Trail"", SW of Maunauna",read
+P590,22.11,-159.585,2500.0,bog NW of Mohihi Bog,knowledge,agrees,bog NW of Mohihi Bog,read
+P591,22.07,-159.6,2500.0,Kawaiiki Ridge above Koaie,knowledge,agrees,"Kawaiiki Ridge, slope above Koaie, west of twin falls",read
+P592,22.125,-159.635,1000.0,Camp 10 Road at Kawaikinana Stream,knowledge,agrees,Between flat and Kawaikinana Stream,read
+P593,22.07,-159.615,2000.0,upper Nawaimaka Valley,candidate+offset,agrees,Na Pali-Kona Forest Reserve. Nawaimaka Valley.,read
+P594,22.152,-159.622,1500.0,Pihea Trail,candidate+offset,agrees,Na Pali-Kona Forest Reserve. Pihea Trail.,read
+P595,22.152,-159.612,1200.0,"Pihea Trail, Pihea to Alakai jct",candidate+offset,agrees,between Pihea Peak and junction with Alakai Swamp Trail,read
+P596,20.93,-156.61,2500.0,"Haelaau, Honokowai Gulch",knowledge,agrees,N side of Honokawai Gulch Haelaau,read
+P597,20.92,-156.54,2000.0,Waiehu ridge at 671 m,candidate+offset,agrees,ridge dividing north & south Waiehu,read
+P598,20.72,-156.08,6000.0,Hana FR upland bog,knowledge,agrees,"East Maui, Hana Forest Reserve, 160 M west of bog",read
+P599,19.105,-155.8,2000.0,"Hwy 11 MP 79.5, 1907 flow",knowledge,agrees,1907 lava flow near Mile Post 79.5,read
+P600,19.13,-155.84,2500.0,Hwy 11 at Kona-Kau boundary,knowledge,agrees,just north of the South Kona-Kau District boundary,read
+P601,22.21,-159.6,2500.0,Kalalau Trail 1-2 mi from Kee,knowledge,agrees,on Na Pali coastal trail toward Kalalau,read
+P602,21.352,-157.853,1000.0,Kapalama trail above housing,knowledge,agrees,about 1 km above end of housing development,read
+P603,21.31,-157.718,900.0,Kuliouou east ridge trail,knowledge,agrees,ridgetop about 500 m above switchbacks,read
+P604,21.318,-157.727,800.0,Kuliouou west ridge,knowledge,agrees,about 1 km makai from summit,read
+P605,21.31,-157.73,900.0,Kuliouou west ridge lower part,knowledge,agrees,about 500 m up ridge from where the trail meets,read
+P606,20.882,-156.545,1000.0,"opposite Kepaniwai Park, Iao Valley",knowledge,agrees,directly opposite Kepaniwai Heritage Gardens County Park,read
+P607,21.415,-157.935,1200.0,Waimano ridge trail 2 km up,knowledge,agrees,about 2 km above trailhead,read
+P608,21.305,-157.762,800.0,Wiliwilinui ridge 1.5 km from Okoa St,candidate+offset,agrees,about 1.5 km up from trailhead on Okoa St.,read
+P609,21.4,-157.9,3500.0,"Aiea Heights, at 457 m",candidate+offset,agrees,,read
+P610,22.15,-159.59,3000.0,"Kilohana, Alakai",candidate+offset,agrees,,read
+P611,22.145,-159.58,3500.0,"Lehua Makanoe bog, Alakai",knowledge,agrees,,read
+P612,22.09995,-159.57275,7000.0,Alakai Swamp,own,agrees,,read
+P613,22.11,-159.57,7000.0,Alakai Swamp,knowledge,agrees,in large open area of swamp,read
+P614,22.1,-159.59,7000.0,"Alakai Swamp, west side",knowledge,agrees,"Waimea Drainage Basin, West side",read
+P615,19.65,-155.35,20000.0,Mauna Loa 1855 flow,knowledge,agrees,,read
+P616,21.2935,-157.7975,1000.0,"upper 10th Ave, Palolo",knowledge,agrees,"near end of 10th Ave., Palolo Valley",read
+P617,22.15,-159.6,3500.0,Kawaikoi to Kilohana,candidate+offset,agrees,,read
+P618,19.42,-155.28,3500.0,Kilauea caldera rim,candidate+offset,agrees,,read
+P619,22.06531,-159.59751,4000.0,Kaholuamano,knowledge,agrees,,read
+P620,21.315,-157.805,2000.0,east side Manoa Valley,candidate+offset,agrees,,read
+P621,20.80892,-156.28288,2500.0,"above Olinda, flume trail",own,agrees,,read
+P622,20.74,-156.23,4000.0,east of Ukulele camp,knowledge,agrees,,read
+P623,20.75,-156.27,7000.0,Kula pipeline,knowledge,agrees,,read
+P624,20.615,-156.29,2000.0,"east of Lualailua, Alena",candidate+offset,agrees,,read
+P625,20.79,-156.1,3000.0,"Kopiliula drainage, Hanawi NAR",knowledge,agrees,,read
+P626,20.72,-156.17,25000.0,East Maui,coarse,agrees,,read
+P627,20.80892,-156.28288,2500.0,Olinda,candidate,agrees,,read
+P628,20.80892,-156.28288,2500.0,Olinda,candidate,agrees,,read
+P629,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P630,20.62,-156.26,15000.0,Ulupalakua to Kaupo,knowledge,agrees,,read
+P631,19.445,-154.855,2500.0,east of MacKenzie State Park,knowledge,agrees,,read
+P632,19.445,-154.855,2500.0,east of MacKenzie State Park,knowledge,agrees,,read
+P633,20.74,-156.23,4000.0,east of Ukulele camp,knowledge,agrees,,read
+P634,19.85,-155.4,5000.0,E slope Mauna Kea at 3000 m,candidate+offset,agrees,,read
+P635,20.755,-156.26,3000.0,below Ukulele camp,knowledge,agrees,,read
+P636,21.165,-156.975,2500.0,Waihanau Valley rim,knowledge,agrees,,read
+P637,22.075,-159.66,3000.0,west rim Waimea Canyon ~1050 m,knowledge,agrees,,read
+P638,20.94,-156.58,2500.0,Eke crater,knowledge,agrees,,read
+P639,,,,,,,,skipped: place unknown and no island given
+P640,19.48781,-155.15136,3000.0,Glenwood,own,agrees,,read
+P641,20.8,-156.33,35000.0,Maui,coarse,agrees,,read
+P642,20.73,-156.22,6000.0,"Waianapanapa, Haleakala",knowledge,agrees,,read
+P643,20.74,-156.23,4000.0,east of Ukulele camp,knowledge,agrees,,read
+P644,20.76,-156.15,4500.0,head of Keanae Valley,knowledge,agrees,,read
+P645,20.73,-156.14,3000.0,Koolau (Keanae) Gap,knowledge,agrees,,read
+P646,20.7,-156.135,2500.0,Kaupo Gap at 1829 m,candidate+offset,agrees,,read
+P647,20.716,-156.115,1500.0,Paliku,knowledge,agrees,,read
+P648,20.72,-156.2,15000.0,Haleakala (uncertain),coarse,agrees,,read
+P649,20.72,-156.2,15000.0,Haleakala,coarse,agrees,,read
+P650,19.6,-155.5,100000.0,Hawaii island,coarse,agrees,,read
+P651,22.11317,-159.66989,1500.0,Halemanu,candidate,agrees,,read
+P652,22.215,-159.578,1000.0,lower Limahuli Valley,knowledge,agrees,,read
+P653,22.12,-159.53,4000.0,NE Alakai,knowledge,agrees,,read
+P654,20.87,-156.18,5000.0,Hana Hwy Kailua to Keanae,knowledge,agrees,,read
+P655,19.4217,-155.9105,700.0,Puuhonua o Honaunau,knowledge,agrees,,read
+P656,19.72247,-155.08683,4000.0,Hilo,candidate,agrees,,read
+P657,19.35,-155.21,6000.0,"1969 Mauna Ulu lava, HVNP",knowledge,agrees,,read
+P658,19.79,-155.92,2500.0,Kaupulehu dry forest at 640 m,candidate+offset,agrees,,read
+P659,21.55,-158.03,3500.0,Opaeula,knowledge,agrees,,read
+P660,19.445,-154.86,3000.0,coast Opihikao to Pohoiki,candidate+offset,agrees,,read
+P661,19.445,-154.86,3000.0,coast Opihikao to Pohoiki,candidate+offset,agrees,,read
+P662,21.33,-157.83,1500.0,head of Pauoa Valley,knowledge,agrees,,read
+P663,19.72247,-155.08683,3000.0,Hilo,candidate,agrees,,read
+P664,20.97,-156.6,4000.0,Honokohau Valley (?),knowledge,agrees,,read
+P665,20.94,-156.64,3500.0,Honokowai Valley,knowledge,agrees,,read
+P666,20.96,-156.59,2500.0,Honokohau ditch intake,knowledge,agrees,,read
+P667,20.98,-156.62,4000.0,Honokahua drainage,candidate+offset,agrees,,read
+P668,21.33,-157.84,1000.0,"Coelho Way, Nuuanu",knowledge,agrees,,read
+P669,21.3,-157.835,1500.0,"HSPA Experiment Station, Makiki",knowledge,agrees,,read
+P670,21.355,-157.855,1500.0,Kapalama forest at 274 m,knowledge,agrees,,read
+P671,21.334,-157.803,500.0,"Paradise Park, Manoa",knowledge,agrees,,read
+P672,20.882,-156.546,800.0,Iao Needle,knowledge,agrees,,read
+P673,22.05,-159.65,10000.0,"Waimea drainage, west side",coarse,agrees,,read
+P674,21.335,-157.79,2000.0,lower slopes Konahuanui above Manoa,candidate+offset,agrees,,read
+P675,21.50776,-158.14244,2000.0,Kaala,candidate,agrees,,read
+P676,20.87,-156.18,5000.0,Kailua to Keanae,knowledge,agrees,,read
+P677,21.3764,-157.72501,1500.0,Keolu Hills,candidate,agrees,,read
+P678,19.36204,-154.96995,2000.0,Kaimu,candidate,agrees,,read
+P679,19.358,-154.98,2500.0,Kalapana coast,candidate+offset,agrees,,read
+P680,19.365,-154.985,4000.0,Kalapana,candidate+offset,agrees,,read
+P681,,,,,,,,skipped: place unknown and no island given
+P682,22.06674,-159.52855,35000.0,Kauai (misread Kanai),coarse,not given,,read
+P683,22.07,-159.61,4000.0,"Kaholuamano forests, Kauai",knowledge,not given,,read
+P684,19.50228,-154.84616,4000.0,Kapoho,candidate,agrees,,read
+P685,19.32,-155.38,8000.0,Kau Desert below Kapapala,knowledge,agrees,,read
+P686,22.11317,-159.66989,2000.0,Halemanu,knowledge,agrees,,read
+P687,22.05,-159.65,10000.0,"Waimea drainage, west side",coarse,agrees,,read
+P688,22.165,-159.645,2500.0,back of Kalalau Valley,knowledge,agrees,,read
+P689,22.12,-159.7,4000.0,Kauhao,knowledge,agrees,,read
+P690,22.145,-159.58,3500.0,"Lehua Makanoe bog, Alakai",knowledge,agrees,,read
+P691,22.13766,-159.70143,3000.0,Mahanaloa Valley,candidate,agrees,,read
+P692,21.47,-157.98,40000.0,Oahu,coarse,agrees,,read
+P693,20.68976,-156.14709,3500.0,Kaupo Gap,candidate,agrees,,read
+P694,22.16,-159.37,3500.0,Moloaa Forest Reserve,knowledge,agrees,,read
+P695,22.16,-159.37,3500.0,Moloaa Forest Reserve,knowledge,agrees,,read
+P696,19.57,-155.94,6000.0,"Keauhou, Kona (uncertain)",candidate+offset,agrees,,read
+P697,21.48,-158.15,15000.0,Waianae Range (unidentified valley),coarse,agrees,,read
+P698,21.555,-158.245,2000.0,Keawaula,candidate+offset,agrees,,read
+P699,21.48,-158.15,15000.0,Waianae Range (unidentified valley),coarse,agrees,,read
+P700,21.459,-157.722,800.0,Kekepa islet off Mokapu,knowledge,agrees,,read
+P701,20.05,-155.75,20000.0,"Keawewai, Kohala (uncertain)",knowledge,agrees,,read
+P702,19.42,-155.28,10000.0,Kilauea (misread Kilauca),knowledge,not given,,read
+P703,19.5,-155.3,5000.0,Kilauea Forest Reserve at 1524 m,knowledge,agrees,,read
+P704,19.437,-155.303,800.0,Kipuka Puaulu,knowledge,agrees,,read
+P705,19.437,-155.303,800.0,Kipuka Puaulu,knowledge,agrees,,read
+P706,19.4217,-155.2926,1000.0,Uwekahuna,knowledge,agrees,,read
+P707,22.15635,-159.59418,2000.0,Kilohana,candidate,agrees,,read
+P708,20.84,-156.91,3000.0,"Koele, Lanai",knowledge,agrees,,read
+P709,20.23,-155.8,3500.0,"Bond Estate, Kapaau, Kohala",knowledge,agrees,,read
+P710,20.075,-155.665,4000.0,"Kawainui stream head, Waipio",knowledge,agrees,"Kahawe to Kawainui, head of Waipio Valley",read
+P711,20.075,-155.665,4000.0,"Kawainui stream head, Waipio",knowledge,agrees,,read
+P712,22.05,-159.53,35000.0,Kauai,coarse,agrees,,read
+P713,21.34,-157.79,2500.0,Konahuanui slopes above Manoa,candidate+offset,agrees,,read
+P714,20.755,-156.205,3000.0,"Ainahou, Koolau Gap, Maui",knowledge,conflicts,Ainahou Upper Ko'olau Gap,read
+P715,21.545,-157.86,3000.0,Kaaawa Valley,candidate+offset,agrees,,read
+P716,21.32,-157.8,3000.0,Manoa Valley,knowledge,agrees,,read
+P717,21.32,-157.8,3000.0,Manoa Valley,knowledge,agrees,,read
+P718,21.31,-157.78,3000.0,Palolo Valley,knowledge,agrees,,read
+P719,21.64,-158.01,3500.0,"Pupukea forest, 427 m",candidate+offset,agrees,,read
+P720,19.51889,-154.83417,2500.0,"Kula, Kapoho",candidate,agrees,,read
+P721,21.33,-157.73,1500.0,Koolau summit ridge back of Niu,knowledge,agrees,,read
+P722,20.833,-156.918,1000.0,north edge Lanai City,candidate+offset,agrees,,read
+P723,21.932,-159.41,1500.0,"Haupu saddle, Kipu Kai road",knowledge,agrees,west from saddle and raod to Kipu Kai,read
+P724,21.33705,-157.79446,2000.0,lower Konahuanui above Manoa,own,agrees,,read
+P725,21.49,-158.18,4000.0,Makaha Valley,knowledge,agrees,,read
+P726,21.60389,-157.91028,2500.0,Makao,candidate,agrees,,read
+P727,20.788,-156.002,1000.0,"Waianapanapa State Park, Maui",knowledge,not given,,read
+P728,20.68,-156.32,3000.0,"Kula FR, Kamaole, 1676 m",knowledge,agrees,,read
+P729,20.74,-156.23,4000.0,east of Ukulele camp,knowledge,agrees,,read
+P730,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P731,20.68,-156.135,2500.0,"east Kaupo Gap, 1670 m",candidate+offset,agrees,,read
+P732,20.97,-156.6,6000.0,Honokohau drainage,candidate+offset,agrees,,read
+P733,20.767,-156.232,800.0,gully east of Hosmer Grove,candidate+offset,agrees,First gulley east of Hosmer Grove,read
+P734,20.755,-156.205,3000.0,Ainahou below Holua,knowledge,agrees,,read
+P735,20.882,-156.546,1000.0,Iao Needle,knowledge,agrees,,read
+P736,20.8,-156.33,35000.0,Maui,coarse,agrees,,read
+P737,20.89,-156.52,5000.0,near Wailuku,candidate+offset,agrees,,read
+P738,20.765,-156.0,3000.0,Hana baseyard,candidate+offset,agrees,,read
+P739,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P740,20.87,-156.6,2500.0,Kauaula SE rim,candidate+offset,agrees,,read
+P741,19.76,-155.456,1500.0,Hale Pohaku,knowledge,agrees,,read
+P742,19.7,-155.46,5000.0,Humuula,knowledge,agrees,,read
+P743,19.8,-155.45,12000.0,Mauna Kea at 2682 m,coarse,agrees,,read
+P744,21.17258,-157.00844,800.0,Palaau State Park picnic area,knowledge,agrees,,read
+P745,21.05,-156.88,4000.0,Kamalo,knowledge,agrees,,read
+P746,21.165,-157.02,3000.0,"Palaau, west of Kalaupapa lookout",knowledge,agrees,,read
+P747,20.90372,-156.59431,10000.0,West Maui mountains,own,agrees,,read
+P748,20.8,-156.33,35000.0,Maui,coarse,agrees,,read
+P749,22.145,-159.58,3500.0,Lehua Makanoe bog,knowledge,agrees,,read
+P750,21.47,-157.98,40000.0,Oahu,coarse,agrees,,read
+P751,21.33,-157.85,5000.0,north Honolulu,candidate+offset,agrees,,read
+P752,19.5,-155.85,4000.0,"above Captain Cook, 1296 m",knowledge,agrees,,read
+P753,19.785,-155.87,3000.0,"Puuwaawaa, 610 m",knowledge,agrees,,read
+P754,19.82,-155.84,4000.0,1859 flow N of Puuwaawaa,candidate+offset,agrees,,read
+P755,20.73,-156.22,6000.0,"below Waianapanapa, Haleakala",knowledge,agrees,,read
+P756,21.17,-156.73,2500.0,NE of Halawa Valley,candidate+offset,agrees,,read
+P757,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P758,21.355,-157.8,1500.0,"upper Nuuanu, 435 m",candidate+offset,agrees,,read
+P759,21.47,-157.98,40000.0,Oahu,coarse,agrees,,read
+P760,21.36,-157.71,2000.0,Bellows Field,knowledge,agrees,,read
+P761,21.455,-158.015,800.0,Mililani Golf Course,knowledge,agrees,,read
+P762,21.47438,-158.1138,1500.0,Kolekole Pass,candidate,agrees,,read
+P763,21.47438,-158.1138,2500.0,near Kolekole Pass,knowledge,agrees,,read
+P764,21.43028,-158.09077,1500.0,Pohakea Pass,candidate,agrees,,read
+P765,20.80892,-156.28288,4000.0,Olinda,candidate,agrees,,read
+P766,20.80892,-156.28288,4000.0,Olinda,candidate,agrees,,read
+P767,20.605,-156.42,3000.0,young flow south of Makena,candidate+offset,agrees,,read
+P768,20.745,-156.24,8000.0,Haleakala slope 1524-1676 m,knowledge,agrees,,read
+P769,20.745,-156.24,8000.0,Haleakala forest 1676 m,knowledge,agrees,,read
+P770,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P771,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P772,21.345,-157.83,3500.0,Nuuanu,candidate+offset,agrees,,read
+P773,19.81,-155.095,2000.0,"Onomea, Hawaii",knowledge,not given,,read
+P774,19.49404,-154.94431,3000.0,Pahoa,candidate,agrees,,read
+P775,21.31,-157.78,4000.0,Palolo Valley (misspelt),knowledge,agrees,,read
+P776,21.31,-157.78,3000.0,Palolo Valley,knowledge,agrees,,read
+P777,21.334,-157.803,500.0,"Paradise Park, Manoa",knowledge,agrees,,read
+P778,21.325,-157.83,1500.0,"Pauoa Valley, 244 m",candidate+offset,agrees,,read
+P779,,,,,,,,"skipped: place unidentifiable, no island given"
+P780,19.483,-154.904,1000.0,Lava Tree State Park,knowledge,agrees,,read
+P781,19.52944,-154.85944,2500.0,"Halepuaa, Nanawale FR",candidate,agrees,,read
+P782,,,,,,,,skipped: Punaluu exists on Oahu and Hawaii; no island given
+P783,19.74024,-155.86221,1500.0,Poohohoo hill,candidate,agrees,,read
+P784,,,,,,,,"skipped: place is in Sakhalin, Russia, not Hawaii"
+P785,21.47,-157.98,40000.0,Oahu,coarse,agrees,,read
+P786,20.72,-156.2,20000.0,East Maui mountains,coarse,agrees,,read
+P787,20.755,-156.205,3000.0,"Ainahou, upper Koolau Gap",knowledge,agrees,,read
+P788,19.73,-155.46,3000.0,"Humuula-Hale Pohaku road, 2514 m",knowledge,agrees,,read
+P789,19.12,-155.87,5000.0,"S Kona-Kau boundary, highway",knowledge,agrees,,read
+P790,19.23,-155.5,6000.0,above Pahala,knowledge,agrees,,read
+P791,19.6,-155.5,100000.0,Hawaii island,coarse,agrees,,read
+P792,19.755,-155.455,1500.0,below Hale Pohaku,knowledge,agrees,,read
+P793,19.818,-155.468,600.0,Wekiu south slope,candidate+offset,agrees,,read
+P794,20.94,-156.58,1500.0,Eke summit swamp,knowledge,agrees,,read
+P795,19.69,-155.87,2000.0,Hualalai summit,knowledge,agrees,,read
+P796,19.818,-155.468,600.0,Wekiu south slope,candidate+offset,agrees,,read
+P797,22.07083,-159.49778,1500.0,Waialeale summit,candidate,agrees,,read
+P798,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P799,19.993,-155.24,600.0,"Laupahoehoe Point Park, Hawaii",knowledge,not given,,read
+P800,21.33,-157.815,2000.0,Tantalus,candidate,agrees,,read
+P801,21.33,-157.815,2000.0,Tantalus,candidate,agrees,,read
+P802,19.48781,-155.15136,3000.0,Glenwood,candidate,agrees,,read
+P803,19.82061,-155.46812,2500.0,Mauna Kea summit,candidate,agrees,,read
+P804,21.2985,-157.817,700.0,UH Manoa campus,knowledge,agrees,,read
+P805,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P806,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P807,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P808,20.745,-156.25,2500.0,Ukulele camp,knowledge,agrees,,read
+P809,20.62,-156.26,15000.0,Ulupalakua to Kaupo road,knowledge,agrees,,read
+P810,22.05,-159.53,35000.0,Kauai,coarse,agrees,,read
+P811,21.13049,-156.92497,3000.0,Maunahui to Pepeopae,own,agrees,,read
+P812,21.50211,-158.02104,3000.0,Wahiawa,knowledge,agrees,,read
+P813,21.96444,-159.52111,2500.0,Wahiawa bog,candidate,agrees,,read
+P814,21.5,-157.98,5000.0,Wahiawa to ditch headgates,candidate+offset,agrees,,read
+P815,21.50211,-158.02104,2000.0,Wahiawa,candidate,agrees,,read
+P816,21.55,-158.18,3000.0,Makaleha Valley,knowledge,agrees,,read
+P817,21.47438,-158.1138,2000.0,Kolekole Pass,knowledge,agrees,,read
+P818,21.48,-158.15,15000.0,Waianae Range,coarse,agrees,,read
+P819,21.396,-158.10017,1500.0,Palehua,candidate,agrees,,read
+P820,21.47,-157.98,40000.0,Oahu,coarse,agrees,,read
+P821,20.79,-156.24,6000.0,Waikamoi,knowledge,agrees,,read
+P822,20.77,-156.23,2000.0,Waikamoi Preserve,own,agrees,,read
+P823,,,,,,,,skipped: Wailua occurs on several islands; no island given
+P824,20.88961,-156.50106,3000.0,Wailuku,candidate,agrees,,read
+P825,22.0717,-159.6617,2500.0,Waimea Canyon Lookout,knowledge,agrees,,read
+P826,22.05556,-159.66528,2000.0,"Iliau Nature Loop, Waimea Canyon SP",own,agrees,,read
+P827,22.14,-159.67,2500.0,Awaawapuhi,knowledge,agrees,,read
+P828,22.05662,-159.49661,1000.0,Kawaikini,candidate,agrees,,read
+P829,22.11,-159.71,2500.0,"Kopakaka, south of Makaha",knowledge,agrees,,read
+P830,22.13,-159.7,2500.0,upper Makaha south fork,knowledge,agrees,,read
+P831,22.14,-159.69,2500.0,Nuololo southern branch,knowledge,agrees,,read
+P832,22.19,-159.555,2000.0,"lower Wainiha Valley, 198 m",candidate+offset,agrees,,read
+P833,20.93,-156.6,5000.0,"Haelaau, West Maui",knowledge,agrees,,read
+P834,20.93,-156.6,5000.0,"Haelaau, West Maui",knowledge,agrees,,read
+P835,20.95,-156.61,5000.0,"Haelaau, Honokahua",knowledge,agrees,,read
+P836,20.88,-156.54,3000.0,Iao Valley,candidate+offset,agrees,,read
+P837,20.882,-156.546,1000.0,Iao Needle,knowledge,agrees,,read
+P838,19.68,-155.25,12000.0,1880-81 Mauna Loa flow,knowledge,agrees,,read
+P839,21.47,-157.91,2000.0,Koolau summit above Kipapa Gulch,knowledge,agrees,,read
+P840,21.47,-157.91,2000.0,Koolau summit above Kipapa Gulch,knowledge,agrees,,read
+P841,21.4,-158.16683,15000.0,ranger cabin (unidentified),coarse,agrees,,read
+P842,22.14,-159.63,5000.0,Kokee road edge of Alakai,knowledge,agrees,,read
+P843,22.13,-159.6,4000.0,Alakai trail near road,knowledge,agrees,,read
+P844,19.23742,-155.83124,6000.0,Alika flow of 1919,candidate,agrees,,read
+P845,22.2205,-159.582,800.0,"end of Route 56, Haena",knowledge,agrees,,read
+P846,21.47,-158.11,1500.0,NW side Puu Hapapa,candidate+offset,agrees,,read
+P847,19.75,-156.02,10000.0,Hwy 19 north of Kailua-Kona,candidate+offset,agrees,,read
+P848,22.1,-159.67,3000.0,"Hwy 550 near Kokee, 1219 m",knowledge,agrees,,read
+P849,20.845,-156.91,2000.0,Koloiki Trail,knowledge,agrees,,read
+P850,22.15025,-159.64538,2000.0,near Kalalau lookout,own,agrees,,read
+P851,20.11,-155.6,3000.0,Waipio Valley stream,candidate+offset,agrees,,read
+P852,21.58,-158.03,6000.0,Anahulu trail (Ahahulu),knowledge,agrees,,read
+P853,21.53,-157.99,3000.0,"Poamoho Trail, 457 m",knowledge,agrees,,read
+P854,21.46715,-158.10371,1000.0,Puu Hapapa,candidate,agrees,,read
+P855,21.99,-159.66,3000.0,"Waimea Canyon ditch, 305 m",knowledge,agrees,,read
+P856,21.57,-158.0,5000.0,"Anahulu trail, 610 m",knowledge,agrees,,read
+P857,19.79,-155.84,1500.0,Puuwaawaa Ranch road entrance,knowledge,agrees,,read
+P858,22.2205,-159.582,800.0,"end of Route 56, Haena",knowledge,agrees,,read
+P859,22.21,-159.5,2000.0,Hanalei beach,candidate+offset,agrees,,read
+P860,19.35987,-154.96758,1500.0,Kaimu Beach,own,not given,,read
+P861,19.37,-155.21,1500.0,"Alae Crater, Chain of Craters Rd",knowledge,agrees,,read
+P862,21.33,-157.81,1500.0,"Manoa Cliffs Trail, Tantalus",candidate+offset,agrees,,read
+P863,21.95,-159.56,3500.0,Hanapepe falls,candidate+offset,agrees,,read
+P864,20.75252,-156.22973,3000.0,Halemauu Trail,knowledge,agrees,,read
+P865,20.76223,-156.24097,1000.0,Puu Nianiau,knowledge,agrees,,read
+P866,20.79,-156.3,3000.0,"Haleakala summit road, 1524 m",knowledge,agrees,,read
+P867,20.715,-156.24,2000.0,crater below summit observation house,knowledge,agrees,,read
+P868,20.7,-156.1,2000.0,Kipahulu Valley West Camp,knowledge,agrees,,read
+P869,20.87,-156.18,1500.0,"lower Waikamoi Stream, 152 m",candidate+offset,agrees,,read
+P870,20.89,-156.22,4000.0,"Kahawaihapapa Gulch, Koolau FR",knowledge,agrees,,read
+P871,20.78,-156.18,2000.0,west Keanae Valley below Halemauu,knowledge,agrees,,read
+P872,20.765,-156.27,2000.0,"Pohakuokala Gulch, 1829 m",candidate+offset,agrees,,read
+P873,20.8,-156.26,3000.0,Olinda ditch trail,candidate+offset,agrees,,read
+P874,20.62,-156.26,15000.0,Ulupalakua to Kaupo road,knowledge,agrees,,read
+P875,20.72,-156.22,8000.0,Haleakala crater rim,knowledge,agrees,,read
+P876,20.74,-156.235,4000.0,crater rim at Ukulele trail,knowledge,agrees,,read
+P877,21.12679,-156.92927,1500.0,upper Maunahui Camp,own,agrees,,read
+P878,21.635,-158.03,3000.0,Elehaha Stream,candidate+offset,agrees,,read
+P879,21.155,-156.75,2000.0,"end of Hwy 450, east Molokai",knowledge,agrees,,read
+P880,19.43,-155.26,1500.0,east of Kilauea Military Camp,knowledge,agrees,,read
+P881,22.22,-159.57,2000.0,Haena Bay,candidate+offset,agrees,,read
+P882,20.715,-156.24,2000.0,crater below observation house,knowledge,agrees,,read
+P883,20.68976,-156.14709,3000.0,Kaupo Gap,candidate,agrees,,read
+P884,20.72,-156.22,8000.0,Haleakala crater rim,knowledge,agrees,,read
+P885,20.76,-156.17,4000.0,Greensword Bog,knowledge,agrees,,read
+P886,20.76,-156.17,4000.0,Greensword Bog,knowledge,agrees,,read
+P887,20.675,-156.13,2000.0,"Kaupo Trail, 1646 m",candidate+offset,agrees,,read
+P888,20.72,-156.2,15000.0,Haleakala,coarse,agrees,,read
+P889,20.8,-156.27,3000.0,"Olinda pipeline trail, 1219 m",candidate+offset,agrees,,read
+P890,20.805,-156.27,3000.0,"Olinda-Waikamoi trail, 1200 m",candidate+offset,agrees,,read
+P891,20.752,-156.225,1500.0,Halemauu trail above Holua,knowledge,agrees,,read
+P892,20.74,-156.25,6000.0,Haleakala road outside crater,knowledge,agrees,,read
+P893,20.76223,-156.24097,1000.0,Puu Nianiau,knowledge,agrees,,read
+P894,22.064,-159.42,600.0,Keahua Arboretum,knowledge,agrees,,read
+P895,22.149,-159.643,1000.0,Kalalau end of Kaluapuhi Trail,knowledge,agrees,"Kokee State Park, Kalalau end of Kaluapuhi Trail.",read
+P896,22.2195,-159.576,600.0,Limahuli Garden lower area,knowledge,agrees,Limahuli Garden. Lower restoration area.,read
+P897,21.2745,-157.6945,300.0,Hanauma Bay parking lot,candidate+offset,agrees,,read
+P898,19.4425,-155.3155,3000.0,Kipuka Ki on Mauna Loa Strip Road,knowledge,agrees,"In Kipuka Ki, a mesic 'tree island'",read
+P899,19.68894,-155.86444,1500.0,Hualalai summit,candidate,agrees,"top of Hualalai, alt. c. 2600 m.",read
+P900,19.407,-155.28,5000.0,"Crater Rim Trail, Kilauea Caldera",knowledge,agrees,Crater Rim Trail around Kilauea Caldera,read
+P901,19.4425,-155.3155,1200.0,Kipuka Ki,knowledge,agrees,"Kipuka Ki, along Manua Loa Strip Road",read
+P902,19.438,-155.303,800.0,Kipuka Puaulu,knowledge,agrees,"Kipuka Pua'ulu (Bird Park), on Mauna Loa Strip Road",read
+P903,19.7175,-155.116,500.0,Hilo Medical Center,knowledge,agrees,,read
+P904,19.86,-155.37,8000.0,"Puu Kaupakuhale, Mauna Kea NE slope (uncertain)",knowledge,agrees,North Hilo Distr.: Puu Kaupakuhale,read
+P905,19.86,-155.37,8000.0,"Puu Kaupakuhale, Mauna Kea NE slope (uncertain)",knowledge,agrees,"North Hilo District, Puu Kaupakuhale",read
+P906,19.68,-155.28,9000.0,Power Line Road off Saddle Road,knowledge,agrees,"Power Line Road, off Saddle Road",read
+P907,19.43,-155.2575,700.0,Volcano House,knowledge,agrees,"Kilauea: Volcano, Volcano House",read
+P908,19.3555,-154.9737,1500.0,"Star of the Sea Church, Kalapana (pre-1990 site)",knowledge,agrees,"Star of the Sea Church, Kalapana",read
+P909,19.42,-155.225,3000.0,"Volcano village, south of highway",candidate+offset,agrees,"Volcano, ad meridiem versus a Belt Road",read
+P910,19.366,-155.162,1500.0,"Aloi Crater, Chain of Craters Road",knowledge,agrees,"Aloi Hot Area, Chain-of-Craters Road",read
+P911,19.372,-155.204,1500.0,Mauna Ulu / Puu Huluhulu trailhead road,knowledge,agrees,road from Chain of Craters Road to Pu'u Hulu-Hulu,read
+P912,19.458,-155.335,8000.0,Mauna Loa Strip Road at ~1500 m,knowledge,agrees,Kilauea Caldera to end of Mauna Loa Strip Road,read
+P913,19.4425,-155.3155,1200.0,Kipuka Ki,knowledge,agrees,"kipuka Ki, along Mauna Loa Strip Road",read
+P914,19.683,-155.145,4000.0,1880-81 flow near Kaumana Caves,knowledge,agrees,1880 flow from Green Hills nearly to caves,read
+P915,19.715,-155.085,2500.0,Hilo cemetery (unspecified),knowledge,agrees,,read
+P916,19.685,-155.13,6000.0,1880-81 flow above Hilo,knowledge,agrees,"Near Hilo, Flow of 1880-81",read
+P917,21.3333,-157.8705,300.0,Bishop Museum,knowledge,agrees,"Honolulu, Bishop Museum Grounds",read
+P918,21.30694,-157.85833,9000.0,Honolulu,coarse,agrees,"Honolulu garden, Oahu, T.H.",read
+P919,21.2967,-157.862,300.0,"UH Medical School, Kakaako",knowledge,agrees,"Kaka'ako, University of Hawai'i Medical School Campus",read
+P920,21.333,-157.802,800.0,Manoa Arboretum (Lyon),knowledge,agrees,"Honolulu; Manoa Arboretum, Haukulu",read
+P921,21.332,-157.815,1000.0,Tantalus summit area,candidate+offset,agrees,"Honolulu, near top of Tantalus Mountain",read
+P922,21.332,-157.815,1000.0,Tantalus summit area,candidate+offset,agrees,"Honolulu, near top of Tantalus Moutain",read
+P923,21.299,-157.817,800.0,UH Manoa campus,knowledge,agrees,"Honolulu, Univ. of Hawaii Campus",read
+P924,21.296,-157.821,2000.0,"University Ave., Honolulu",knowledge,agrees,"Honolulu, University Ave.  Park at [?].",read
+P925,21.299,-157.817,800.0,UH Manoa campus,knowledge,agrees,Honolulu; University of Hawaii Campus,read
+P926,21.386,-157.808,1200.0,Hoomaluhia Botanical Garden,knowledge,agrees,"end of Luluku Rd, Kaneohe",read
+P927,19.43,-155.2575,1500.0,"Volcano House cliff, Kilauea (Hawaii)",knowledge,not given,"Hotel Cliff, Kilanea",read
+P928,19.735,-155.87,6000.0,Hualalai N slope at 1250 m,candidate+offset,agrees,"Hualalai, N slope in crater below Halfway House",read
+P929,19.758,-155.84,3000.0,"Puu Laalaau, N Hualalai",knowledge,agrees,"Hualalai, Puu Laalaau",read
+P930,19.701,-155.466,800.0,"Puu Huluhulu, Saddle",knowledge,agrees,"Humuula, at base of Puu Huluhulu",read
+P931,19.82061,-155.46812,2500.0,Mauna Kea summit,candidate,agrees,"Humuula Trail, summit of Mauna Kea",read
+P932,20.881,-156.545,600.0,Iao Needle,knowledge,agrees,"Iao Valley, Needle Point",read
+P933,19.48,-154.87,5000.0,"Iilewa, Puna near 1955 flow",knowledge,agrees,"Iilewa, Puna, across from 1955 lava flow",read
+P934,22.143,-159.644,1500.0,Kaluapuhi Trail,knowledge,agrees,"Kalua Puhi Trail, Kokee State Park.",read
+P935,19.475,-155.36,4000.0,Mauna Loa Strip Road at 1750 m,candidate+offset,agrees,road from Kilauea Crater Rim Road to end of Mauna Loa Strip Road,read
+P936,19.54944,-155.56229,70000.0,Island of Hawaii,coarse,agrees,Highway 11 milepost 28 at the National Tropical Botanical Garden,read
+P937,20.769,-156.237,800.0,Hosmer Grove,candidate,agrees,near Hosmer Grove Campgrounds in Haleakala National Park,read
+P938,21.93,-159.487,400.0,Hwy 50/52 junction (Knudsen Gap),knowledge,agrees,"Junction of Hwy 50 and 52, N of Koloa",read
+P939,21.329,-157.765,2000.0,"Kaau-Waiomao ridge, Palolo",knowledge,agrees,Kaau-Waiomao Ridge Palolo,read
+P940,21.57,-158.27,2000.0,Kaena Point,candidate+offset,agrees,"On rock, on steep rocky mountain",read
+P941,20.7369,-156.2342,800.0,Kalahaku Overlook,own,agrees,Kalahaku overlook just below summit of Haleakala Crater,read
+P942,22.151,-159.647,400.0,Kalalau Lookout,knowledge,agrees,Kalalau Lookout; Kokee State Park,read
+P943,21.41,-157.895,2000.0,Kalauao Ridge at 400 m,knowledge,agrees,"Kalauao Ridge, Koolau Mts. Ewa Forest Reserve",read
+P944,21.172,-156.985,500.0,Kalaupapa Trail top parking,knowledge,agrees,"Kalaupapa Trail, parking lot",read
+P945,21.566,-157.902,1800.0,"Sacred Falls trail, Kaliuwaa",candidate+offset,agrees,"Kaliuwaa Valley, trail to Sacred Falls",read
+P946,19.08,-155.72,5000.0,"1868 flow at Belt Road, Kau",knowledge,agrees,"Kau, 1868 flow ner road",read
+P947,19.14517,-155.73691,2500.0,Halepohaha,candidate,agrees,"Kau; Halepohaha, lava flow",read
+P948,21.44127,-158.09867,15000.0,Waianae Range,coarse,agrees,Kaua Trail; Waianae Mtn. Range,read
+P949,22.13,-159.605,5000.0,Alakai area road from Kokee,knowledge,agrees,"Kauai, alakai area, road from kokee",read
+P950,22.22,-159.565,1200.0,Haena bay,knowledge,agrees,"Kauai, Haena Bay",read
+P951,22.14,-159.645,1500.0,Kaluapuhi Trail,knowledge,agrees,"Kokee State Park, Kalua Puhi Trail.",read
+P952,22.153,-159.64,1200.0,"Below Kahuamaa Flat, Kalalau Valley",candidate+offset,agrees,"Kalalalu Valley, below Kahuamaa Flat (western ridge)",read
+P953,21.94,-159.575,5000.0,Hanapepe Valley ridge,knowledge,agrees,ridge opposite Gay and Robinson's Hanapepe Valley House,read
+P954,21.9122,-159.58745,5000.0,Ridge west of Hanapepe River,own,agrees,on the ridge west of the Hanapepe River,read
+P955,21.98,-159.62,10000.0,"Robinson upland house, Makaweli (uncertain)",knowledge,agrees,"Kauai, Robinson Summer House",read
+P956,22.15,-159.605,4000.0,Alakai Swamp bogs,knowledge,agrees,"Alakai Wilderness Preserve, Platanthera bog",read
+P957,22.115,-159.665,1800.0,Pig Ridge west of Nawaimaka Stream (Kauai),knowledge,not given,"Pig Ridge, up ridge from helicopter landing zone",read
+P958,22.115,-159.665,1800.0,Pig Ridge west of Nawaimaka Stream,candidate+offset,agrees,up ridge from helicopter landing zone and west of Nawaimaka Stream,read
+P959,19.682,-155.136,400.0,Kaumana Cave,knowledge,agrees,,read
+P960,22.13,-159.41,2500.0,Makaleha-Leleiwi-Wekiu peaks,candidate+offset,agrees,from E of Makaleha Peak to Leleiwi Peak,read
+P961,22.105,-159.387,1500.0,Kapahi Stream,candidate+offset,agrees,Kealia Forest Reserve. Along Kapahi Stream.,read
+P962,21.57,-157.98,5000.0,"Anahulu Trail, upper Anahulu",knowledge,agrees,"Kawailoa, Anahulu Trail",read
+P963,21.43333,-157.96667,35000.0,none,coarse,agrees,,read
+P964,21.10854,-156.89415,1200.0,S of Kaunuohua,candidate+offset,agrees,"Kawela, below to S of Kaunuohua peak",read
+P965,21.10854,-156.89415,1200.0,S of Kaunuohua,candidate+offset,agrees,"Kawela, S of Kaunuohua Peak",read
+P966,22.07109,-159.41638,600.0,Keahua Arboretum,own,agrees,"Keahua Arboretum, W of Wailua River Reservoir",read
+P967,21.565,-158.205,2000.0,Kealia Trail,knowledge,agrees,"Kealia Trail, Waianae Range",read
+P968,20.735,-156.13,3000.0,"Koolau (Keanae) Gap, Haleakala",knowledge,agrees,Keanae Gap Crater of Haleakala,read
+P969,20.74,-156.15,4000.0,"Keanae pali, Haleakala",knowledge,agrees,"Keanae Pali, Haleakala",read
+P970,19.46,-154.86,5000.0,"1955 flow, Puna",knowledge,agrees,"Kii, 1955 flow, Puna",read
+P971,19.36,-155.18,9000.0,Chain of Craters Road,knowledge,agrees,"Kilauea, Chain of Craters Road",read
+P972,19.43,-155.2575,700.0,Volcano House,knowledge,agrees,"Kilauea: Volcano, Volcano House",read
+P973,21.99944,-159.42806,1200.0,Kilohana Crater,candidate,agrees,"Kilohana Crater, Kauai, T.H.",read
+P974,21.44,-157.99,7000.0,Kipapa Gulch,knowledge,agrees,,read
+P975,21.44,-157.985,7000.0,Kipapa Gulch east rim,knowledge,agrees,"Kipapa Gulch, E rim",read
+P976,19.27977,-155.32074,4000.0,Ahiu,candidate,agrees,,read
+P977,19.4425,-155.3155,1200.0,Kipuka Ki,knowledge,agrees,"Kipuka Ki, along Mauna Loa Strip Road",read
+P978,19.438,-155.303,800.0,Kipuka Puaulu,knowledge,agrees,Kipuka Puaulu on Mauna Loa Strip Road,read
+P979,20.07585,-155.66794,3000.0,"Between Kohawe and Kawainui gulches, head of Waipio",candidate+offset,agrees,between Kohawe and Kawainui Gulches at hd of Waipio Valley,read
+P980,20.05061,-155.62357,4000.0,Upper Hamakua Ditch trail,candidate,agrees,"Upper Hamakua Ditch trail, between 1 and 2 houses",read
+P981,22.129,-159.629,1200.0,"Berry Flat, Kokee",knowledge,agrees,,read
+P982,22.13971,-159.64573,1500.0,Kaunuohua Ridge,candidate,agrees,Kokee; Kaunuohua ridge,read
+P983,22.14734,-159.61749,1500.0,Pihea Trail,candidate,agrees,"Kokee, Pihea trail to Alakai Swamp",read
+P984,22.15,-159.634,800.0,Kalalau rim west of Puu o Kila,knowledge,agrees,west of Puu O Kila lookout parking area,read
+P985,22.14734,-159.61749,1500.0,Pihea Trail,knowledge,agrees,"Kokee State Park, Pihea trail to Alakai Swamp",read
+P986,22.14734,-159.61749,1500.0,Pihea Trail,candidate,agrees,Pihea trail to edge of Alakai Swamp,read
+P987,21.283,-157.677,800.0,Koko Crater Botanical Garden,knowledge,agrees,Koko Head Botanic Garden,read
+P988,21.93,-159.53,1000.0,"Puulima Road, Kalaheo",knowledge,agrees,"5473 C Puulima Road, Kalaheo.",read
+P989,21.887,-159.493,700.0,"Allerton Garden, Lawai Valley",knowledge,agrees,"Lawai Valley, National Tropical Botanical Garden. Allerton Garden.",read
+P990,21.352,-157.795,1500.0,Konahuanui W ridge,candidate+offset,agrees,"Konahuanui, extreme W ridge",read
+P991,21.32,-157.715,2000.0,Koolau divide opposite Kaluanui Ridge,candidate+offset,agrees,"Koolau Divide, opposite Kaluanui ridge, Waimanalo",read
+P992,20.8,-156.115,3500.0,Makapipi Gulch at 610 m,knowledge,agrees,"Koolau Forest Reserve, Makapipi Gulch region",read
+P993,21.42,-157.798,3000.0,"Pohakea (Koolau), 2nd ridge S",candidate+offset,agrees,"2nd ridge S of Pohakea pass, windward side",read
+P994,21.445,-157.965,7000.0,Kipapa Gulch,knowledge,agrees,"Koolau Mts., Kipapa Gulch",read
+P995,21.36,-157.83,3500.0,Nuuanu-Kalihi ridge,knowledge,agrees,"Koolau Mts, Nuuanu-Kalihi ridge",read
+P996,21.36757,-157.79397,1200.0,Nuuanu Pali,candidate,agrees,"Koolau Mts., Nuuanu Pali",read
+P997,21.4,-157.85,20000.0,Koolau Range (valley unidentified),coarse,agrees,"Koolau Mts., ridge N of Keeawaawa valley",read
+P998,21.4,-157.85,20000.0,Koolau Range (valley unidentified),coarse,agrees,"Koolau Mts., ridge W of Keewa Ewa Valley",read
+P999,21.5,-157.96,7000.0,Koolau gulches E of Wahiawa,knowledge,agrees,"Koolau Range, Wahiawa, in gulch",read
+P1000,22.004,-159.658,1200.0,Kukui Trail at 823 m,knowledge,agrees,"Kukui Trail, Waimea Canyon",read
+P1001,19.56,-155.26,5000.0,Kulani Prison Road (Hawaii),knowledge,not given,Kulani Prison Road,read
+P1002,19.545,-155.28,5000.0,Kulani Prison Road at ~1450 m,knowledge,agrees,"Kulani Prison Rd, NE slope Mauna Kea",read
+P1003,21.3175,-157.729,600.0,Kuliouou West Ridge summit,knowledge,agrees,Kuli'ou'ou west ridge at summit,read
+P1004,21.344,-157.83,2500.0,"Hillebrand Glen, Nuuanu",knowledge,agrees,Nuuanu Valley to Hillebrands Glen,read
+P1005,20.95,-156.605,2000.0,Upper Honokahua Valley falls,knowledge,agrees,"Honokahua Valley, base of upper falls",read
+P1006,20.9041,-156.59178,1000.0,Violet Lake,candidate,agrees,"Lahaina District, Violet Lake area.",read
+P1007,20.83333,-156.98333,2500.0,Honopu Gulch S edge,own,agrees,"Lanai, S edge of Honopu Gulch",read
+P1008,20.845,-156.905,5000.0,W part of Lanaihale ridge,knowledge,agrees,Lanai. W part of main ridge,read
+P1009,19.99311,-155.24055,500.0,Laupahoehoe Point,candidate,agrees,,read
+P1010,22.07,-159.46,4000.0,Kamooloa Stream headwaters (approx.),knowledge,agrees,"Headwaters of Kamooloa Streqam, ridge dividing north and south forks",read
+P1011,21.935,-159.39,1500.0,Ridge E of Kipu Kai gap toward Hokulei,candidate+offset,agrees,"ridge east of gap and road to Kipu Kai, towards Hokulei Peak",read
+P1012,21.972,-159.372,500.0,"DOFAW baseyard, Pua Loke St",candidate+offset,agrees,DOFAW baseyard and arboretum between Pua Loke Street and Wehe Road,read
+P1013,21.97408,-159.3649,3000.0,Lihue,candidate,agrees,"Lihue, Isenberg's garden",read
+P1014,21.975,-159.66,4000.0,Lower Waimea Canyon ditch,own,agrees,"Lower part of Waimea Canyon, along irrigation canal",read
+P1015,21.33294,-157.80151,600.0,Lyon Arboretum,knowledge,agrees,Lyon Arboretum (hd of Manoa Valley),read
+P1016,21.33294,-157.80151,600.0,Lyon Arboretum,knowledge,agrees,"Lyon Arboretum, Manoa Valley, head",read
+P1017,21.33294,-157.80151,600.0,Lyon Arboretum,own,agrees,"Lyon Arboretum, Manoa Valley, Honolulu",read
+P1018,19.79,-155.37,9000.0,Mauna Kea SE contour road ~1900 m,knowledge,agrees,"M. Kea, SE slopes contour road, Hanaula to Kakaiau",read
+P1019,20.8,-156.115,3500.0,Makapipi Gulch at 610 m,knowledge,agrees,Makapipi Gulch region,read
+P1020,20.61,-156.43,3500.0,Young lava flow south of Makena (La Perouse),knowledge,agrees,"Makena, 1740 lava flow",read
+P1021,21.29694,-157.81722,800.0,UH Manoa campus,own,agrees,Manoa Campus,read
+P1022,21.34319,-157.79872,400.0,Manoa Falls,candidate,agrees,"Manoa Falls, Honolulu",read
+P1023,21.335,-157.799,600.0,Puu Pia trail switchback,knowledge,agrees,"Pu'u Pia trail but off trail, on ridge",read
+P1024,20.715,-156.19,6000.0,Haleakala Crater,knowledge,agrees,"Maui, crater of haleakala",read
+P1025,20.715,-156.19,7000.0,Haleakala crater rim,knowledge,agrees,"Maui, edge of crater Haleakala.",read
+P1026,20.7135,-156.12,800.0,Paliku Cabin,knowledge,agrees,Paliku Cabin area. In degenerating woodland behind the cabin.,read
+P1027,20.76,-155.995,2500.0,Hana (PCSU baseyard),candidate+offset,agrees,"Managed garden, PCSU Hana Baseyard.",read
+P1028,20.898,-156.593,2500.0,Puu Kukui trail,knowledge,agrees,"Maui, puu kukui",read
+P1029,20.898,-156.593,4000.0,Puu Kukui trail (inferred),knowledge,agrees,"Maui, trail from cabin to summit",read
+P1030,20.898,-156.593,2500.0,Puu Kukui trail,knowledge,agrees,"trail from cabin to summit, puu kukui",read
+P1031,19.76,-155.46,9000.0,"Humuula Trail, Mauna Kea",knowledge,agrees,"Mauna Kea, Humuula trail",read
+P1032,19.79,-155.37,9000.0,Mauna Kea SE 7000 ft contour road,knowledge,agrees,7000ft contour Road. Hanaula to Kakaiau,read
+P1033,19.82061,-155.46812,2500.0,Mauna Kea summit,candidate,agrees,"Mauna Kea summit, Humuula trail",read
+P1034,19.49,-155.5,4000.0,"Above Puu Ulaula, Mauna Loa",knowledge,agrees,"Mauna Loa, above Puu Ulaula",read
+P1035,19.54278,-155.66583,6000.0,"Same-day Degener point, Mauna Loa",candidate,agrees,"Mauna Loa, Kipuka",read
+P1036,19.497,-155.462,1000.0,Puu Ulaula rest house,knowledge,agrees,"Mauna Loa, Puu Ula Ula ner rest house",read
+P1037,21.37,-157.865,3000.0,Tripler Ridge Trail,knowledge,agrees,"Moana Lua Ridge, Tripler Trail",read
+P1038,21.54,-158.14,1500.0,Gulch E of Kaupakuhale,candidate+offset,agrees,Gulch east of Puu Kaupakuhale,read
+P1039,21.18787,-156.96562,700.0,Kauhako Crater,candidate,agrees,"Kalaupapa Peninsula, Kauhako Crater.",read
+P1040,20.898,-156.593,2500.0,Puu Kukui trail,knowledge,agrees,"Trail from cabin to summit, Puu Kukui, Maui.",read
+P1041,21.50776,-158.14244,1500.0,Kaala,candidate,agrees,Mt. Kaala,read
+P1042,21.509,-158.144,600.0,Kaala summit radar dome,candidate+offset,agrees,near radar-dome on slope leading to swamp,read
+P1043,21.43333,-157.96667,35000.0,Oahu,coarse,agrees,Mt. Oahu,read
+P1044,22.11,-159.685,3500.0,Milolii access road,knowledge,agrees,"Na Pali-Kona Forest Reserve, Milolii access road.",read
+P1045,22.13387,-159.62575,1500.0,"Kawaikoi Stream, Pihea Trail (Kauai)",own,conflicts,"Kawaikoi Stream area, Pihea Trail extension.",read
+P1046,22.13387,-159.62575,1500.0,"Kawaikoi Stream, Pihea Trail",knowledge,agrees,Kawikoi Stream area. Pihea Trail extension.,read
+P1047,19.43,-155.265,1500.0,Crater Rim Trail near Volcano House,knowledge,agrees,"edge of Kilauea caldera, field center to Volcano House",read
+P1048,21.46715,-158.10371,800.0,Puu Hapapa,candidate,agrees,"Nr Kolekole Pass, Puu Hapapa, along ridge top",read
+P1049,20.702,-156.145,3500.0,"Oili Puu, Haleakala Crater",knowledge,agrees,Near Oili Puu and Camp 4,read
+P1050,20.73,-156.32,7000.0,W slope Haleakala at ~1200 m,knowledge,agrees,"Nr road-end, W slope of Haleakala",read
+P1051,21.564,-158.203,1500.0,Kealia Trail,knowledge,agrees,"N end Waianae Mt. Range-Kealia , Kealia Trail",read
+P1052,19.65,-155.75,15000.0,North Kona uplands (Kipuka Lupea unlocated),coarse,agrees,"North Kona, Kipuka Lupea and environs",read
+P1053,19.79,-155.835,3000.0,1859 flow at Mamalahoa Hwy,knowledge,agrees,"N. of Hualalai, along road across 1859 flow",read
+P1054,19.79,-155.84,3500.0,1859 flow near Puuwaawaa,knowledge,agrees,"N of Hualalai, Puuawaawa, 1859 flow",read
+P1055,19.79,-155.835,3000.0,1859 flow at Mamalahoa Hwy,knowledge,agrees,"N of Hualalai, road across from 1859 flow",read
+P1056,21.97379,-159.50616,1200.0,Kanaele Swamp,candidate,agrees,"Wahiawa Bog, Kanaele Swamp.",read
+P1057,21.97379,-159.50616,1200.0,Kanaele Swamp,candidate,agrees,"Wahiawa Bog, Kanaele Swamp; rad to microwave ralay station",read
+P1058,21.97379,-159.50616,1200.0,Kanaele Swamp,candidate,agrees,"Kanaele Swamp, road to microwave station",read
+P1059,20.93153,-156.61136,1500.0,N side Honokowai Gulch,candidate,agrees,N side of Honokawai Gulch Haelaau,read
+P1060,20.93153,-156.61136,2000.0,N side Honokowai Gulch,knowledge,agrees,N side of the Honokawai Gulch Haelaau,read
+P1061,19.545,-155.28,5000.0,Kulani Prison Road at ~1450 m,knowledge,agrees,"NE Mauna Kea, Puna, Kulani Prison Rd",read
+P1062,21.165,-156.725,2500.0,Ridge NE of Halawa Valley,candidate+offset,agrees,"NE of Halawa Valley, ridge",read
+P1063,19.95,-155.35,15000.0,NE Mauna Kea contour road,coarse,agrees,NE slopes Mauna Kea contour road,read
+P1064,20.05733,-155.47902,4000.0,Contour road Waimea-Kukaiau,own,agrees,"contour rd, Waimea to Kukainau",read
+P1065,21.482,-158.14,1500.0,Ridges SW of Puu Kalena,candidate+offset,agrees,Ridges SW and SSW of Puu Kalena,read
+P1066,20.80931,-156.28284,800.0,Olinda,candidate,agrees,just above Olinda Prison Camp,read
+P1067,22.13,-159.675,3000.0,Nualolo Trail,knowledge,agrees,Nualolo trail,read
+P1068,21.348,-157.82,3000.0,"Pali Road, Nuuanu Valley",knowledge,agrees,"Nuuanu-Pali Road, Nuuanu Valley",read
+P1069,21.348,-157.82,3000.0,"Pali Road, Nuuanu Valley",knowledge,agrees,"Nuuanu Valley, on Pali Road",read
+P1070,21.41,-157.945,1800.0,Lower Waimano Trail,knowledge,agrees,"Ewa Forest Reserve, Ahuapuaa of Waimano, Waimano Trail",read
+P1071,21.33271,-157.81486,1500.0,Tantalus,candidate,agrees,"Oahu, Honolulu, Mt. Tantalus",read
+P1072,21.576,-158.245,1500.0,Coast between Kaena and Alei Pali,candidate+offset,agrees,"Oahu, Kaena versus Alei Pali",read
+P1073,21.57992,-158.1604,8000.0,Mokuleia Beach (Nokulaia read as Mokuleia; unsure),knowledge,agrees,"O’ahu, Nokulaia Beach.",read
+P1074,21.545,-158.19,2000.0,Peacock Flats ridge above Makua,knowledge,agrees,"Peacock Flats trail, Ridge above cabin overlooking Makua Valley.",read
+P1075,21.5341,-158.15546,2500.0,"Pouli Gulch, Mokuleia FR",candidate,agrees,"Mokuleia Forest Reserve, Pouli Gulch.",read
+P1076,21.443,-158.098,1000.0,Puu Kaua east ridge,knowledge,agrees,Waianae Mts. Puu Kaua. Eastern ridge.,read
+P1077,21.355,-157.709,700.0,"Sherwood's, Waimanalo Bay",knowledge,agrees,"Waimanalo, Sherwood Beach Park.",read
+P1078,21.3485,-157.8205,500.0,Judd/Jackass Ginger trailhead,knowledge,agrees,"Old Nu'uanu Pali Road, Jackass Ginger Trailhead",read
+P1079,20.80931,-156.28284,1000.0,"Olinda, Maui",knowledge,not given,"just above Olinda Prison Camp, N.W. slope of Haleakala",read
+P1080,21.13831,-157.01248,30000.0,Molokai,coarse,agrees,On Molokai. Kamanawai Gulch.,read
+P1081,19.48,-154.87,5000.0,"Iilewa, 1955 flow, Puna",knowledge,agrees,"surface of 1955 lava flow at Iilewa, Puna",read
+P1082,21.955,-159.555,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the falls.",read
+P1083,21.94,-159.57,6000.0,Hanapepe River ridge,knowledge,agrees,on the ridge of the Hanapepe river.,read
+P1084,21.58,-158.03,5000.0,Opaeula trail,knowledge,agrees,"Opaeula, by trail",read
+P1085,21.58,-158.03,5000.0,Opaeula trail,knowledge,agrees,"Opaeula, trail",read
+P1086,21.155,-156.748,800.0,Halawa Valley overlook,knowledge,agrees,Overlook S side of Halawa Valley,read
+P1087,21.895,-159.498,1200.0,"PTBG/NTBG grounds, Lawai",knowledge,agrees,"Pacific Tropical Botanical Garden grounds, near Lawai.",read
+P1088,20.7135,-156.12,1500.0,"Paliku, Haleakala",knowledge,agrees,"Paliku, Pass N of Haleakala Crater",read
+P1089,21.3367,-157.76,800.0,"Kaau Crater, Palolo",knowledge,agrees,Palolo Crater,read
+P1090,21.329,-157.765,2000.0,Kaau-Waiomao ridge,knowledge,agrees,"Palolo Valley, Kaau-Waiomao Ridge",read
+P1091,21.53,-158.11,3000.0,"Pamoa Gulch, Kamananui",knowledge,agrees,"Pamoa Gulch, Kamananui, Waianae Mts",read
+P1092,21.1782,-157.252,700.0,Papohaku Beach Park,knowledge,agrees,Papohaku Beach Park.,read
+P1093,20.01678,-155.67875,20000.0,Parker Ranch (Waimea HQ),own,agrees,Parker Ranch,read
+P1094,21.554,-158.184,1800.0,Peacock Flats,knowledge,agrees,"Peacock Flats, N of Mokuleia Beach, Keaiu Trail",read
+P1095,22.149,-159.623,900.0,Pihea Trail first half-mile,knowledge,agrees,"Pihea Trail, Kokee State Park, on first half-mile",read
+P1096,21.528,-157.96,4000.0,Poamoho Trail,knowledge,agrees,,read
+P1097,21.515,-157.985,4000.0,Poamoho trail access road,knowledge,agrees,"Poamoho trail, road to start",read
+P1098,20.67493,-156.33124,1000.0,Polipoli,candidate,agrees,Polipoli state recreation area near pu'u keokea,read
+P1099,19.37,-154.965,2500.0,Above Kaimu Bay,candidate+offset,agrees,"Puna, above Kaimu Bay",read
+P1100,19.545,-155.28,5000.0,Kulani Prison Road at ~1450 m,knowledge,agrees,"Puna, Kulani Prison Rd.",read
+P1101,19.545,-155.28,5000.0,Kulani Prison Road at ~1450 m,knowledge,agrees,"Puna, Kulani Prison Rd.",read
+P1102,19.545,-155.28,5000.0,Kulani Prison Road at ~1450 m,knowledge,agrees,"Puna, Kulani Prison Rd., NE Mauna Kea",read
+P1103,21.58,-157.902,1800.0,E ridge of Kaluanui Stream,candidate+offset,agrees,"Punaluu, E ridge Kaluanui Stream",read
+P1104,21.46715,-158.10371,800.0,Puu Hapapa,candidate,agrees,"Puu Hapapa, ridge, Kolekole Pass",read
+P1105,21.50776,-158.14244,1000.0,Kaala summit,candidate,agrees,Puu Kaala Near top,read
+P1106,21.444,-158.099,900.0,Puu Kaua,knowledge,agrees,"Puu Kaua, Waianae Mts, windward side",read
+P1107,20.8906,-156.5872,700.0,Puu Kukui summit,knowledge,agrees,Puu Kukui summit,read
+P1108,20.89041,-156.58796,2500.0,Puu Kukui trail,own,agrees,"Puu Kukui, trail from cabin to summit",read
+P1109,20.77024,-156.26816,45000.0,Maui (arboretum unlocated),coarse,agrees,Puu Mahoe Arboretum,read
+P1110,21.327,-157.743,800.0,Puu o Kona,knowledge,agrees,"Pu'u o Kona, Ko'olau Mnts.",read
+P1111,20.07919,-155.70312,4000.0,Puu o Umi NAR,candidate,agrees,Puu o Umi Natural Area Reserve,read
+P1112,19.77,-155.836,3500.0,Puu Waawaa (N Kona),knowledge,agrees,Hawaiian Islands. Puu Waawaa.,read
+P1113,19.71957,-155.10979,300.0,Rainbow Falls,candidate,agrees,"Rainbow Falls, Hilo",read
+P1114,19.372,-155.204,1500.0,Mauna Ulu / Puu Huluhulu trailhead road,knowledge,agrees,road from Chain of Craters Road to Pu'u Hulu-Hulu trailhead,read
+P1115,22.148,-159.644,1200.0,Road near Kalalau Lookout,knowledge,agrees,road on upslope near Kalalau lookout,read
+P1116,19.8265,-155.474,600.0,Saddle N of Poliahu and Hauoki,knowledge,agrees,Saddle north of Puu Poliahu and Puu Hauoki,read
+P1117,21.344,-157.805,1200.0,Konahuanui slopes above Pauoa Flats,candidate+offset,agrees,Slopes of Kōnāhuanui above Pauoa flats trail,read
+P1118,19.65,-155.24,12000.0,S of Saddle Road at 1280 m (east side),knowledge,agrees,S of Saddle Road,read
+P1119,21.12248,-156.91172,1200.0,Hanalilolilo S slope,own,agrees,S slope of Mt. Hanalilolilo,read
+P1120,19.79,-155.37,9000.0,Mauna Kea SE 7000 ft contour road,knowledge,agrees,"7000 ft contour rd, Hanaula to Kakaiau",read
+P1121,21.50776,-158.14244,800.0,Kaala summit,candidate,agrees,Summit Mt Kaala,read
+P1122,19.823,-155.473,500.0,S of Puu Hauoki west edge,knowledge,agrees,Just south of western edge of Puu Hauoki,read
+P1123,19.792,-155.473,2000.0,Keanakakoi adze quarry,knowledge,agrees,Summit of Mauna Kea. Keanakakai Adze quarry,read
+P1124,19.8265,-155.474,600.0,Saddle N of Poliahu and Hauoki,knowledge,agrees,North of saddle between Puu Pliahu and Hauoki,read
+P1125,19.8265,-155.474,600.0,Saddle N of Poliahu and Hauoki,knowledge,agrees,North of saddle between Puu Poliahu and Hauoke,read
+P1126,19.824,-155.472,500.0,Puu Hauoki,knowledge,agrees,Summit of Mauna Kea. Puu Hauoke,read
+P1127,19.82061,-155.46812,300.0,Puu Wekiu,candidate,agrees,"Summit of Mauna Kea. Puu Wekiu at 13,800 ft",read
+P1128,19.8265,-155.474,600.0,Saddle N of Poliahu and Hauoki,knowledge,agrees,Saddle nort of Puu Poliahu and Puu hauoki,read
+P1129,20.8906,-156.5872,700.0,Puu Kukui summit,knowledge,agrees,Summit Puu Kukui,read
+P1130,21.328,-157.818,2000.0,Tantalus ridge,candidate+offset,agrees,"Tantalus ridge, Oahu",read
+P1131,21.328,-157.816,1500.0,Tantalus trails,candidate+offset,agrees,Tantalus Trail # 2,read
+P1132,19.7,-156.03,15000.0,Hwy 19 N of Kailua-Kona (Hawaii Island),knowledge,conflicts,Along hwy. 19 north of Kailua.,read
+P1133,21.94,-159.575,5000.0,Hanapepe Valley ridge,knowledge,agrees,ridge opposite Gay & Robinson's Hanapepe Valley House,read
+P1134,21.955,-159.555,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the Falls.",read
+P1135,21.94,-159.575,5000.0,Hanapepe Valley ridge,knowledge,agrees,on the ridge opposite Gay & Robinson's Hanapepe Valley House,read
+P1136,21.36757,-157.79397,1500.0,Nuuanu Pali,knowledge,agrees,"The Island of Oahu, at the Pali.",read
+P1137,20.64005,-156.37642,700.0,Kulanapahu cone,candidate,agrees,"Kulanapahu Cone, Ulapalakua.",read
+P1138,21.955,-159.555,3500.0,Hanapepe Falls,knowledge,agrees,"along the Hanapepe River, near the falls.",read
+P1139,21.94,-159.575,5000.0,Hanapepe Valley ridge,knowledge,agrees,on the ridge opposite Gay & Robinson's Hanapepe Valley House,read
+P1140,21.36757,-157.79397,1500.0,Nuuanu Pali,knowledge,agrees,"On the Island of Oahu, at the Pali.",read
+P1141,19.745,-155.5,6000.0,Saddle Road E of Pohakuloa (Hawaii),knowledge,not given,Saddle road area east of Pohakuloa.,read
+P1142,19.745,-155.5,6000.0,Saddle Road E of Pohakuloa (Hawaii),knowledge,not given,Saddle road area east of Pohakuloa.,read
+P1143,19.76,-155.46,9000.0,Humuula Trail to Mauna Kea summit,knowledge,agrees,to summit of Mauna Kea via Humuula trail.,read
+P1144,21.46715,-158.10371,800.0,Puu Hapapa,candidate,agrees,Top of ridge of Puu Hapapa Near Kolekole Pass,read
+P1145,20.9245,-156.60393,2500.0,Puu Kukui trail near Haelaau,knowledge,agrees,"Trail to Puu Kuku, between Haelaau(?) and Nakalaloa",read
+P1146,20.9245,-156.60393,2000.0,Puu Kukui trail near Haelaau,candidate,agrees,Trail to Puu Kukui between Haelaau and Nakalelua,read
+P1147,20.91667,-156.61667,10000.0,Lahaina District (Puu Kaeo unlocated),coarse,agrees,Lahaina District : Puu Kaeo Ridge,read
+P1148,20.05061,-155.62357,4000.0,Upper Hamakua Ditch trail,candidate,agrees,Upper (?) Hamakua Ditch Trail below fruit house,read
+P1149,21.13966,-156.9514,3000.0,Maunahui,candidate,agrees,Upper Maunahui Camp,read
+P1150,20.782,-156.25,5000.0,Ukulele camp pipeline trail,knowledge,agrees,"Upper pipe trail Ukulele, east slope of Haleakala",read
+P1151,19.42,-155.225,3000.0,"Volcano village, south of highway",candidate+offset,agrees,"Volcano, ad meridiem versus a Belt road",read
+P1152,21.97379,-159.50616,1200.0,Kanaele Swamp,candidate,agrees,"Wahiawa Bog, Kanaele Swamp, road to microwave relay station",read
+P1153,21.499,-158.025,400.0,Wahiawa General Hospital,knowledge,agrees,Wahiawa General Hospital,read
+P1154,21.495,-158.04,3500.0,Gulch by Wahiawa Reservoir,knowledge,agrees,Wahiawa; Gulch by reservoir,read
+P1155,21.495,-158.04,3500.0,Gulch by Wahiawa Reservoir,knowledge,agrees,"Wahiawa, gulch by resevoir",read
+P1156,21.50211,-158.02104,6000.0,Wahiawa gulches,knowledge,agrees,"Wahiawa, Oahu (gulch)",read
+P1157,21.495,-158.04,3500.0,Gulch by Wahiawa Reservoir,knowledge,agrees,on tree in gulch by resevoir,read
+P1158,21.51,-157.98,8000.0,Wahiawa area (ranger cabin unlocated),coarse,agrees,"Wahiawa, ridge below ranger cabin",read
+P1159,21.51,-157.98,8000.0,Wahiawa area ridge trail,coarse,agrees,Wahiawa; Rigde trail,read
+P1160,21.315,-157.77,2500.0,Waialae Nui ridge trail,knowledge,agrees,Waialae Nui trail,read
+P1161,21.46715,-158.10371,800.0,Puu Hapapa,candidate,agrees,along top of ridge of Puu Hapapa,read
+P1162,21.444,-158.099,900.0,Puu Kaua,knowledge,agrees,Honouliuli Forest Reserve. Puu Kaua.,read
+P1163,21.564,-158.203,2000.0,Kealia Trail,knowledge,agrees,"Waianae Mts., Kealia trail",read
+P1164,21.57528,-158.21643,2000.0,Keekee Gulch,candidate,agrees,"Waianae Mts, Keekee Gulch",read
+P1165,21.43021,-158.08949,2500.0,Below Pohakea Pass,own,agrees,"Waianae Range, Pasture below Pohakea Pass",read
+P1166,21.5,-157.93,6000.0,Schofield-Waikane Trail,knowledge,agrees,"Waikane-Schofield Trail, Koolau Mts., Kahana",read
+P1167,21.33851,-157.70076,1500.0,Waimanalo Beach,candidate,agrees,"Waimanalo Beach, fully exposed beachfront of planted Casuarina",read
+P1168,21.335,-157.725,2500.0,Waimanalo Forest Reserve flume track,knowledge,agrees,along dirt track leading to flume on Waimanalo side,read
+P1169,21.99,-159.66,3500.0,Waimea Canyon ditch at 305 m,knowledge,agrees,"Waimea Canyon irrigation canal, Public Hunting Area # 1",read
+P1170,22.047,-159.661,500.0,Iliau Nature Loop,knowledge,agrees,"Waimea Canyon Park, Iliau Loop Trail.",read
+P1171,22.01,-159.675,10000.0,Waimea Canyon Road,knowledge,agrees,waimea canyon road,read
+P1172,22.075,-159.6,3000.0,Koaie Stream near Kipalau,knowledge,agrees,"Koaie, forested banks along stream, near Kipalau.",read
+P1173,22.147,-159.615,2000.0,Pihea Trail,candidate+offset,agrees,"Alakai Wilderness Preserve, Unit E. Pihea Trail.",read
+P1174,22.118,-159.665,1300.0,Halemanu-Kokee Trail,knowledge,agrees,Kokee State Park. Halemanu-Kokee Trail.,read
+P1175,22.115,-159.59,3000.0,Mohihi drainage N of Mohihi-Waialae trail,knowledge,agrees,"Mohihi, slopes and drainage north of Mohihi-Waialae trail.",read
+P1176,22.064,-159.63,1800.0,Koaie Canyon above Lonomea Camp,knowledge,agrees,"Koaie Canyon, along stream above Lonomea Camp.",read
+P1177,22.145,-159.605,1500.0,Pihea Trail E of Alakai Swamp Trail jct,knowledge,agrees,Pihea Trail east of junction with Alakai Swamp Trail,read
+P1178,22.10646,-159.62064,2000.0,Kohua Ridge Trail,candidate,agrees,Na Pali-Kona Forest Reserve (Unit B). Kohua Ridge Trail.,read
+P1179,22.146,-159.632,500.0,WSW of Puu o Kila parking,knowledge,agrees,Just west-southwest of Puu O Kila lookout parking area.,read
+P1180,22.132,-159.615,1800.0,Waiakoali upper flats,knowledge,agrees,"Waiakoali, upper flats to the south",read
+P1181,22.10646,-159.62064,2500.0,Kohua Ridge,candidate,agrees,"Waimea, Kohua ridge, Kawaii trail",read
+P1182,20.03,-155.5,12000.0,Contour road Waimea-Kukaiau,knowledge,agrees,"Waimea to Kukaiau, NE slope Mauna Kea contour rd",read
+P1183,20.03,-155.5,12000.0,Contour road Waimea-Kukaiau,knowledge,agrees,Waimea to Kukainau. N.E. slopes of Mauna Kea contour Rd,read
+P1184,20.1,-155.61,4500.0,Waipio Valley stream,knowledge,agrees,"Waipio Valley, along stream",read
+P1185,20.09,-155.615,4500.0,Waipio Valley stream with falls,knowledge,agrees,"Waipio Valley, along stream with falls",read
+P1186,20.92,-156.6,3000.0,Puu Kukui Trail N of Honokowai Gulch,knowledge,agrees,Puu Kukui Trail; N side Honokawai Gulch,read
+P1187,21.343,-157.801,800.0,W of Manoa Falls,candidate+offset,agrees,"W Manoa Falls, Koolau Mts",read
+P1188,20.9245,-156.60393,2500.0,Puu Kukui trail Haelaau-Nakalalua,knowledge,agrees,"Haelaau to Nakalalua, Puu Kukui trail",read
+P1189,20.95,-156.65,3500.0,Honokowai ditch trail,knowledge,agrees,"West Maui, Honakawai Gulch ditch trail",read
+P1190,20.95,-156.65,3500.0,Honokowai ditch trail,knowledge,agrees,"West Maui, Honokawai ditch trail",read
+P1191,20.935,-156.615,2500.0,"Road below Haelaau, Honokowai",knowledge,agrees,"West Maui, Honokawai, road below Haelaau",read
+P1192,20.96,-156.61,3000.0,Honolua peak area (approx.),knowledge,agrees,"west Maui, Lahaina District, Honolua Peak",read
+P1193,21.015,-156.61,1500.0,Pohakupule Gulch south rim,candidate+offset,agrees,"Pohakupule Gulch, south rim near old paved road",read
+P1194,20.93153,-156.61136,2500.0,"N side Honokowai Gulch, Haelaau",candidate,agrees,"N side Honokawai Gulch, Haelaau",read
+P1195,20.91441,-156.59252,1500.0,Puu Kukui Trail at 1339 m,candidate,agrees,"N. side of Honokawai Gulch, Puu Kukui Trail",read
+P1196,20.9245,-156.60393,2000.0,"Below Haelaau, Puu Kukui trail",candidate,agrees,Puu Kukui Below Haelaau and Nakalalua,read
+P1197,20.8906,-156.5872,800.0,Puu Kukui summit bog,knowledge,agrees,"Puu Kukui, in bog on summit",read
+P1198,20.8906,-156.5872,800.0,Puu Kukui summit,knowledge,agrees,in forest on summit at ca 1750 m,read
+P1199,20.892,-156.59,1500.0,Ravine below Puu Kukui summit,knowledge,agrees,Puu Kukui in ravine below summit,read
+P1200,20.91441,-156.59252,1500.0,Puu Kukui Trail at 1339 m,candidate,agrees,"Puu Kukui, N Honokawai Gulch",read

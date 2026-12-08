@@ -1,0 +1,154 @@
+id,lat,lon,radius_m,anchor,decision,reason,quote,status
+P1220,20.72878,-156.10949,1500.0,Hana FR ridge near 3-way LZ,moved to fit elevation,Montane wet forest ridge at 1902 m is plausible and lies 1 km from the first point.,150 m north of 3-way LZ on ridge,read
+P1223,20.07585,-155.66794,4000.0,Kohala Mtn Rd 3 mi N of Waimea,kept: label elevation doubtful,"Waimea itself is near 800 m and the road rises northward, so 457 m cannot be 3 mi N on the road.","Kahala Mts., 3 mi N of Waimea",read
+P1228,20.07585,-155.66794,4000.0,Kohala Mtn Rd 3 mi N of Waimea,kept: label elevation doubtful,"Waimea itself is near 800 m and the road rises northward, so 457 m cannot be 3 mi N on the road.",Kohala; 3 Miles N. of Waimea Roadside collection,read
+P1229,20.07585,-155.66794,4000.0,Kohala Mtn Rd 3 mi N of Waimea,kept: label elevation doubtful,"Waimea itself is near 800 m and the road rises northward, so 457 m cannot be 3 mi N on the road.","Kohala Mt s., 3 mi N of Waimea",read
+P1230,20.07585,-155.66794,4000.0,Kohala Mtn Rd 3 mi N of Waimea,kept: label elevation doubtful,"Waimea itself is near 800 m and the road rises northward, so 457 m cannot be 3 mi N on the road.","Kohala Mts., 3 mi N of Waimea, roadside",read
+P1231,20.07585,-155.66794,4000.0,Kohala Mtn Rd 3 mi N of Waimea,kept: label elevation doubtful,"Waimea itself is near 800 m and the road rises northward, so 457 m cannot be 3 mi N on the road.","Kohala Mts., 3 miles north of Waimea",read
+P1250,20.812,-156.275,2500.0,"above Olinda, flume trail",kept: label elevation doubtful,4000 m exceeds Haleakala's summit; 4000 ft (1219 m) fits above Olinda.,"If the label value was in feet, it would be 1219 m",read
+P1270,20.77307,-156.12157,3000.0,"east Kopiliula basin, Hanawi NAR",moved to fit elevation,The drainage reaches 1067 m within the reserve's montane wet forest; the first point sat too low.,"Hanawi Natural Area Reserve, east Kopiliula drainage basin",read
+P1271,20.70999,-156.13633,1500.0,Kuiki,moved to fit elevation,"Ground at 2286 m lies 0.4 km from the first point, beside Kuiki summit.","Haleakala National Park, Ku'iki, below summit area",read
+P1272,20.70462,-156.1256,3000.0,"upper Kipahulu Valley, Lake Wainene",moved to fit elevation,Upper Kipahulu wet forest reaches 2050 m toward the rim; feet reading (625 m) is too low for a montane lake.,"Kipahulu Valley, West Camping region",read
+P1273,20.77307,-156.12157,3000.0,"east Kopiliula basin, Hanawi NAR",moved to fit elevation,The drainage reaches 1067 m within the reserve; the first point sat too low.,"Hanawi Natural Area Reserve, east Kopiliulas drainage basin",read
+P1275,20.77307,-156.12157,3000.0,"east Kopiliula basin, Hanawi NAR",moved to fit elevation,The drainage reaches 1067 m within the reserve; the first point sat too low.,"Hanawi Natural Area Resere, east Kopiliula drainage basin",read
+P1276,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 51,read
+P1277,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 55,read
+P1278,20.66301,-156.25445,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1463 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 42,read
+P1279,20.66033,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1341 m is plausible on leeward slope 1.7 km upslope.,between HFBS transects 26 and 44,read
+P1280,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 46,read
+P1281,20.66167,-156.25176,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1402 m is plausible on leeward slope 1.9 km upslope.,between HFBS transects 26 and 47,read
+P1282,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 48,read
+P1283,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 49,read
+P1284,20.66167,-156.25176,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1402 m is plausible on leeward slope 1.9 km upslope.,between HFBS transects 26 and 53,read
+P1285,20.66301,-156.25042,7000.0,leeward Haleakala HFBS transects,moved to fit elevation,Remnant koa mesic forest at 1433 m is plausible on leeward slope 2 km upslope.,between HFBS transects 26 and 54,read
+P1286,20.76502,-156.21686,1500.0,"Honomanu east fork west rim, Waikamoi",moved to fit elevation,Wet forest on the Honomanu rim at 1707 m lies 1.1 km away; first point was too high for wet forest.,"Honomanu drainage basin, west rimof east fork",read
+P1288,20.70596,-156.31619,3000.0,"Kula FR, Kamaole ahupuaa",moved to fit elevation,"Kula FR koa remnant forest at 1676 m is plausible, 0.9 km downslope.","Makawao District, Kula FR, Kamaole ahupuaa",read
+P1302,19.49,-155.15,3000.0,"Glenwood, Hawaii Island",kept: label elevation doubtful,"Glenwood village lies near 700 m; 1219 m would be 9 km away near Volcano, so the label figure is doubtful.","Glenwood, T.H.",read
+P1305,20.72341,-156.12157,1000.0,Paliku cabin,moved: other reason,Paliku cabin sits near 1950 m at the crater's east end; the first point was misplaced too low.,"Haleakala National Park, Paliku.",read
+P1306,20.72341,-156.12157,1500.0,Paliku cabins,moved: other reason,"Paliku cabins sit near 1950 m; first point was misplaced, and 2120 m is slightly high for the cabins.",Paliku; adjacent to cabins,read
+P1319,22.14477,-159.49579,2000.0,Namolokama,moved: other reason,Namolokama summit plateau stands near 1300 m; the first point sat on its low flank.,Hanalei District. Namolokama,read
+P1320,22.14343,-159.49579,1500.0,Namolokama summit,moved: other reason,Namolokama summit plateau is near 1300 m; the first point sat on the low flank.,Hanalei District. Namolokama summit.,read
+P1330,20.02306,-155.67167,6000.0,"Waimea, Hawaii Island",kept: label elevation doubtful,"Waimea town is near 820 m; 2700 fits feet, not meters.","If the label value was in feet, it would be 823 m",read
+P1336,22.13,-159.65,5000.0,Kokee State Park,kept: label elevation doubtful,Kokee State Park lies mostly above 1000 m; 730 m falls outside the park.,"Island of kaua´i, Kohee State Park",read
+P1339,19.35,-155.31667,12000.0,"Kau Desert, Kilauea",kept: label elevation doubtful,Kau Desert near Kilauea lies far above 110 m; low ground is the coast beyond the desert.,Kilauea (Kau Desert),read
+P1404,21.11801,-156.88527,4000.0,"mountains above Pelekunu, Molokai",moved to fit elevation,Rain forest at 1067 m above Pelekunu lies 0.9 km from first point.,In rain forest in mountains above Pelekuna.,read
+P1413,21.11801,-156.88527,4000.0,"mountains above Pelekunu, Molokai",moved to fit elevation,Mountains at 1067 m above Pelekunu lie 0.9 km from first point.,In Mountains above Pelekuna.,read
+P1440,20.1597,-155.81287,3000.0,"Kaiholena Reserve, Kohala",moved to fit elevation,Forested ranch road at 816 m lies upslope near Kohala Mountain Rd.,Kaiholena Reserve (The Nature Conservancy).,read
+P1472,22.11122,-159.55216,3000.0,Halehaha bogs,moved to fit elevation,Montane bog at 1326 m lies 0.9 km away; first point too low for bogs.,Hanalei District. Halehaha bogs.,read
+P1485,22.01861,-159.64343,7000.0,Waimea Canyon,moved to fit elevation,Canyon walls reach 524 m 1.2 km away.,"Kauai, noimea canyon",read
+P1533,21.35692,-157.74828,4000.0,Koolau above Waimanalo,moved to fit elevation,'Above Waimanalo' implies the slope; 396 m lies 1.6 km inland.,"Koolau range, above waimanalo, Oahu",read
+P1537,22.13,-159.58,10000.0,Alakai area,kept: label elevation doubtful,The Alakai plateau lies about 1200-1600 m; 762 m is below it.,"Kuai, alakai area",read
+P1539,20.70462,-156.12962,3000.0,Kuhiwa-Kipahulu divide,moved to fit elevation,"The divide climbs to 2134 m near the crater rim, 2.1 km upslope.","Kuhiwa-Kipahulu divide, Haleakala",read
+P1558,22.04948,-159.4676,5000.0,Kamooloa northern branch,moved to fit elevation,Lowland wet forest at 610 m lies upstream 2.9 km.,"Lihue District. Kamooloa, northern branch",read
+P1593,19.10475,-155.83971,5000.0,Manuka Forest Reserve,moved to fit elevation,Manuka reserve extends downslope toward the coast; 350 m lies 3 km makai.,"Manuka Forest Reserve, Kapua-Manuka Forest Reserve",read
+P1597,20.7677,-156.12157,3000.0,east fork West Wailua Iki,moved to fit elevation,Wet forest drainage reaches 1189 m upslope; first point too low.,east fork of West Wailua Iki region,read
+P1598,20.77173,-156.11218,3000.0,"East Kopiliula, Koolau FR",moved to fit elevation,Drainage reaches 1036 m upslope; first point too low.,"Koolau FR, East Kopiliula",read
+P1600,20.81,-156.26,4000.0,east of Olinda,kept: label elevation doubtful,"Olinda is near 1200 m and land to its east is higher, so 610 m does not fit.","Maui, e of olinda",read
+P1611,20.84,-156.56,5000.0,Waikapu Valley,kept: label elevation doubtful,3000 m is impossible in West Maui; 3000 ft (914 m) fits the valley.,"If the label value was in feet, it would be 914 m",read
+P1613,20.70462,-156.12828,4000.0,upper Kipahulu Valley,moved to fit elevation,Kipahulu Valley head reaches 2100 m near the rim.,Haleakala National Park. Kipahulu Valley.,read
+P1620,20.6818,-156.22358,4000.0,"Waoala drainages, Kahikinui FR",moved to fit elevation,Montane shrubland at 1859 m lies 2.4 km upslope in the drainages.,"Kahikinui Forest Reserve, drainages of Waoala",read
+P1639,20.74757,-156.16049,3000.0,western Piinaau headwaters,moved to fit elevation,Headwater bog shrubland at 1890 m lies 1.4 km away.,"Maui, western Piinaau headwaters",read
+P1642,19.80268,-155.46793,1500.0,Keanakakoi adze quarry,moved: other reason,Keanakakoi quarry lies south of the summit near 3780 m; the first point sat near the summit.,"Mauna Kea; Keanakakoi, Pin Kokoolau",read
+P1643,19.72,-155.46,8000.0,below Hale Pohaku,kept: label elevation doubtful,Hale Pohaku is near 2800 m and the slope below meets the Saddle near 2000 m; 1646 m lies well away.,"Mauna Kea, makai of Halepohaku",read
+P1688,21.3596,-157.75634,1500.0,Olomana base,moved to fit elevation,"Collected at the base, not the summit; 73 m ground lies 0.6 km away.",Secondary alien forest area at base.,read
+P1689,21.46026,-158.1053,8000.0,central Waianae Mts,moved to fit elevation,Central Waianae slopes reach 600 m 1.5 km away; the street is unlocated.,"Central Waianae Mts., Honua street",read
+P1739,21.3596,-157.75634,1500.0,Olomana base,moved to fit elevation,"Collected at the base, not the summit; 73 m ground lies 0.6 km away.","Olomana, secondary alien forest area at base",read
+P1790,21.46026,-158.10396,2000.0,"Pohakea Pass, Waianae Mts",moved to fit elevation,Pass ridge reaches 650 m 0.9 km away; GNIS Pohakea candidate is in the Koolau.,"Pohakea, waianal mtns., homouluili",read
+P1822,20.73012,-156.28129,4000.0,"Puu Niauniau, Haleakala",moved to fit elevation,Shrubland near Puu Niauniau at 2000 m lies 1.6 km downslope.,Strauchformation unweit Pau Niauniau am Haleakala,read
+P1891,21.11532,-156.86782,3500.0,Wailau Valley W slope,moved to fit elevation,The west slope reaches 884 m 0.6 km away.,"Wailoku Valley, W slope",read
+P1894,21.32739,-157.74828,2000.0,upper Wailupe near Koolau crest,moved: other reason,First point fell on the windward side; Wailupe head near the crest at 778 m is 2 km south.,wet forest near the Koolau summit ridge,read
+P1904,22.09645,-159.59645,4000.0,Mohihi,moved to fit elevation,Montane mesic koa forest at 1155 m lies 0.5 km away.,Waimea District. Mohihi,read
+P1906,22.13537,-159.70919,2500.0,"Poopooiki Valley, Kuia NAR",moved to fit elevation,Mesic forest in the upper valley at 692 m lies 1.1 km upvalley.,"Poopooiki Valley, Kuia Natura Area Reserve",read
+P1907,22.13537,-159.70919,2500.0,"Poopooiki Valley, Kuia NAR",moved to fit elevation,Mesic forest in the upper valley at 692 m lies 1.1 km upvalley.,"Poopooiki Valley, Kuia Natural Area Reserve",read
+P1931,20.75294,-156.20479,4000.0,western Piinaau headwaters,moved to fit elevation,Headwater shrubland at 1890 m lies 3 km downslope of the first point.,Western Piinaau headwaters.,read
+P1942,22.135,-159.605,2500.0,Alakai Swamp Trail first mile,kept: label elevation doubtful,No ground reaches 1524 m within 10 km; likely a rounded 5000 ft for a trail near 1200 m.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P1943,22.135,-159.605,2500.0,Alakai Swamp Trail first mile,kept: label elevation doubtful,No ground reaches 1524 m within 10 km; likely a rounded 5000 ft for a trail near 1200 m.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P1951,22.13206,-159.65197,3000.0,Kokee Rd at 1219 m,moved to fit elevation,Text names the highway; Kokee Rd reaches 1219 m 3.7 km upslope.,Along hwy 55 between waimea and kokee,read
+P1959,21.11901,-156.93266,7000.0,Molokai forest road,moved to fit elevation,Fog-belt road on Molokai reaches 991 m 2.1 km away; Puu Kaeo itself unlocated.,"along road south of Puu Kaeo, Molokai",read
+P1960,21.11901,-156.93266,7000.0,Molokai forest road,moved to fit elevation,Upland road on Molokai reaches 991 m 2.1 km away; Puu Kaeo itself unlocated.,"Along road south of Puu Kaeo, Molokai, T.H.",read
+P1983,22.18101,-159.63269,1500.0,below Kaaalahina Ridge,moved to fit elevation,"Coastal cliff at 244 m lies 0.4 km seaward, below the ridge.",below Kaaalahina ridge mesic coastal cliff,read
+P2005,22.13206,-159.65197,3000.0,Kokee Rd at 1219 m,moved to fit elevation,Text names the highway; Kokee Rd reaches 1219 m 3.7 km upslope.,Along highway 55 between Waimea and Kokee,read
+P2014,20.70462,-156.1256,2500.0,"Kipahulu West Camp, Lake Wainene",moved to fit elevation,Upper Kipahulu wet forest reaches 2050 m 1.7 km upslope.,"Kipahulu Valley, West Camp region",read
+P2017,20.73683,-156.09875,2000.0,"State Camp, Heleleikeoha headwaters",moved to fit elevation,"Ground at 1646 m lies near the GNIS stream source, matching headwaters.","headwaters of Heleleikeoha Stream, vicinity of State Camp",read
+P2018,20.78247,-156.16049,1500.0,West Wailuanui,moved to fit elevation,Wet forest at 1113 m along the stream lies 1.5 km upslope.,West Wailuanui; on west side of stream,read
+P2020,20.73683,-156.09741,2000.0,"State Camp, Koolau FR",moved to fit elevation,State Camp lies near the Heleleikeoha headwaters at about 1600 m; ground matches 3 km upslope.,"State Camp, up fenceline from camp.",read
+P2026,20.77844,-156.18331,1500.0,"Keanae Valley west side, Halehaku",moved to fit elevation,Ground at 1372 m lies 0.7 km away within the valley.,"Keanae Valley, west side, second cove downhill",read
+P2061,20.73817,-156.18331,1500.0,"Kalapawili Ridge, Flat top bog",moved to fit elevation,Bog at 2286 m lies 0.6 km below the ridge crest.,"Kalapawili Ridge, Flat top bog.",read
+P2071,20.73683,-156.11352,3000.0,"east ridge from Frisbee Meadow, Hanawi",moved to fit elevation,Montane wet forest ridge at 2073 m lies 1.5 km upslope.,Hanawi; east ridge from Frisbee Meadow.,read
+P2078,22.15148,-159.63806,1000.0,Kalalau end of Kaluapuhi Trail,moved to fit elevation,Trail end at 1255 m lies 0.3 km away beside the park road.,Kalalau end of Kaluapuhi Trail.,read
+P2101,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,Kipuka Ki lies near 1300 m; 1750 m is far up the Strip Road outside the kipuka.,Sapindus saponaria in Kipuka Ki,read
+P2102,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,4000 m is impossible here; 4000 ft (1219 m) fits Kipuka Ki.,"If the label value was in feet, it would be 1219 m",read
+P2109,22.148,-159.641,1500.0,Kaluapuhi Trail,kept: label elevation doubtful,3500 m exceeds Kauai's summit; 3500 ft (1067 m) is close to the trail.,"If the label value was in feet, it would be 1067 m",read
+P2129,20.08454,-155.68268,4000.0,Puu o Umi NAR,moved to fit elevation,The reserve extends down to native ohia forest near 1200 m 2.2 km away; summit point is too high.,"Native Metrosideros, Pu'u o Umi Natural Area Reserve",read
+P2154,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,4000 m is impossible here; 4000 ft (1219 m) fits Kipuka Ki.,"If the label value was in feet, it would be 1219 m",read
+P2170,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,Kipuka Ki lies near 1300 m; 1750 m is far up the Strip Road outside the kipuka.,"In mesic forest, Kipuka Ki.",read
+P2174,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,No ground at 751 m within 10 km; the label value is wrong for Kipuka Ki.,Ground at 751 m (+/- 60 m) within 10 km of the first point: none,read
+P2188,19.444,-155.317,1500.0,Kipuka Ki,kept: label elevation doubtful,Kipuka Ki lies near 1300 m; 1750 m is far up the Strip Road outside the kipuka.,young Sapinudus saponaria in Kipuka Ki,read
+P2200,19.67141,-155.37166,3000.0,Saddle Road mile 21,moved to fit elevation,"Text names the Saddle Road; it reaches 1769 m 5.4 km upslope, fitting a mile-21 kipuka.",Mi. 21 of Saddle Road (Hwy. 20),read
+P2244,22.035,-159.66,1500.0,"Kukui Trail, Waimea Canyon",kept: label elevation doubtful,2700 m is impossible on Kauai; 2700 ft (823 m) fits the trail top at the rim.,"If the label value was in feet, it would be 823 m",read
+P2252,22.1488,-159.62732,1000.0,Pihea Trail first half mile,moved to fit elevation,Ridge crest at 1188 m lies 0.4 km away near the trailhead.,on first half mile from parking area,read
+P2255,22.148,-159.641,1500.0,Kaluapuhi Trail,kept: label elevation doubtful,3500 m exceeds Kauai's summit; 3500 ft (1067 m) is close to the trail.,"If the label value was in feet, it would be 1067 m",read
+P2281,21.35423,-157.83687,2500.0,Kapalama Ridge,moved to fit elevation,The ridge rises to 549 m 1.5 km inland; mesic forest fits.,"Kapalama Ridge, Ko'olau Mnts",read
+P2282,22.124,-159.648,2000.0,Kumuwela overlook,kept: label elevation doubtful,No ground at 1524 m within 10 km; Hale's 1524 m reads as a rounded 5000 ft.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2283,22.13,-159.64,6000.0,"Kokee road, Alakai area",kept: label elevation doubtful,No ground at 1524 m within 12 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 12 km of the first point: none,read
+P2285,22.13,-159.59,6000.0,Alakai Swamp,kept: label elevation doubtful,1524 m occurs only 10 km away near Waialeale; Hale's labels use a rounded 5000 ft.,"Kauai, alakai bog",read
+P2286,22.137,-159.608,1800.0,Alakai Swamp Trail first mile,kept: label elevation doubtful,No ground at 1524 m within 10 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2287,22.137,-159.608,1800.0,Alakai Swamp Trail first mile,kept: label elevation doubtful,No ground at 1524 m within 10 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2288,22.137,-159.608,1800.0,Alakai Swamp Trail first mile,kept: label elevation doubtful,No ground at 1524 m within 10 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2307,21.97,-159.49,2500.0,Kahili Mountain ridge trail,kept: label elevation doubtful,1 m is a placeholder value; a mountain ridge trail cannot be at sea level.,Kahili Mountain Ridge Trail from Kahili Mtn. Park,read
+P2312,22.13537,-159.54276,3000.0,"Laau plateau, Lumahai-Wainiha divide",moved to fit elevation,Montane wet forest plateau at 1280 m lies 1.4 km up the divide.,"Laau, plateau on dividing ridge between Lumahai & Wainiha",read
+P2313,22.13537,-159.54276,3000.0,"Laau plateau, Lumahai-Wainiha divide",moved to fit elevation,Montane wet forest plateau at 1280 m lies 1.4 km up the divide.,"Laau, plateau on dividing ridge between Lumahai & Wainiha",read
+P2314,21.926,-159.40452,3000.0,Hoary Head (Haupu) range east flank,moved: other reason,"Hoary Head is the Haupu range; the GNIS Omoe point lies west of it, and 600 m occurs on Haupu.","Hoary Head range, East flank below Omoe",read
+P2325,22.1488,-159.62464,1200.0,Pihea Trail first half mile,moved to fit elevation,Trail ridge at 1219 m lies 0.4 km away near the trailhead.,on first half-mile toward Alakai Swamp trail,read
+P2329,22.04948,-159.58035,2500.0,Kawaiiki valley off Koaie Canyon,moved to fit elevation,Valley floor at 823 m lies 1.2 km away; first point sat on the high ridge.,Kawaiiki valley; side valley off Koaie Canyon,read
+P2353,22.04813,-159.58035,2500.0,Kawaiiki Valley near Koaie confluence,moved to fit elevation,Slopes above the stream at 792 m lie 1.3 km away.,up valley from mouth of Koaie confluence,read
+P2375,19.441,-155.318,3000.0,Kipuka Ki,kept: label elevation doubtful,Kipuka Ki lies near 1300 m; 1750 m is far up the Strip Road outside the kipuka.,"Kipuka Ki, road from Kilauea Crater Rim Road",read
+P2409,20.74835,-156.19604,4000.0,Ko'olau Gap,kept: label elevation doubtful,Text places it in the crater; 610 m lies far down the gap toward Keanae.,"Koolau Gap in Halaekala Crater, Maui.",read
+P2421,21.32336,-157.73486,1200.0,Kuliouou west ridge summit,moved to fit elevation,Habitat is at the Koolau summit; ridge reaches 721 m 1.4 km inland.,"Wet, shady understory at Ko'olau summit",read
+P2424,20.64959,-156.40477,20000.0,Puu Kaeo (uncertain),moved to fit elevation,"Place remains uncertain; nearest 400 m ground lies 1.5 km away, radius kept large.","Lahaina District, Puu Kaeo Ridge",read
+P2443,22.04545,-159.49982,2500.0,ridge south of Kawaikini,moved to fit elevation,Montane shrubland ridge at 1128 m lies 0.8 km upslope.,Ridge and slopes running south of Kawaikini.,read
+P2466,20.89118,-156.60073,3000.0,Puu Kukui trail,moved to fit elevation,The summit trail climbs through 1494 m 1.4 km upslope.,"Maui apuu kukui, trail to summit",read
+P2481,20.68046,-156.12828,2500.0,east ridge of Kaupo Gap,moved to fit elevation,Koa forest on the east ridge at 1311 m lies 1.7 km upslope.,"East Ridge of Kaupo gap, Kipahulu forest reserve",read
+P2482,20.735,-156.212,2500.0,"Waikau cabin, Ko'olau Gap",kept: label elevation doubtful,"3050 m occurs only on the summit road, not in the Koolau Gap near the cabin.",one half mile west of Waikau cabin,read
+P2485,20.71267,-156.13097,1000.0,stream bed W of Paliku cabin,moved to fit elevation,Stream bed west of the cabin climbs to 2133 m 0.9 km away.,intermittant stream W of Ranger Cabin,read
+P2491,20.8281,-156.56449,3000.0,upper Papalaua Gulch,moved to fit elevation,Mesic forest in the gulch at 924 m lies 0.6 km upslope.,MAUI Lahaina District. Papalaua Gulch.,read
+P2503,20.89655,-156.57522,2000.0,Kaho'olewa Ridge to East Bog,moved to fit elevation,Ridge reaches 1676 m 0.4 km away toward the bog.,"Kahoolewa Ridge, west of Puu Kane up to East Bog",read
+P2520,21.32873,-157.75902,1200.0,Mau'umae summit,moved to fit elevation,Cloud forest at the ridge top at 700 m lies 1.4 km inland.,"Mau'umae summit, west of Pu'u Lanipō",read
+P2528,21.16096,-156.90406,1000.0,Kaaloa rim above Haupu Bay,moved to fit elevation,Sea cliff rim at 400 m lies 0.4 km inland of the GNIS cliff point.,western rim of sea cliffs,read
+P2555,19.80939,-155.45049,4000.0,near top of Mauna Kea,moved to fit elevation,"Ground at 3658 m lies 2.2 km below the summit, fitting 'near top'.",Near top of Maunakea.,read
+P2560,19.62686,-155.33372,5000.0,"1852 lava flow, NE Mauna Loa",moved to fit elevation,"The 1852 flow extends upslope to 1676 m, 4 km away.","N. e. slope of Mauna Loa, Lava Flow of 1852",read
+P2564,20.02707,-155.70099,2500.0,"Waiaka, Kohala Mtn Rd",kept: label elevation doubtful,Waiaka and Kohala Mountain Rd lie above 700 m; 80 m is impossible there.,"Along Kohara Mountain Rd, NW of Waiaka",read
+P2591,21.53274,-158.18583,1000.0,"Nike Site gate, Mokuleia",moved to fit elevation,Ground at 620 m lies 0.6 km away near the Kaala road.,"Just inside gate at Nike Site, Mokuleia.",read
+P2626,21.51529,-158.13214,2000.0,ridge near Puu Kamaohanui,moved to fit elevation,Ridge between the puu reaches 925 m 0.4 km away.,middle ridge between Puu Kamaohanui and Puu Pane,read
+P2630,21.31933,-157.6758,1500.0,ridge above Makapuu Head,moved to fit elevation,The divide ridge reaches 375 m 0.8 km inland.,Ridge above Makapuu Head Waimanalo-Maunalua Divide.,read
+P2638,21.32128,-157.78829,2000.0,Waahila Ridge,kept: label elevation doubtful,1100 m exceeds the Koolau crest; no such ground within 10 km.,Ground at 1100 m (+/- 60 m) within 10 km of the first point: none,read
+P2670,21.52066,-158.17375,2500.0,ridge above Makua Valley,moved to fit elevation,Ridge overlooking Makua reaches 860 m 0.8 km away.,On ridge overlooking Makua Valley,read
+P2716,20.91534,-156.5873,2500.0,"Puu Kukui Trail, Honokowai",moved to fit elevation,Trail on north side of the gulch at 914 m lies 0.5 km away.,Puu Kukui Trail. North side Honokawai gulch,read
+P2735,19.43,-155.29,3000.0,Crater Rim Rd to Mauna Loa Rd,kept: label elevation doubtful,No ground at 533 m within 10 km; the road lies above 1100 m.,Ground at 533 m (+/- 60 m) within 10 km of the first point: none,read
+P2743,21.51127,-157.908,1500.0,Schofield-Waikane summit,moved to fit elevation,The summit crest at 738 m lies 1.8 km inland; first point sat in the windward valley.,"Schofield-Waikane Summit, N of Puu Kaaumakua",read
+P2749,22.15282,-159.64074,2000.0,SW rim of Kalalau Valley,moved to fit elevation,The rim at 1247 m lies 0.9 km away; first point was inside the valley.,SW rim of Kalalau Valley,read
+P2772,22.13,-159.64,1500.0,Kumuwela Overlook,kept: label elevation doubtful,No ground at 1524 m within 10 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2773,22.13,-159.64,1500.0,Kumuwela Overlook,kept: label elevation doubtful,No ground at 1524 m within 10 km; a rounded 5000 ft figure.,Ground at 1524 m (+/- 60 m) within 10 km of the first point: none,read
+P2791,20.73415,-156.18197,3000.0,"Puu Alaea, Haleakala north rim",moved to fit elevation,"West Maui never reaches 2600 m; Koolau FR is on Haleakala, where a Deschampsia meadow at 2600 m lies 1.4 km away.",Under Styphelia sp. In Deschampsia meadow.,read
+P2797,19.84966,-155.38203,6000.0,"Puu Kaupakuhale, NE Mauna Kea",moved to fit elevation,NE slope reaches 2600 m 1.9 km downslope.,North Hilo District : Puu Kaupakuhale,read
+P2798,20.07,-155.73,5000.0,Kohala Mountain Rd NW of Waiaka,kept: label elevation doubtful,Kohala Mountain Rd lies above 700 m; 80 m is impossible there.,"Along Kohara Mountain Rd, NW of Waiaka",read
+P2830,21.4144,-158.10035,1500.0,"Palikea, Palikea-Palehua trail",kept: label elevation doubtful,The trail tops out near Palikea below 1000 m; ground at 1000 m lies 10 km away.,"Honouliuli Forest Reserve, Palikea-Palehua Trail.",read
+P2840,21.4965,-157.89055,2500.0,Waikane-Schofield Trail,moved to fit elevation,The trail climbs through 556 m 0.8 km upslope.,"Waikane - Scofield tr. Kahana, Oahu",read
+P2841,21.50321,-157.89726,1500.0,Waikane-Schofield trail summit,moved to fit elevation,The Koolau divide at 732 m lies 1.3 km inland.,summit of Koolau main divide,read
+P2843,20.92474,-156.56851,2000.0,"NE of Eke, Kahakuloa headwaters",moved to fit elevation,Montane bog at 1204 m lies near the Kahakuloa Stream source.,between Kahakuloa Stream headwaters and Waihe'e Valley,read
+P2846,21.33851,-157.70076,3000.0,Waimanalo Beach,moved: other reason,First point sat on the ridge at 342 m; beachfront Casuarina is on the shore.,fully exposed beachfront of planted Casuarina,read
+P2857,20.10101,-155.77749,6000.0,"Kohala Mountain Rd, Waimea to Hawi",moved to fit elevation,Text names the road; it reaches 950 m 2.8 km away.,Along road from Waimea to Hawai.,read
+P2869,22.1045,-159.67161,2000.0,"Mahanaloa, Kuia NAR",moved to fit elevation,Montane mesic forest at 1050 m lies 0.5 km away near the highway.,"Mahanaloa, west of radio tower",read
+P2870,22.1045,-159.67161,2000.0,"Mahanaloa, Kuia NAR",moved to fit elevation,Montane mesic forest at 1050 m lies 0.5 km away near the highway.,"Mahanaloa, west of radio tower",read
+P2879,22.05753,-159.6045,3500.0,Koaie Valley,moved to fit elevation,Valley ground at 771 m lies 1 km away.,"Na Pali-Kona Forest Reserve, Koiae Valley.",read
+P2893,22.15685,-159.67698,1000.0,end of Awaawapuhi Trail,moved to fit elevation,"The trail ends on a ridge high above the sea at about 741 m, 0.8 km from the first point.","Awaawaphui Trail, at trail's end.",read
+P2895,20.0,-155.5,15000.0,"Mana Road, Waimea to Kukaiau",kept: label elevation doubtful,The contour road runs near 900-2000 m; 91 m is impossible on it.,northeast slopes Manua Kea conotur Road,read
+P2896,20.0,-155.5,15000.0,"Mana Road, Waimea to Kukaiau",kept: label elevation doubtful,3000 m is far above the contour road; 3000 ft (914 m) fits it.,"If the label value was in feet, it would be 914 m",read
+P2909,20.88179,-156.59401,2000.0,Kauaula Valley north side,moved to fit elevation,Hanging gulch at 1158 m lies 0.4 km away.,"Kauaula Valley, north side, hanging gulch",read
+P2910,20.8187,-156.56583,2500.0,upper Papalaua Gulch,moved to fit elevation,Mesic forest up the gulch at 914 m lies 2.2 km upslope.,"west Maui, Lahaina District, Papalaua Gulch",read
+P2920,20.9489,-156.54435,3000.0,ridge east of Kahakuloa Valley,moved to fit elevation,The windy ridge reaches 610 m 0.8 km away.,east of Kahakuloa Valley on windy ridge,read
+P2922,20.93279,-156.57925,2000.0,western headwaters of Kahakuloa Stream,moved to fit elevation,Headwater wet shrubland at 945 m lies 0.4 km away.,western headwaters of Kahakuloa Stream,read
+P2950,20.72475,-156.10144,8000.0,Hana Forest Reserve bog,moved to fit elevation,Montane wet forest at 1679 m lies 0.5 km away; the bog itself is unlocated.,"Hana Forest Reserve, 160M west of bog",read
+P2954,20.69523,-156.19405,1500.0,440 yds S of Waikau Cabin,moved to fit elevation,"Grassland outcrops at 2027 m lie 1 km south of the first point, matching 'S of cabin'; cabin position itself uncertain.",440 yds S of Waikau Cabin.,read
+P2978,21.31665,-157.73083,1000.0,Kuliouou west ridge,moved to fit elevation,"Ridge crest at 449 m lies 1 km up the ridge, matching the text.",about 1000 m up ridge from where the trail,read
+P2982,20.72475,-156.10144,8000.0,Hana Forest Reserve bog,moved to fit elevation,Montane wet forest at 1679 m lies 0.5 km away; the bog itself is unlocated.,"Hana Forest Reserve, 160 M west of bog.",read

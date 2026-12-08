@@ -11,6 +11,23 @@ Mechanism 4.
 
 ---
 
+## 2026-12-07 -- MWT tiles (Snow, lichens) then LICHENS GEOREFERENCING: whole worklist done, report sections 9-14 sent to Cliff
+
+**Date / duration:** 2026-12-07 (Monday), afternoon to 21:40 HST, with a break.
+
+**Active focus at start:** MWT (switched from S3 at 12-07 start). Switched again 16:55 to lichens georeferencing (MWT block moved verbatim to `logs/focus_history.md`).
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md` and `ideas_lichens.md`):**
+- **MWT, Snow 1854:** straight-line vs walking-distance pump tiles (`Projects\MWT\R\snow_walking_20261207.R`, `snow_figure_20261207.R`): Broad St 359 -> 381 deaths (66%), 93 switch pumps, 7.5x street-length expectation.
+- **MWT, lichen counting frame:** 8 km hexagons (417 tiles), expectations by area, climate, climate+roads (TIGER 2023): 20 tiles hold half the sites; climate and roads explain little; eras: Kokee+Kilauea share rose after 1950; Manoa jump since 2000 is iNaturalist (75% of post-2000 records). Town Voronoi tiles (559 GNIS populated places): Kokee falls in Ha'ena's straight-line tile -- the Snow lesson again; Ka'u under-collected. Correction: the 'collectors went to the volcano' observation is Cliff Smith's, not Will's.
+- **Lichens georeferencing (focus switch, Kim's ruling):** whole triage worklist, 3,029 places / 7,827 records, in 3 blocks by AI readers (Claude Science read-many; Opus readers); 3,019 placed, 7,811 records. Blind test 2 (343 records, round-1 prompt): factor for 90% coverage 2.5 overall, 3.4 on older labels; **x3 ruled by Kim**. Elevation pass (DEM + roads): 266 places, 172 moved to fit, 75 labels doubtful. **'Ukulele anchor ruled by Kim** (Loope, Medeiros & Gagne 1991, CPSU TR 76, p. 5; PDF in `Hawaii_lichens\sources`). Within 5 km: 2,344 records at 1,061 places; before 1950 349 records at 151 places. Files `Hawaii_lichens\data\georef_all_records_20261207.csv` (Darwin Core, 'requires verification') and `georef_all_places_20261207.csv`.
+- **MWT rerun with georeferenced layer:** 1,170 -> 1,749 sites; clustering unchanged (51% in top 20 tiles); pre-1950 sites 83 -> 163; Kokee+Kilauea 10% before 1950 vs 17% after (p = 0.02); early collecting clearly clustered (`MWT\R\lichen_tiles_georef_20261207.R`, figure `lichen_tiles_georef.png`).
+- **Report:** new sections 9-14 in the Georeferencing tab (https://claude.ai/artifact/7njqM1knkVsPDMScUUc4VD#a002029d-17f0), written for a GBIF audience; PDF `Georeferencing_sections_9-14_2026-12-07.pdf` -- **sent by Kim to Cliff Smith**; Kim expects to see him 12-08.
+
+**Open items:** Greensword Bog likely misplaced (report gives 1,860 m on NE rift); bog anchors from the CPSU report Figure 1 (NOT ruled); road-history hedge stays; Faurie/KYO counts in main report; correction list to extend with flagged places (338); Voronoi town tiles with road distance (NOT ruled); MWT integration over the next days (Kim).
+
+---
+
 ## 2026-12-06 -- lichens: GEOREFERENCING CHAPTER BUILT AND SENT
 
 **Date / duration:** 2026-12-06 (Sunday), 09:09 to 11:44 HST, with a break.

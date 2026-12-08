@@ -1522,3 +1522,11 @@ tool, now Paused); folder/slug/proj-name mismatches flagged for a
 rename pass (priorities.md item 6). papers and zundert_2025 rows
 removed (no files existed). Full detail in proj_PKM.md and
 session_log.md (2026-05-30).
+
+### Superseded 2026-12-07 (Kim: 'We're mostly done with S3 for now ... Let's focus on MWT now.')
+
+**Active Focus (2026-11-26): S3 -- *Spells, Stretches and Snaps* (`proj_S3.md`, figures at `Projects\S3\figures`). Formal intake 2026-11-26 after five capture rounds; round-three outline ruled 2026-11-25 (10 chapters, three parts). Ideas remain in `ideas_three_documents.md`. The superseded blocks are in `logs/focus_history.md`.**
+
+### Superseded 2026-12-07 16:55 (Kim: 'Maybe we can shift now to the lichen georeferencing of the top 378.')
+
+**Active Focus (2026-12-07): MWT -- *Maps with Tiles* (capture; formal intake still to come; `ideas_MWT.md`, folder `Projects\MWT`). Kim: 'Let's focus on MWT now.' First thread: tessellations, with Tom Koch's epidemiological work as an extension (`proj_Koch_voronoi.md`; methods in *The Map That Never Got Drawn* and `tessellr`). S3 mostly done (published; feedback from Will and others in `ideas_three_documents.md`). The superseded blocks are in `logs/focus_history.md`.**
