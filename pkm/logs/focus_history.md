@@ -1530,3 +1530,7 @@ session_log.md (2026-05-30).
 ### Superseded 2026-12-07 16:55 (Kim: 'Maybe we can shift now to the lichen georeferencing of the top 378.')
 
 **Active Focus (2026-12-07): MWT -- *Maps with Tiles* (capture; formal intake still to come; `ideas_MWT.md`, folder `Projects\MWT`). Kim: 'Let's focus on MWT now.' First thread: tessellations, with Tom Koch's epidemiological work as an extension (`proj_Koch_voronoi.md`; methods in *The Map That Never Got Drawn* and `tessellr`). S3 mostly done (published; feedback from Will and others in `ideas_three_documents.md`). The superseded blocks are in `logs/focus_history.md`.**
+
+### Superseded 2026-12-08 15:17 (Kim: 'Now, we can shift the focus. Let's go back to MWT. We can do the lichens with tiles example now.')
+
+**Active Focus (2026-12-07, 16:55): Lichens -- georeferencing the records without coordinates (`proj_lichens.md`, `ideas_lichens.md`, folder `Projects\Hawaii_lichens`). Kim: 'Maybe we can shift now to the lichen georeferencing of the top 378 ... we're doing this for our own document.' Start: the top 378 places of `data\triage_worklist_20261206.csv` (about half the expected gain); automatic sources first, then AI reading by helper readers; results to a NEW file, originals untouched. Then rerun the MWT lichen tiles and eras on the fuller data. MWT (Snow + lichen tiles, 12-07) runs second: drafting ch. 4 and ch. 9. The superseded blocks are in `logs/focus_history.md`.**

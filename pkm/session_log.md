@@ -11,6 +11,28 @@ Mechanism 4.
 
 ---
 
+## 2026-12-08 -- LICHENS: example cards, herbarium uncertainty, duplicate rule, 76-place review Sheet; then MWT: lichen tiles rerun, Snow + lichens section, SEAGRASS along-shore tiles (West Coast)
+
+**Date / duration:** 2026-12-08 (Tuesday), to 17:45 HST, with breaks.
+
+**Active focus at start:** lichens georeferencing. Switched 15:17 to MWT (Kim: 'Let's go back to MWT'); the lichens block moved verbatim to `logs/focus_history.md`.
+
+**What was done (Kim's messages verbatim in `ideas_lichens.md` and `ideas_MWT.md`):**
+- **Lichens, examples for a skeptic:** georeferencing cards (`Hawaii_lichens\R\georef_card_20261208.R`: map, collections table, elevation check) for P027 Kipuka Ki, P380, P046, Q288, Q236, P012; portfolio with a one-page introduction to uncertainty circles and a summary (`figures\cards\Georeferencing_examples_with_intro_2026-12-08_v2.pdf`); Kim forwarded it to Cliff Smith.
+- **Herbarium uncertainty circles:** 2,312 of 4,378 records state a radius; MEL 10 km and BG 1,310 m are defaults; label elevation fits inside the circle 73%; small circles (<= 1 km) WIS 50%, LSU 65%, BISH 65%, ASU 88%; duplicate circles overlap in 69% of 511 pairs. Kim: an important finding about herbarium practice.
+- **Kipuka Ki:** 39 specimens in 14 herbaria, 9 points; **Kim ruled the LSU point** (19.44349, -155.3224) from satellite imagery.
+- **Duplicate rule** (borrow a herbarium point: stated radius <= 2 km, not BG, inside our circle, elevation passes; radius max(3 x stated, 1 km)): 99 places changed (284 records); 76 had no elevation to check; 43 failed and went to corrections. Bog anchors from Loope et al. 1991 Fig. 1 (Greensword, Flat Top, Mid-Camp; 1 km). Corrections list: 846 records, 42 institutions. Files `Hawaii_lichens\data\georef_all_places_20261208.csv`, `georef_all_records_20261208.csv`, `corrections_20261208.csv`.
+- **Report:** section 15 'Examples' in the Georeferencing tab (six cards, herbarium circles, two refinements).
+- **76-place review Sheet** (https://claude.ai/artifact/GhXSUYu9ntgq9UnrvSX19E): 26 identical, 32 within 1 km, 18 over 1 km (~8 localities: Puu Huluhulu road x10, Halepuaa, Kaholuamano, ...). Kim looked at many; decisions deferred.
+- **'Situation radius' (Kim's idea):** set the radius from the collecting situation (single stop, bounded grounds, road stretch, broad area); Kim agrees in principle; to discuss with Cliff before any work.
+- **MWT, lichen tiles rerun on the 12-08 georeferencing** (`MWT\R\lichen_tiles_georef_20261208.R`): 1,732 sites; 19 elevated tiles (unchanged); Kokee + Kilauea 10% before 1950, 16% after (p = 0.031). Robust to the refinements.
+- **MWT section drafted:** 'Maps with Tiles: Counting in Tiles -- Snow's Cholera Map and Hawai'i Lichen Collecting' (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu; four figures). Kim: 'The contrast is just what was needed'; tucked away for now.
+- **MWT, seagrass along-shore tiles (Kim's idea; RULED: Ruppia out, West Coast first, goes into MWT):** GBIF Zostera + Phyllospadix, CA/OR/WA, 7,674 records with coordinates (80% observations). Shoreline from Census 1:500k outlines (5,959 km); tiles = shore nearest each of 359 coastal places by along-shore distance; 3,203 sites. Zostera leads in bays (Elkhorn Slough, Humboldt Bay, SF Bay, Bodega, Morro, Puget Sound); Phyllospadix on tidepool coasts (half its sites on 12% of the shore). WA: 50% of the shoreline, 23% of the sites. Scripts `MWT\R\seagrass_shore_*_20261208.R`; figure `MWT\figures\seagrass_shore_tiles_westcoast_20261208.png`. Kim: 'very satisfying' -- access bias likely (N. California highway perched above the shore).
+
+**Open items:** Cliff Smith's feedback (portfolio, situation radius, 76-place Sheet); seagrass explanatory text; habitat-type and access expectations for the seagrass tiles (NOT ruled); Waihoi Bog not anchored; Faurie/KYO counts in the main report; MWT formal intake and outline placement (ch. 4 / ch. 9).
+
+---
+
 ## 2026-12-07 -- MWT tiles (Snow, lichens) then LICHENS GEOREFERENCING: whole worklist done, report sections 9-14 sent to Cliff
 
 **Date / duration:** 2026-12-07 (Monday), afternoon to 21:40 HST, with a break.
