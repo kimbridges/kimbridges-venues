@@ -1,5 +1,5 @@
 # PKM Health Report
-_Generated 2026-12-08 17:42 by pkm_health.R. Regenerate; do not edit._
+_Generated 2026-12-09 20:39 by pkm_health.R. Regenerate; do not edit._
 
 ## Summary
 
@@ -13,7 +13,7 @@ _Generated 2026-12-08 17:42 by pkm_health.R. Regenerate; do not edit._
 - **Venues without a source repo:** 5 of 5
 - **Repo/clone mismatches:** 0
 - **Legacy pages awaiting account deletion:** 58
-- **Build scratch in C:/temp:** 2 folder(s), 113 MB
+- **Build scratch in C:/temp:** 6 folder(s), 366 MB
 
 ## Reconciliation failures
 
@@ -58,8 +58,12 @@ None.
 
 | folder | age_days | MB | past_threshold |
 |---|---|---|---|
-| cherry_20261125 | 0.1 | 72 | FALSE |
-| lichens_20261205 | 2.3 | 41 | FALSE |
+| cherry_20261125 | 0.0 | 196 | FALSE |
+| phzm | 0.4 |  72 | FALSE |
+| fuller_frames | 0.0 |  46 | FALSE |
+| lichens_20261205 | 3.5 |  41 | FALSE |
+| worldclim_cache | 0.1 |   8 | FALSE |
+| morph_frames | 0.1 |   3 | FALSE |
 
 ## Legacy pages by platform
 
@@ -75,4 +79,4 @@ None.
 None.
 
 ---
-_Ran in 92 s._
+_Ran in 88.9 s._

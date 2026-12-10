@@ -11,6 +11,26 @@ Mechanism 4.
 
 ---
 
+## 2026-12-09 -- MWT: seagrass habitat profiles + Z. marina drift; choropleths (gardens per state, gardens by hardiness zone); tsunami isochrones; hill shading (HVNP, Big Island, Zimmerman perspective); Phu Tai knowledge maps; projections (morph, Pacific split); Fuller map + fold-to-globe animation; Hawaii population four ways + Whittaker reference
+
+**Date / duration:** 2026-12-09 (Wednesday), to about 20:40 HST, with breaks (Kim's dinner break 16:56; Claude worked unattended on the task list).
+
+**Active focus:** MWT throughout. PubMaps service check at open: 0 in inbox, 0 awaiting review, 0 failed. Lichens wait on Cliff Smith.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`; all files under `MWT\`):**
+- **Seagrass habitat profiles:** GBIF text fields coded into 5 facets / 14 codes per along-shore tile; pooled tiles describe a site better than single records (split-half agreement 0.61 vs 0.35; 4.4 facets per tile vs 1.7 per text). Kim: keep the figure; use Zostera marina alone for the drift question. `figures\seagrass_habitat_profiles_20261209.png`.
+- **Z. marina drift as an anchor:** drift records lie a median 0.2 km from another Z. marina record (random 4.7 km). `figures\seagrass_zmarina_habitat_drift_20261209.png`. Kim's St. Croix beach-drift photo ruled a figure (`photos\kim_seagrass_stcroix_drift.jpg`).
+- **Choropleths:** gardens per state three ways (count, per resident, per area; rank agreement count vs per resident -0.09) and gardens by USDA hardiness zone (zones 6+7 hold 46%; zones 10-12 hold 13.5% on 2% of land). Kim: the denominator is a big discussion point.
+- **Isopleth:** Pacific tsunami travel time from Chile 1960 and Aleutians 1946 (model arrival at Hilo 15.45 h and 4.85 h). `figures\tsunami_isochrones_20261209.png`.
+- **Hill shading:** HVNP, Big Island with vertical exaggeration, and the Zimmerman perspective view matched to Wentworth/Zimmerman. Kim: vertical exaggeration is a discussion point.
+- **Phu Tai knowledge maps** (Voronoi, IDW, relief) from Kim's spreadsheet; open question: village mean 193 vs 162.8 on Kim's 2006 slide.
+- **Task list (Kim 16:56) from the outstanding maps:** (1) projections: Mercator vs Equal Earth, Pacific split vs centered, Mercator-to-Equal-Earth morph (GIF + MP4); (2) Fuller-style map on Gray's icosahedron, our own ocean-cut net, Portland-Cape Canaveral great circle (`figures\fuller_style_map_20261209.png`), Kim ruled it the map we use; (3) Hawaii 2020 population under county, island, Whittaker biome and tract (`figures\hawaii_population_four_boundaries_20261209.png`): share of residents in a unit above 500/km2 is 70% county, 70% island, 0% biome, 69% tract.
+- **Whittaker reference map** for the biome panel (`figures\hawaii_whittaker_reference_20261209.png`), built with Kim's whittakerr on WorldClim 30 arc-sec; 4% of land too wet for the diagram. Kim: edge cases are a feature, not a defect.
+- **Fuller fold-to-globe animation** (`figures\fuller_fold_to_globe_20261209.mp4` + .gif; `R\fuller_fold_animation_20261209.R`): the net folds into the icosahedron, inflates to the sphere, spins. Kim: finished version, one of the document's highlights.
+
+**Open / next:** task 4, the round-three outline organized by the four map types, placing the built figures, then formal intake (`proj_MWT.md`). Text still needed: the seagrass along-shore tile approach and the denominator discussion. Lichens: Cliff Smith's feedback.
+
+---
 ## 2026-12-08 -- LICHENS: example cards, herbarium uncertainty, duplicate rule, 76-place review Sheet; then MWT: lichen tiles rerun, Snow + lichens section, SEAGRASS along-shore tiles (West Coast)
 
 **Date / duration:** 2026-12-08 (Tuesday), to 17:45 HST, with breaks.
