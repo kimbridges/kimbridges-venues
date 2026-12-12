@@ -1,0 +1,15 @@
+site,km,elev_ft,elev_m,location,vegetation,segment,irp_gauge
+1,24.56,3920,1195,Thurston lava tube,Closed Metrosideros-Cibotium (ohia tree fern) forest,12,
+2,22.96,4000,1220,Sulphur bank,Open Metrosideros-Gleichenia (ohia matted fern) forest,11,
+3,20.92,4000,1220,Tree molds area,Open Metrosideros-native shrub-lichen forest,10,
+4,17.34,4200,1280,Kipuka Ki near climatic station,Acacia koa-Sapindus savanna,8,M42
+5,13.74,4920,1500,Power line trail,"Mt. parkland ecosystem, Acacia koa colony",7,
+6,12.35,5250,1600,IBP climatic station,"Mt. parkland ecosystem, Acacia koa colony",7,M54
+7,10.96,5650,1720,"Keamoku flow, just above 5,650 ft","Mt. parkland ecosystem, Acacia koa colony",7,
+8,8.99,6200,1890,Above goat exclosure,"Mt. parkland ecosystem, Acacia koa colony",7,
+9,8.6,6700,2040,End of Strip Road,"Mt. parkland ecosystem, Acacia koa colony",7 to 6 transition,M66
+10,8.0,7000,2130,"7,000-foot level",Open Metrosideros scrub forest (scrub with scattered trees),6,
+11,6.95,7500,2290,"7,500-foot level",Open Metrosideros scrub forest (scrub with scattered trees),6 to 5 transition,
+12,5.68,8000,2440,"8,000-foot level",Metrosideros tree line ecosystem (open scrub with scattered trees),5,
+13,2.72,9000,2745,"9,000-foot level",Vaccinium-Styphelia low scrub desert (very sparse scrub),3,
+14,0.32,10000,3050,"10,000-foot level, Puu Ulaula area",Vaccinium-Styphelia low scrub desert (very sparse scrub),3 to 2 transition,

@@ -783,6 +783,203 @@ These maps came out really, really well. The animation is good, especially as it
 Amazing! Simply amazing!!! The folded Fuller works so well. It really shows how this works. The story would have been difficult to follow with just the flat version unless you thought a lot about it. Now, it makes great sense. I don't see the "defects," so I think this is the finished version. Thanks for making this animation; it will be one of the highlights in the document. The Hawai`i-Whittaker diagram is very interesting, too. The fact that this shows some of the shortcomings of the Whittaker diagram is useful; Hawai`i has some extreme environments (super wet, ultra high) and a generalized diagram (just nine classes) isn't expected to work on all these "edge" cases. Anyway, scientists are drawn to edge cases as that's often where they're going to learn something new. Pointing out edge cases becomes a feature, not a defect.  With all of this, I'm thinking we've done enough for today. It has been extremely productive. I say that knowing we are usually very productive. But today seems special. Some of the projects (e.g., seagrass distribution, botanical gardens in USDA zones) are maps that I've wanted for a long time. We're getting much closer to when we can start writing. Let's close the PKM for today. We should both take a deep breath and relax (metaphorically speaking, of course).
 - Rulings: the fold-to-globe animation is the finished version and a highlight of the document. The Hawaiʻi Whittaker reference map stays; its edge cases (too wet, very high) are a feature to point out, not a defect. Session closed.
 
+### Kim, 2026-12-11 10:16 (verbatim)
+Before going on, I want to revisit the Fuller map with the great circle route line. The flat version shows the line, but it doesn't show how the line was drawn. To see that, you'd need to the "single ocean" arrangement. Seeing this first is likely important in making this a sequence of steps. The point, I'm now beginning to realize as a result of what we're doing, is that using the Fuller projection involves rearrangements of the tiles, depending on your problem. The rocket trajectory problem was stated as "over the oceans" (or something similar), so the single ocean view would work. Doing terrestrial problem (such as a route from Paris to Dubai) would use the "single continent" arrangement. Can you see where this logic is headed? Distortion for Fuller is the movement of tiles, which results in "break" between tiles that were adjacent in one arrangement but now apart along their common border.
+
+### Fuller arrangements: single ocean, route first, single continent (2026-12-11 10:20)
+- Figure figures/fuller_three_arrangements_20261211.png; script R/fuller_arrangements_20261211.R; nets in data/fuller_arrangements_20261211.rds. Same 20 gnomonic faces and land as 12-09; each net is a maximum spanning tree on the 30 edges (keeps 19, cuts 11).
+- A. Single ocean (weight = ocean length along each edge): red circle in 2 pieces, Paris-Dubai in 3; cuts cross 39 thousand km of land-edge.
+- B. Route first (the circle's face crossings kept, then ocean): red circle in 1 piece. The full circle passes a ring of 10 faces and a net cannot hold a ring, so it must break once; placed south of Africa (edge 6-8). Paris-Dubai in 3.
+- C. Single continent (the 12-09 map): red circle in 7 pieces, Paris-Dubai whole; cuts cross only 0.7 thousand km of land-edge.
+- Claude (NOT ruled): this is the same choice as Pacific-split vs Pacific-centered, with 11 cuts to place instead of one. Possible next: an animation that unfolds the globe into one net, folds it back, and unfolds it into another, so the tiles are seen to move.
+
+### Kim, 2026-12-11 10:26 (verbatim)
+You've extended my thoughts very nicely. From one cut to many. That's the key idea and we need to keep it. But I really want to see that animation. Let's do the animation as it may further our thoughts about how Fuller's projection fits.
+- Ruling: 'from one cut to many' is a key idea to keep. Rearrangement animation requested.
+
+### Fuller rearrangement animation (2026-12-11 10:34)
+- Files figures/fuller_rearrange_20261211.mp4 (2.8 MB) and .gif (19.7 MB, 720 px); script R/fuller_rearrange_animation_20261211.R; 765 frames at 25 fps (31 s) in C:/temp/fuller_rearrange_frames.
+- Sequence: globe turning with the red circle and Paris-Dubai, flattened to the icosahedron, unfolded into A (single ocean), held; folded back, unfolded into B (route first), held; folded back, unfolded into C (single continent), held. Captions give the break counts.
+- Check: all three arrangements close to the same icosahedron (vertex difference 2e-15), so the folded solid is the hinge between maps; only the choice of the 11 cut edges changes.
+
+### Kim, 2026-12-11 10:43 (verbatim)
+That's a really, really nice animation. I'm wondering about your statement "The tiles never change ...". Did Bucky, perhaps, change the tile content to fit his purpose? That is, he can make set of tiles with specific content as well as arrange the tiles, to fit his problem. By having a fixed  may be why we don't get a straight red line with the "single ocean" view. Does this change anything?
+- Claude (verified, Wikipedia Dymaxion map page and BFI info sheet): Fuller first used a cuboctahedron (1943-44), then in 1954 with Shoji Sadao an icosahedron, 'modified but mostly regular', with a few faces cut to avoid breaks in landmasses; he intended the map to be unfolded in different ways; he used his own projection on each face (ours is gnomonic).
+- Claude (NOT ruled): the levers are polyhedron, orientation on the globe (tile content), face splits, per-face projection, and arrangement. A gnomonic great circle is straight inside a tile and bends at each edge it crosses. Orienting the icosahedron with a vertex at each pole of the route's great circle puts the route on the 10-face belt through the edge midpoints, where the unfolded belt is a straight strip and the circle is its center line: a straight red line across the map. One rotation about the circle's axis remains free.
+
+### Kim, 2026-12-11 10:48 (verbatim)
+Yes, we need that dead straight red line as this helps us tell the story. The more we look at this, the more interesting it becomes.
+- Ruling: build the reoriented route map with the dead-straight red line; it helps tell the story.
+
+### Route-fitted icosahedron: the straight red line (2026-12-11 10:57)
+- Figure figures/fuller_route_belt_20261211.png; script R/fuller_route_belt_20261211.R; net data/fuller_route_belt_net_20261211.rds. Animation figures/fuller_route_belt_unfold_20261211.mp4 + .gif (430 frames, 17 s); script R/fuller_route_belt_animation_20261211.R.
+- Method: icosahedron turned so a vertex sits at each pole of the Cape Canaveral-Portland great circle; the circle runs along the 10-face middle band through the midpoints of the slanted edges. Classic net: the band as a strip, the 5+5 cap faces hinged to it. The free spin about the circle's axis (best 30 deg, searched 0-71 by 1) and the single cut across the band were chosen to cut the least land (21,867 km of cut edge on land).
+- Result: the red circle is one straight line across the strip (spread across its own direction 0.003 of an edge length); Paris-Dubai falls in 3 pieces among the northern cap faces.
+- Animation: globe with the circle's pole up (the circle a horizontal line through the center), one spin about that pole, deflate to the icosahedron, unfold into the strip.
+
+### Kim, 2026-12-11 10:59 (verbatim)
+That's perfect! Here's another thought about why this is important. That rocket-line pushes the projection problem to an extreme because it takes us to quite far north and south. Poles are the problem on most projections. Here, Fuller takes a "full-Earth" view to solve this great-circle route problem. Maybe he's saying, "sometimes you can't use a general tool (e.g., standard projection) for an edge-case problem." This is a demonstration.
+- Claude (checked): the Cape Canaveral-Portland great circle reaches 46.8 deg N and S at most; its difficulty is that it is a full closed circle, not that it is polar. A single gnomonic map draws every great circle straight but shows less than a hemisphere; Fuller's icosahedron extends the gnomonic property to the whole Earth in tiles. NOT ruled: 'a general tool vs an edge-case problem' framing, with this as the demonstration.
+
+### Kim, 2026-12-11 11:01 (verbatim)
+Yes, we need to see that rocket line on the other two ("standard") projections.
+
+### Rocket line on three projections (2026-12-11 11:05)
+- Figure figures/rocket_line_three_projections_20261211.png; script R/rocket_line_three_projections_20261211.R. A Mercator (to 80 deg), B Equal Earth, C route-fitted icosahedron; the full Cape Canaveral-Portland great circle with open dots every 2,000 km.
+- Longest gap between dots / shortest: Mercator 1.43, Equal Earth 1.59, Fuller-style 1.05. Mercator draws the circle as a wave, Equal Earth as a sheared curve, the fitted icosahedron as a straight line. Each breaks the circle once (Mercator and Equal Earth at the 180th meridian).
+
+### Kim, 2026-12-11 11:08 (verbatim)
+I agree. This is an excellent anchor. It shows all three of the projections for a single "problem." I need to take a very short break. We can then get back to our task list.
+- Ruling: the three-projection rocket-line figure is the anchor of the projections section. Next after the break: back to the task list (task 4, the outline).
+
+### Kim, 2026-12-11 11:33 (verbatim)
+Rulings: 1. I like the backbone as you've given it with the four map types. 2. Placement of the projections should be after the map types, as drafted. 3. Round two chapters should get their figures next, I believe. This will give us the same visual foundation we have for the other chapters. Do we want to start with the decision tree? (Bias: I like info graphics and this is likely that kind of visual)
+- RULED: round-three outline accepted -- Prologue (The Pacific, twice); Part I What a map does with points: 1 Only a few kinds of maps, 2 Point maps, 3 Tile maps (the missing map), 4 Tiles as containers, 5 Choropleth maps and the denominator, 6 Isopleth maps; Part II The surface under the map: 7 Relief, 8 Maps are meant to deceive (projections; Fuller sequence anchored by the rocket line on three projections); Part III Using and judging maps: 9 Choosing a map (decision tree), 10 The overlay (Kipuka Puaulu), 11 The inverse (continuum). Threads: friction; Kim's stories. Projections after the map types. Part III chapters get their figures next, starting with the decision tree (an infographic).
+
+### Formal intake done; decision tree draft (2026-12-11 11:35)
+- proj_MWT.md created (Mechanism 1); index row added; 'MWT stays at capture' pointer updated.
+- Claude draft (NOT ruled), ch.9 decision tree: start 'You have points (value or category)'; Q1 show only where things are? -> POINT (ch.2); Q2 areas that already matter (counties, zones, tracts, a grid)? -> CHOROPLETH (ch.5), then pick the denominator; Q3 smooth across the gaps (temperature, travel time)? -> ISOPLETH (ch.6), add relief (ch.7); else TILE (ch.3); then count other independently located things inside? -> TILES AS CONTAINERS (ch.4). Footer: world-scale map -> choose the projection for what must stay true (ch.8). Proposed for the final: a thumbnail of a built figure at each leaf; branches for the overlay (ch.10) and the continuum (ch.11).
+
+### Kim, 2026-12-11 11:42 (verbatim)
+Answers: 3. Let's be explicit and make this the guide to just the first two parts. Compromise might be a band at the bottom, like the projections, that says something about "cautions". 1. The questions and order fit my idea of the flow. They are correct. 2. A thumbnail of each type of map does serve as a visual key that helps tie the name of the type (e.g., choropleth) to the appearance. That's important as most people don't know the names of the types. My only concern is the space required to fit everything.
+- RULED: the decision tree is the guide to Parts I and II only; questions and order correct; a thumbnail per map type as a visual key (names to appearance); Part III appears as a 'cautions' band at the bottom, like the projections band. Kim's concern: space.
+
+### Ch.9 decision tree built (2026-12-11 11:44)
+- Figure figures/choosing_a_map_decision_tree_20261211.png (6.4 x 8.9 in, one page); script R/mwt_decision_tree_20261211.R. Questions and order as ruled; leaves with a schematic thumbnail each (the same 16 invented points drawn five ways: point, choropleth over four invented districts, inverse-distance isopleth, Voronoi tiles, tiles counting independent items); bands at the bottom for projections (ch.8) and cautions (Part III: expert map ch.10; gradual change ch.11).
+
+### Kim, 2026-12-11 11:48 (verbatim)
+It works! That's a big step forward. Let's move on to Chapter 10.
+- Ruling: the ch.9 decision tree works (accepted). Next: ch.10, the overlay.
+
+### Ch.10 overlay figure built (2026-12-11 11:52)
+- Figure figures/overlay_kipuka_puaulu_20261211.png; script R/mwt_overlay_kipuka_20261211.R; data from Projects/Voronoi (1974 MDF map, Meta/WRI canopy, 12 releves, releve curve of 2026-09-25). Reproduces the Voronoi project's numbers: same class as the expert on 55% (tiles within canopy classes) vs 45% (plain); expert boundaries within 50 m of a tile edge 70% vs 17%.
+- Panels: A expert map 1974; B tiles within canopy classes; C overlay (orange = different class; expert boundaries in black); D releve curve: canopy classes lead at 6-48 releves (59% vs 47% at 6), the two converge near 96, plain tiles slightly ahead at 192 (79% vs 78%).
+- Claude (NOT ruled): the extra boundary data matters most when releves are few; with many releves the points carry the boundaries themselves.
+
+### Kim, 2026-12-11 11:55 (verbatim)
+Let's try the Mauna Loa gradient. Do you have the data for this?
+- Ruling: ch.11 example = the Mauna Loa elevation gradient (Strip Road, IRP).
+
+### Ch.11 data inventory, Mauna Loa gradient (2026-12-11 11:56)
+- In hand: Kim's IRP weekly rain 1971-75 (S3/figures/irp_1973/irp_weekly_rain_1971_1975.csv; M42, M54, M66 on the Strip Road at about 4,200, 5,250, 6,700 ft, K54 off-transect); WorldClim 2.1 30-arc-sec climate and the whittakerr biome raster for Hawai'i (MWT/data/hawaii_pop); elevation tiles (elevatr); the 1974 expert map only for sheets 12-13 (Kipuka Puaulu, the foot of the road); canopy height only for the Kipuka Puaulu window.
+- GBIF (counted 2026-12-11): 2,606 georeferenced vascular-plant records in a 3 km corridor along the Mauna Loa Road (433 preserved specimens).
+- Not in hand: the IRP vegetation data (species by site/elevation along the transect; Island Ecosystems book, Mueller-Dombois et al. 1981). Asked Kim.
+
+### Kim, 2026-12-11 12:05 (verbatim)
+I have the book data now, as I just bought a second copy that I can scan. But the scanning is not quite ready (disassembling the book takes time) and it isn't convenient for me to do that today. Can we try with the non-IBP data first and if we need better resolution, I can try to get the scans done sometime in the next few days. Mostly, I don't what this to slow down our progress.
+- Ruling: build ch.11 now from non-IBP data (GBIF + climate grids + Kim's IRP rain); Kim has a second copy of the Island Ecosystems book to scan in the next few days if better resolution is needed.
+
+### Ch.11 first try with non-IBP data: a diagnostic, not a figure (2026-12-11 12:12)
+- Data: R/mauna_loa_gradient_data_20261211.R -> data/mauna_loa/mauna_loa_gradient_20261211.rds (road from OpenStreetMap, 15.7 km, 1,193-2,030 m; 2,625 GBIF vascular-plant records, 299 species, within 1.5 km; WorldClim profile; IRP annual rain 1972-74). Draft figure figures/inverse_mauna_loa_gradient_20261211.png (R/mauna_loa_gradient_figure_20261211.R).
+- Findings: GBIF records pile up at the two ends (65% below 1,300 m at Kipuka Puaulu; another cluster at the lookout, 2,000-2,100 m); the middle bands hold 5-37 native records each, so species ranges are dominated by where people collect. Whittaker biomes are one class (temperate seasonal forest) along the whole road, so they do not show a zonation. WorldClim rain is nearly flat and stepped at 1 km; Kim's gauges do not follow it (M42 1,583, M54 1,160, M66 1,416 mm, 1972-74 means). Temperature falls smoothly, 16 to 13 deg C.
+- Claude (NOT ruled): the IRP vegetation data are needed for the species part; meanwhile the temperature profile and the gauges stand. Alternative categories for the 'sharp edge' panel: zones cut from the species data themselves (1-D segmentation) once the IRP tables are in.
+
+### Kim, 2026-12-11 12:38 (verbatim)
+I agree with the need for the scan of the IBP species distributions. I'll get to that soon. What this figure does show is that sometimes you need to do sampling in an organized way when you have a specific question ("Is there a gradient?"). Now I need to take a break for a couple of hours. We can look at the seagrass tiles when I return. I'll be thinking about it.
+- Rulings: Kim will scan the IBP species distributions soon (ch.11 waits for them). Lesson Kim draws from the GBIF diagnostic: a specific question ('Is there a gradient?') needs organized sampling; opportunistic records cluster where people go. Next, after Kim's break: the seagrass tiles (text owed on the along-shore tile approach).
+
+### Kim, 2026-12-11 15:19 (verbatim)
+These two files have data for the IBP plant transects. Are they useable? [two photos: Table 2-5 'Extract of a Final Two-Way Table' (p. 73) and the species-distribution figure with transect zones I-VII and the altitude profile (p. 76, D. Mueller-Dombois and K. W. Bridges)]
+- Claude assessment: both usable. Table 2-5: 14 IBP focal sites, 3-6 releves each, Braun-Blanquet cover (R, +, 1-5) for 19 species in four species groups; legible at the uploaded size; the photo is slightly rotated, so rows must be assigned column by column within the asterisk-bounded blocks. Figure (p. 76): 18 species' abundance profiles along 25 km, IBP sites 1-14 by distance, the authors' transect zones I-VII, and the altitude profile; digitizable approximately. Needed: each site's elevation (from a site table in the book if there is one, else read from the profile).
+
+### Kim, 2026-12-11 15:22 (verbatim)
+Let's digitize this now. I'll get you the site elevation table.
+- Ruling: digitize the p.76 figure and Table 2-5 now; Kim will supply the IBP site elevation table.
+
+### Kim, 2026-12-11 15:25 (verbatim)
+These are the site numbers and elevations. [photo: Table 2-1, Focal IBP Sites on Mauna Loa Transect, p. 58]
+### Ch.11 figure from the IBP transect (2026-12-11 15:28)
+- Digitized the p.76 species-distribution figure: page photo rectified by a homography fitted to the zone lines and frame (vertical lines constant within 0.05 km, row lines within 0.0005; axis ticks land on 4, 8 ... 24 km within 0.04); 17 profiles sampled every 0.1 km; koa's twin peaks read from the outline (they touch the row line above). Sites from the figure's tick marks (km) and Table 2-1 (elevations, locations, vegetation, segments). Files: data/ibp/ (profiles, sites, zones CSVs; the three page photos; digitizing scripts).
+- Table 2-1 ties Kim's gauges to the IBP sites: M42 = site 4 (Kipuka Ki climatic station, 4,200 ft), M54 = site 6 (IBP climatic station, 5,250 ft), M66 = site 9 (end of Strip Road, 6,700 ft).
+- Figure figures/inverse_ibp_transect_20261211.png (R/ibp_transect_figure_20261211.R): A the 17 profiles uphill from site 1 to site 14 with the authors' zones I-VII; B share of each species' drawn abundance outside its main zone (13 of 17 cross zone edges; median 27%; ohia 65%, pukiawe 48%, ohelo 46%, aalii 43%); C sampling contrast: 14 IBP sites spread 1,195-3,050 m vs 2,625 GBIF records clustered at the road's ends.
+- Caveat (Claude): Sapindus, Myoporum and Cibotium are drawn ending exactly at zone edges, so the zone lines may have been placed at their limits. Table 2-5 (exact cover values, 19 species) not yet transcribed.
+
+### Kim, 2026-12-11 15:37 (verbatim)
+Checks: Possible bias - It is likely the zones were drawn at these species limits. These were pretty obvious distributions. Hawaiian names - They are OK, but we should note that some of the names are out of date (e.g., Raillardia). Citation - The year and chapter are correct (1981 and Chapter 2). Table 2-5; I'm curious if there would be a change. If it isn't too hard, this would be a cross check for some of the species. We tend to do cross checks when we have the data.
+- Rulings: zones were likely drawn at the limits of species with obvious distributions (note in the figure); Hawaiian names OK, but note that some scientific names are out of date (e.g., Raillardia); citation confirmed: Island Ecosystems (1981), Chapter 2; transcribe Table 2-5 as a cross-check for the shared species.
+
+### Table 2-5 transcribed; cross-check with the p.76 figure (2026-12-11 15:41)
+- Transcribed species groups 1, 3 and 4 (15 species x 48 releves; group 2 ferns not transcribed): photo leveled, columns fixed from the releve-number header, each mark assigned to its column by position (residual within 4 px of a 28-px column spacing), marks read by eye. Files data/ibp/ibp_table2-5_groups1-3-4_20261211.csv (wide, releve numbers in the column names) and _long (with cover midpoints R 0.1, + 0.5, 1 2.5, 2 15, 3 37.5, 4 62.5, 5 87.5%).
+- Cross-check, 7 species in both (data/ibp/ibp_crosscheck_20261211.csv; figure figures/ibp_crosscheck_table_vs_figure_20261211.png): rank correlation of site mean cover with digitized profile height: pukiawe 1.00, Panicum 0.99, koa 0.97, kukaenene 0.95, Deschampsia 0.91, aalii 0.84, Raillardia 0.78. Every table occurrence missing from the profiles sits where the figure draws a bare baseline, except Raillardia R at site 2; two figure-only values at site 9 are small edges at the zone II/III line. Conclusion: the figure is a faithful drawing of the table.
+- Transect figure caption updated: names as printed in 1981, several now out of date (Raillardia = Dubautia); zones likely drawn at the limits of species with obvious distributions.
+
+### Kim, 2026-12-11 15:55 (verbatim)
+That was a good exercise. Thanks. I feel better about the analysis as a result. Here are my thoughts on the seagrasses. When we map plant species locations (e.g., a specimen collection), we can assign the location quite precisely with a GPS because the plant being collected generally has a distinct main element (e.g., trunk or main stem). The sediment-growing seagrasses, like Zostera, have a dense network of rhizomes and the blades of the intertwined network can cover vast areas. What is a "location" in such a situation? Instead, we tend to talk about the area covered. Often, the area mostly corresponds to a coastal feature (e.g., village, bay, stretch of coastline) that is named. It is generally a close-enough match that the feature name can serve as the location along the coast. The offshore distance is limited by the ocean depth. Fitting geographic coordinates should not yield a precise location but a band that extends to the natural limits of the named feature. That's a tile. The rocky shore species (e.g., phyllospadix) are much the same. They are in a band, attached to the rocks, with a thickness controlled by the tides. The coastal extent is like the other species so, for them too, tiles that extend to the limits of the named features seems to work. Small-scale distributions can sit inside larger named features using the same logic.
+- Kim's argument for the seagrass tiles (his ruling on the approach): a clonal meadow has no point location, only an area; the named coastal feature (village, bay, stretch of coast) is a close-enough match and serves as the location along the shore; offshore extent is limited by depth (Zostera) or by the tidal band (Phyllospadix); so a record is a tile -- a band along the shore to the named feature's natural limits; small distributions nest inside larger named features by the same logic. Kim also: the Table 2-5 cross-check made him more confident in the analysis.
+- Claude (NOT ruled): the 12-08 along-shore tiles divide the shore halfway between places (a 1-D Voronoi); Kim's rule bounds each tile by the feature's own limits instead, so tiles can leave gaps or nest. Possible figure: one record drawn four ways -- point, uncertainty circle, halfway tile, feature-bounded band (depth or tidal limit), with a nested small feature.
+
+### Kim, 2026-12-11 16:01 (verbatim)
+Let's work on the figure. Your interpretation is correct. We need that "halfway" extent when we are unsure of the exact limits. Scale is, perhaps, a more critical issue for the meadow-forming plants. The "linear" tiles, with a uniform with and halfway tile limits, work as we examine the coast of a state or region. The details view of a small area will likely do things like establishing the off-shore and in-shore tile boundaries by water depth.
+- Rulings: build the explanatory figure first. Halfway limits are right when the exact limits are unknown. Scale decides: linear tiles of uniform width with halfway limits for a state or region; at detail scale, in-shore and offshore tile boundaries set by water depth.
+
+### Result, 2026-12-11: seagrass tile schematic
+- `R/seagrass_tile_schematic_20261211.R` -> `figures/seagrass_tile_schematic_20261211.png`. Invented coast; four panels: A point + 2 km circle; B region scale, 1 km linear tiles split halfway between Village, Bay, Point, Harbor; C detail scale, Zostera meadow from shore to 6 m inside the bay's limits (9.0 km2), cove tile nested (0.35 km2); D Phyllospadix ~30 m tidal band within the Point's limits.
+- Depth is schematic (distance offshore x slope, 4 m/km on the bay shelf, 40 off the point). NOT ruled: whether the figure goes in the text as drawn.
+
+### Kim, 2026-12-11 16:10 (verbatim)
+That works, but let me add something (as you are dredging up old memories). The offshore distribution varies with species. What we did to show this dimension, especially in tropical areas with more species, is to have a generalized profile diagram. On it, the shallower waters would have Halophila, deeper would be Syringodium, then Halodule. Some overlap, of course but that would be shown by the relative density in the diagram. Seagrass beds are patchy, but this on-shore-off-shore diagram generally holds for an area. This, in a way, is like the elevation transect we were just doing, but for ocean depth instead of elevation. With seagrasses, we tend to know the depth relationships while for the terrestrial plants we were trying to determine their elevation distributions.
+- Rulings: the four-panel schematic works. Add a generalized onshore-offshore profile diagram: species zoned by depth, overlap shown by relative density; beds patchy but the profile holds for an area. Parallel to the IBP elevation transect, inverted: for seagrasses the depth relations are known; for the Mauna Loa plants the elevation distributions were what we sought.
+
+### Kim, 2026-12-11 16:13 (verbatim)
+You're right about all of this. Halophila is particularly interesting by being both shallow and deep water. So, there isn't a universal diagram. It does depend on the region and the species. That's why it is an interesting (and likely necessary) addition to the tile diagrams.
+- Rulings: no universal depth profile; the order depends on region and species (Halophila both shallow and deep). The profile is a necessary companion to the tile diagrams. Claude checked: Florida/Caribbean order Halodule, Thalassia, Syringodium, deep Halophila (Florida Museum); Queensland lists Halophila ovalis in shallow meadows and Halophila spp. as deep-water species.
+
+### Result, 2026-12-11: seagrass depth profiles
+- `R/seagrass_depth_profiles_20261211.R` -> `figures/seagrass_depth_profiles_20261211.png`. Two generalized onshore-offshore profiles, depth on a compressed (pseudo-log) axis, band thickness = relative density. A Florida/Caribbean: Halodule wrightii, Thalassia, Syringodium filiforme, deep Halophila (decipiens, engelmannii). B Queensland: Halodule uninervis, Halophila ovalis (bimodal, shallow and deep to ~35 m), Syringodium isoetifolium, deep Halophila (spinulosa, decipiens, tricostata, to 61 m).
+- Sources for order: Florida Museum South Florida zonation page; Queensland WetlandInfo; Coles et al. 2009 MEPS 392:57-68 (DOI not yet verified). Curve shapes illustrative. NOT ruled.
+
+### Kim, 2026-12-11 16:15 (verbatim)
+@"/mnt/user-data/uploads/d63911f8-1986_bridges_mcmillan_yap.pdf" Here is where I did some depth studies on seagrasses.
+- Attached: Bridges & McMillan 1986 (Yap), Kim's own seagrass depth studies.
+- Claude read it: Bridges & McMillan 1986, Aquatic Botany 24:403-407 (DOI not yet verified). Yap reef flats, 7 transects, points every 5 m, species within 1 m. Fig. 2: frequency by water depth (+0.4 to -0.8 m) for T. hemprichii, E. acoroides, C. rotundata, other (H. ovalis at diverse depths; C. serrulata and S. isoetifolium only below 0.2 m). Fig. 4: kite diagram of frequency along a 250 m transect, Tomil-Gagil. Zonation within 1 m of depth, set by low-tide heat (>40 C) and low salinity (2 per mil), not light. Data evaluated with TELL-A-GRAF.
+
+### Kim, 2026-12-11 16:18 (verbatim)
+Yes, let's add it. This was one of my most satisfying publications. It linked Cal McMillan's lab work to our field studies on the distributions.
+- Rulings: add the Yap panel (measured) to the depth-profile figure. Kim: the paper linked McMillan's lab tolerances to the field distributions.
+
+### Result, 2026-12-11: Yap panel added
+- `figures/seagrass_depth_profiles_20261211.png` now has panel C, Yap reef flats measured, kites from Bridges & McMillan 1986 Fig. 2, digitized to `data/seagrass/yap_bridges_mcmillan_1986_fig2_20261211.csv` (stack boundaries read by row scan; bar totals 26.1, 85.0, 143.9, 117.9, 20.4, 13.4, 3.5). Each kite scaled to its own peak (27, 75, 49, 16 points), as in A and B. Contrast: A and B light-limited over tens of meters; C tide-limited within a meter.
+- Citation checked by catalog record: Aquatic Botany 24(4):403-407; DOI not found yet. US spelling fixed (meters) in both seagrass scripts. NOT ruled.
+
+### Kim, 2026-12-11 16:25 (verbatim)
+For the water depth, we knew the predicted depth from a model based on the tide data. Depth corrections were made so that all the transects had a common tidal reference point even though the transects were made at different times.
+- Rulings: Yap depth classes are depths corrected by a tide-prediction model to one common tidal reference across all 7 transects, sampled at different times. Axis label to say so.
+- Result: Yap axis relabeled accordingly; figure re-rendered.
+
+### Kim, 2026-12-11 16:31 (verbatim)
+Yes, we should add that point. We were very careful about this. I actually chose this location (Yap) by examining the tides as they changed through the year. I was looking for the most likely place to find very hot, naturally occurring, seawater. 39 C was really warm. While looking back at the publication, I note that in Fig 4, the locations of the sample sites are implied by the nodal points along the abundance curve. I wonder if our "Each seagrass ..." figure shouldn't have something similar to indicate that you actually get samples in transects, not continuous measurements. It is a small point and one that I'd be willing to discuss.
+- Rulings: add the common-tidal-reference point to the text. Yap was chosen by examining the annual tide pattern for the likeliest place to find naturally very hot seawater. Open for discussion: mark sample nodes on the profile figure (as Fig. 4's nodal points imply sample sites), to show transect samples are discrete.
+- Result: panel C now shows a dot at each sampled depth class (open = sampled, none found); kites end at the sampled range with straight lines between nodes. A and B left smooth (generalized). NOT ruled.
+
+### Kim, 2026-12-11 16:34 (verbatim)
+Yes, sampling for a question. That's really an important point. Thanks for emphasizing it. The figure is much improved by adding the dots. Thanks.
+- Rulings: sample dots on panel C accepted. "Sampling for a question" is an important through-line (Mauna Loa gradient, Yap site choice and tidal reference).
+
+### Kim, 2026-12-11 16:36 (verbatim)
+I'm pretty sure this is the Bridges and McMillan DOI: https://doi.org/10.1016/0304-3770(86)90106-3
+- Verified via Crossref: 10.1016/0304-3770(86)90106-3 = Bridges & McMillan 1986, Aquatic Botany 24(4):403-407. Also 10.3354/meps08197 = Coles, McKenzie, De'ath, Roelofs, Lee Long 2009, MEPS 392 (deepwater seagrass, GBR lagoon).
+
+### Kim, 2026-12-11 16:38 (verbatim)
+Before any more writing on seagrasses, are there other sections needing figures?
+- Claude's figure audit (from proj_MWT.md and the figures folder): Part III now has figures (ch.9 decision tree, ch.10 Kipuka Puaulu overlay, ch.11 IBP transect + cross-check; Mauna Loa GBIF diagnostic only). Still missing: ch.1 four-type grid; Prologue Pacific schematic tile map. Seagrass now has five figures (west-coast shore tiles, habitat-text profiles, Z. marina drift, tile schematic, depth profiles): placement to decide. NOT ruled.
+
+### Kim, 2026-12-11 16:40 (verbatim)
+Yes, let's start on the grid. I'm still thinking about the Prologue.
+- Rulings: build the ch.1 four-type grid now. Prologue content not yet ruled (Kim still thinking).
+
+### Result, 2026-12-11: ch.1 four-type grid
+- `R/mwt_four_types_grid_20261211.R` -> `figures/four_kinds_of_maps_grid_20261211.png`. Same 16 invented points and districts as the ch.9 decision tree, drawn four ways: 1 point (kept), 2 tile (extended, Voronoi), 3 choropleth (poured into districts drawn first; district means), 4 isopleth (spread to a surface; loess, no bull's-eyes). Under each map a three-line strip: fills the gaps with / boundaries come from / a place shows. NOT ruled. Note: the decision-tree isopleth thumbnail uses inverse distance (bull's-eyes); could switch to the loess surface for a matching key.
+
+### Kim, 2026-12-11 16:47 (verbatim)
+This is an excellent reference diagram. The annotation is just right. This shows, very clearly, why we have four distinct categories. The "tree's isopleth" should be redrawn to match. Small thing, but we like to be consistent.
+- Rulings: ch.1 four-type grid accepted as the reference diagram, annotation as drawn. Redraw the decision tree's isopleth thumbnail with the same loess surface, for consistency.
+- Result: decision tree re-rendered; its isopleth thumbnail now uses the loess surface and breaks of the ch.1 grid.
+- Result: tree's choropleth thumbnail now uses the grid's color limits too, so both key figures shade the same values alike.
+
+### Kim, 2026-12-11 16:50 (verbatim)
+We're at a good place to pause. I need to likely end for the day here (family obligations). The additions today are excellent. Let's close the PKM.
+- Session close.
+
 ## Next
 
 Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.

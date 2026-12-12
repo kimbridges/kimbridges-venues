@@ -1,5 +1,5 @@
 # PKM Health Report
-_Generated 2026-12-09 20:39 by pkm_health.R. Regenerate; do not edit._
+_Generated 2026-12-11 16:52 by pkm_health.R. Regenerate; do not edit._
 
 ## Summary
 
@@ -9,11 +9,11 @@ _Generated 2026-12-09 20:39 by pkm_health.R. Regenerate; do not edit._
 - **Broken _Log: pointers:** 0  |  **orphaned log files:** 0
 - **Projects drifting from their code:** 0
 - **Files over size budget:** 2
-- **Active Focus block:** 2.9 KB (budget 6)
+- **Active Focus block:** 2.8 KB (budget 6)
 - **Venues without a source repo:** 5 of 5
 - **Repo/clone mismatches:** 0
 - **Legacy pages awaiting account deletion:** 58
-- **Build scratch in C:/temp:** 6 folder(s), 366 MB
+- **Build scratch in C:/temp:** 9 folder(s), 567 MB
 
 ## Reconciliation failures
 
@@ -32,13 +32,13 @@ None.
 | file | class | kb | budget_kb | over | splittable |
 |---|---|---|---|---|---|
 | ideas_three_documents.md | REFERENCE | 296.3 | 200 | 96.3 | FALSE |
-| project_index.md | HOT |  32.0 |  30 |  2.0 | FALSE |
+| project_index.md | HOT |  32.4 |  30 |  2.4 | FALSE |
 
 ## Active Focus size
 
 | line | kb | budget_kb | over |
 |---|---|---|---|
-| 8 | 2.9 | 6 | -3.1 |
+| 8 | 2.8 | 6 | -3.2 |
 
 ## Venues without a source repo
 
@@ -58,12 +58,15 @@ None.
 
 | folder | age_days | MB | past_threshold |
 |---|---|---|---|
-| cherry_20261125 | 0.0 | 196 | FALSE |
-| phzm | 0.4 |  72 | FALSE |
-| fuller_frames | 0.0 |  46 | FALSE |
-| lichens_20261205 | 3.5 |  41 | FALSE |
-| worldclim_cache | 0.1 |   8 | FALSE |
-| morph_frames | 0.1 |   3 | FALSE |
+| cherry_20261125 | 0.0 | 256 | FALSE |
+| fuller_rearrange_frames | 0.3 |  96 | FALSE |
+| phzm | 2.2 |  72 | FALSE |
+| fuller_frames | 1.9 |  46 | FALSE |
+| fuller_belt_frames | 0.2 |  45 | FALSE |
+| lichens_20261205 | 5.3 |  41 | FALSE |
+| worldclim_cache | 2.0 |   8 | FALSE |
+| morph_frames | 2.0 |   3 | FALSE |
+| mwt_tree | 0.2 |   0 | FALSE |
 
 ## Legacy pages by platform
 
@@ -79,4 +82,4 @@ None.
 None.
 
 ---
-_Ran in 88.9 s._
+_Ran in 102.4 s._

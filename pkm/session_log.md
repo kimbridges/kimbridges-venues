@@ -11,6 +11,24 @@ Mechanism 4.
 
 ---
 
+## 2026-12-11 -- MWT: Fuller rearrangements + straight route line; rocket line on three projections; round-three outline and formal intake; Part III figures (decision tree, Kipuka Puaulu overlay, IBP transect digitized + cross-check); seagrass tile schematic and depth profiles (Yap measured); ch.1 four-type grid
+
+**Date / duration:** 2026-12-11 (Friday), to about 16:50 HST, with breaks.
+
+**Active focus:** MWT throughout. Lichens wait on Cliff Smith.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`; all files under `MWT\`):**
+- **Fuller, from one cut to many (Kim's ruling):** three nets (ocean, route-first, continent) and the rearrangement animation; tile content can be chosen too, so a route-fitted icosahedron gives a dead-straight great-circle line (`figures\fuller_route_belt_20261211.png` + unfold animation).
+- **Rocket line on three projections** (Mercator, Equal Earth, Fuller): ruled the anchor of the projections chapter. `figures\rocket_line_three_projections_20261211.png`.
+- **Outline ruled and formal intake:** Prologue + 11 chapters in three parts; `proj_MWT.md` created, index row added.
+- **Part III figures:** ch.9 decision tree (accepted); ch.10 Kipuka Puaulu overlay; ch.11 IBP Mauna Loa transect digitized from Kim's scans (Table 2-1, Table 2-5, species figure) with a table-vs-figure cross-check (rank correlations 0.78-1.00). The GBIF-only gradient stays diagnostic; Kim's lesson: a specific question needs organized sampling.
+- **Seagrass:** tile schematic, four panels from point record to depth- and tide-bounded tiles (`figures\seagrass_tile_schematic_20261211.png`); depth profiles, Florida/Caribbean and Queensland generalized plus Yap measured from Bridges & McMillan 1986 Fig. 2, with sample nodes (`figures\seagrass_depth_profiles_20261211.png`). DOIs verified (Bridges & McMillan 1986; Coles et al. 2009).
+- **Ch.1 four-type grid:** accepted as the reference diagram (`figures\four_kinds_of_maps_grid_20261211.png`); the decision tree's thumbnails redrawn to match.
+
+**Open / next:** seagrass section text; placement of the five seagrass figures (ch.3 vs ch.4); Prologue content (Kim thinking); denominator text. NOT ruled: Phu Tai mean 193 vs 162.8; data layers on hill shading.
+
+---
+
 ## 2026-12-09 -- MWT: seagrass habitat profiles + Z. marina drift; choropleths (gardens per state, gardens by hardiness zone); tsunami isochrones; hill shading (HVNP, Big Island, Zimmerman perspective); Phu Tai knowledge maps; projections (morph, Pacific split); Fuller map + fold-to-globe animation; Hawaii population four ways + Whittaker reference
 
 **Date / duration:** 2026-12-09 (Wednesday), to about 20:40 HST, with breaks (Kim's dinner break 16:56; Claude worked unattended on the task list).

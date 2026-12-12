@@ -1,0 +1,99 @@
+code,species,site,km,elev_m,fig_h,fig_line,table_cover,table_freq
+COP ERN,Coprosma ernodeoides,1,24.56,1195,0.0,0,0.0,0.0
+COP ERN,Coprosma ernodeoides,2,22.96,1220,0.194,1,12.5,0.33
+COP ERN,Coprosma ernodeoides,3,20.92,1220,0.045,1,1.17,1.0
+COP ERN,Coprosma ernodeoides,4,17.34,1280,0.0,0,0.0,0.0
+COP ERN,Coprosma ernodeoides,5,13.74,1500,0.0,0,0.0,0.0
+COP ERN,Coprosma ernodeoides,6,12.35,1600,0.0,0,0.0,0.0
+COP ERN,Coprosma ernodeoides,7,10.96,1720,0.0,1,0.0,0.0
+COP ERN,Coprosma ernodeoides,8,8.99,1890,0.0,1,0.0,0.0
+COP ERN,Coprosma ernodeoides,9,8.6,2040,0.237,1,5.0,0.33
+COP ERN,Coprosma ernodeoides,10,8.0,2130,0.356,1,10.83,1.0
+COP ERN,Coprosma ernodeoides,11,6.95,2290,0.356,1,10.83,1.0
+COP ERN,Coprosma ernodeoides,12,5.68,2440,0.354,1,10.17,1.0
+COP ERN,Coprosma ernodeoides,13,2.72,2745,0.0,0,0.0,0.0
+COP ERN,Coprosma ernodeoides,14,0.32,3050,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,1,24.56,1195,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,2,22.96,1220,0.0,0,0.03,0.33
+RAI CIL,Raillardia ciliolata,3,20.92,1220,0.076,1,0.83,0.33
+RAI CIL,Raillardia ciliolata,4,17.34,1280,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,5,13.74,1500,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,6,12.35,1600,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,7,10.96,1720,0.0,1,0.0,0.0
+RAI CIL,Raillardia ciliolata,8,8.99,1890,0.0,1,0.0,0.0
+RAI CIL,Raillardia ciliolata,9,8.6,2040,0.032,1,0.0,0.0
+RAI CIL,Raillardia ciliolata,10,8.0,2130,0.086,1,1.17,1.0
+RAI CIL,Raillardia ciliolata,11,6.95,2290,0.065,1,5.17,0.67
+RAI CIL,Raillardia ciliolata,12,5.68,2440,0.032,1,1.7,1.0
+RAI CIL,Raillardia ciliolata,13,2.72,2745,0.0,0,0.0,0.0
+RAI CIL,Raillardia ciliolata,14,0.32,3050,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,1,24.56,1195,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,2,22.96,1220,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,3,20.92,1220,0.084,1,5.0,0.33
+ACA KOA,Acacia koa v. hawaiiensis,4,17.34,1280,0.19,1,10.0,0.67
+ACA KOA,Acacia koa v. hawaiiensis,5,13.74,1500,0.882,1,62.5,1.0
+ACA KOA,Acacia koa v. hawaiiensis,6,12.35,1600,0.533,1,37.5,1.0
+ACA KOA,Acacia koa v. hawaiiensis,7,10.96,1720,0.927,1,54.17,1.0
+ACA KOA,Acacia koa v. hawaiiensis,8,8.99,1890,0.463,1,62.5,1.0
+ACA KOA,Acacia koa v. hawaiiensis,9,8.6,2040,0.189,1,17.5,0.67
+ACA KOA,Acacia koa v. hawaiiensis,10,8.0,2130,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,11,6.95,2290,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,12,5.68,2440,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,13,2.72,2745,0.0,0,0.0,0.0
+ACA KOA,Acacia koa v. hawaiiensis,14,0.32,3050,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,1,24.56,1195,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,2,22.96,1220,0.069,1,5.0,0.33
+STY TAM,Styphelia tameiameiae,3,20.92,1220,0.486,1,37.5,1.0
+STY TAM,Styphelia tameiameiae,4,17.34,1280,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,5,13.74,1500,0.076,1,5.0,0.33
+STY TAM,Styphelia tameiameiae,6,12.35,1600,0.151,1,13.33,0.67
+STY TAM,Styphelia tameiameiae,7,10.96,1720,0.187,1,15.0,1.0
+STY TAM,Styphelia tameiameiae,8,8.99,1890,0.248,1,18.33,1.0
+STY TAM,Styphelia tameiameiae,9,8.6,2040,0.205,1,17.5,0.67
+STY TAM,Styphelia tameiameiae,10,8.0,2130,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,11,6.95,2290,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,12,5.68,2440,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,13,2.72,2745,0.0,0,0.0,0.0
+STY TAM,Styphelia tameiameiae,14,0.32,3050,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,1,24.56,1195,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,2,22.96,1220,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,3,20.92,1220,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,4,17.34,1280,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,5,13.74,1500,0.065,1,2.5,1.0
+PAN TEN,Panicum tenuifolium,6,12.35,1600,0.119,1,6.67,1.0
+PAN TEN,Panicum tenuifolium,7,10.96,1720,0.13,1,10.83,1.0
+PAN TEN,Panicum tenuifolium,8,8.99,1890,0.14,1,10.83,1.0
+PAN TEN,Panicum tenuifolium,9,8.6,2040,0.108,1,10.0,0.67
+PAN TEN,Panicum tenuifolium,10,8.0,2130,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,11,6.95,2290,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,12,5.68,2440,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,13,2.72,2745,0.0,0,0.0,0.0
+PAN TEN,Panicum tenuifolium,14,0.32,3050,0.0,0,0.0,0.0
+DES AUS,Deschampsia australis,1,24.56,1195,0.0,0,0.0,0.0
+DES AUS,Deschampsia australis,2,22.96,1220,0.047,1,0.83,0.33
+DES AUS,Deschampsia australis,3,20.92,1220,0.097,1,5.17,0.67
+DES AUS,Deschampsia australis,4,17.34,1280,0.0,0,0.0,0.0
+DES AUS,Deschampsia australis,5,13.74,1500,0.099,1,6.67,1.0
+DES AUS,Deschampsia australis,6,12.35,1600,0.254,1,14.17,1.0
+DES AUS,Deschampsia australis,7,10.96,1720,0.345,1,22.5,1.0
+DES AUS,Deschampsia australis,8,8.99,1890,0.44,1,30.83,1.0
+DES AUS,Deschampsia australis,9,8.6,2040,0.227,1,15.0,1.0
+DES AUS,Deschampsia australis,10,8.0,2130,0.032,1,2.5,1.0
+DES AUS,Deschampsia australis,11,6.95,2290,0.0,1,2.5,1.0
+DES AUS,Deschampsia australis,12,5.68,2440,0.0,1,2.5,1.0
+DES AUS,Deschampsia australis,13,2.72,2745,0.0,0,0.0,0.0
+DES AUS,Deschampsia australis,14,0.32,3050,0.0,0,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,1,24.56,1195,0.0,0,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,2,22.96,1220,0.0,1,0.17,0.33
+DOD SAN,Dodonaea sandwicensis,3,20.92,1220,0.14,1,10.83,1.0
+DOD SAN,Dodonaea sandwicensis,4,17.34,1280,0.0,0,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,5,13.74,1500,0.0,1,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,6,12.35,1600,0.086,1,5.17,0.67
+DOD SAN,Dodonaea sandwicensis,7,10.96,1720,0.0,1,1.03,1.0
+DOD SAN,Dodonaea sandwicensis,8,8.99,1890,0.0,1,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,9,8.6,2040,0.043,1,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,10,8.0,2130,0.205,1,15.0,1.0
+DOD SAN,Dodonaea sandwicensis,11,6.95,2290,0.146,1,10.0,0.67
+DOD SAN,Dodonaea sandwicensis,12,5.68,2440,0.095,1,6.67,1.0
+DOD SAN,Dodonaea sandwicensis,13,2.72,2745,0.0,0,0.0,0.0
+DOD SAN,Dodonaea sandwicensis,14,0.32,3050,0.0,0,0.0,0.0
