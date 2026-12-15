@@ -1,5 +1,8 @@
 # Focus History and Change Log
 
+<!-- superseded 2026-12-14 (MWT formal intake 2026-12-11, proj_MWT.md; drafting began 2026-12-14) -->
+**Active Focus (2026-12-08 15:17): MWT -- *Maps with Tiles* (capture; `ideas_MWT.md`, folder `Projects\MWT`). Kim: 'Let's go back to MWT. We can do the lichens with tiles example now.' First: rerun the lichen tiles and eras on the refined georeferencing of 12-08 (`Hawaii_lichens\data\georef_all_records_20261208.csv`: duplicate rule, bog anchors, Kipuka Ki LSU point). Lichens georeferencing paused: the 76-place review Sheet and the 'situation radius' idea wait for Kim's talk with Cliff (`ideas_lichens.md`). The superseded blocks are in `logs/focus_history.md`.**
+
 <!-- superseded 2026-11-26 (S3 formal intake: proj_S3.md created) -->
 **Active Focus (2026-11-18): S3 -- *Spells, Stretches and Snaps*, at CAPTURE (round three). Opened by Kim with new S3 ideas after he paused Kaka'ako Buildings. Ideas go to `ideas_three_documents.md`; no proj file yet (formal intake when the shape holds). The superseded Kaka'ako block is in `logs/focus_history.md`.**
 

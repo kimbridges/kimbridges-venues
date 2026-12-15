@@ -980,6 +980,126 @@ This is an excellent reference diagram. The annotation is just right. This shows
 We're at a good place to pause. I need to likely end for the day here (family obligations). The additions today are excellent. Let's close the PKM.
 - Session close.
 
+### Kim, 2026-12-14 11:12 (verbatim)
+I think it's best to work on the seagrasses. My responsibility in the Seagrass Ecosystem Study, the NSF funded project to vitalize research on this neglected group of marine flowering plants, was to look at the distributions. I worked with Cal McMillan who, in his lab at the University of Texas at Austin, had been working on seagrass tolerances. He subjected living seagrass samples to temperature and salinity stresses. I had been looking at tide regimes, specifically to see the length of exposure of the shallow-water plants. My prediction, based generally on geography more than tides, was that locations near the equator with mid-day low tides and near the longest days of the year, would be a time and place to check for high temperature water and the species distribution profile. The goal was to incorporate Cal's lab measurements as predictions with a field test. I chose the island of Yap, in the Federated States of Micronesia (FSM), as the test site. We'd go there mid-June as this generally satisfied the needed field conditions. I was slightly biased, as I had met someone from Yap when we were students together in a marine biology course. He had gone on to be a politician and was, at the time of our field trip, the Vice President of FSM. I had told him during those school years that I'd come visit him someday. This was that time. Lots of things came together in a remote place in the Pacific.
+- Rulings: work on the seagrasses now. Story for the text: Kim's role in the NSF Seagrass Ecosystem Study was distributions; McMillan's lab tolerances (temperature, salinity) became predictions for a field test; Yap chosen for near-equator mid-day low tides near the longest days, visited mid-June; a promise to a classmate, later Vice President of FSM.
+
+### Kim, 2026-12-14 11:15 (verbatim)
+I'll add, based on looking at the tide pattern in the paper we wrote, that it is only this summer period that has the low tides in the daytime. From October to March, the low tides are at night. So tides were important. The chart of low tides (hour vs month) was an important visual that I developed at the time (thanks to being able to calculate the hourly tide levels, something that was a trick in itself at the time for me).
+- Rulings: on Yap only the summer has daytime low tides; October to March the low tides are at night. Kim's low-tide chart (hour vs month) from the paper was an important visual, built from hourly tide levels he calculated (a trick at the time).
+
+### Kim, 2026-12-14 11:20 (verbatim)
+Your proposal ties it all together. I like the suggested placement of the figures. Let's go with that. For the tide chart, let's recompute it from the measured data. This fits our theme of obtaining large amounts of data. That's closer to what we're emphasizing in this document. Making comments about data limitations is also important.
+- Rulings: seagrass figure placement adopted -- ch.3: tile schematic, west-coast shore tiles, depth profiles (Yap story here, pointer to ch.11); ch.4: habitat-text profiles, Z. marina drift. Tide chart: recompute Kim's 1986 Fig. 1 (low tides, hour vs month) from the measured Yap gauge record (UHSLC station 8), with comments on data limitations.
+
+### Result, 2026-12-14: Yap low tides recomputed from the gauge
+- `R/yap_low_tides_1981_20261214.R` -> `figures/yap_low_tides_1981_20261214.png`; data `data/seagrass/uhslc_h008b_hourly_rqds_downloaded_20261214.csv` (UHSLC station 008, Yap B, research-quality hourly, 1969-2024) and `data/seagrass/yap_hourly_1981_20261214.csv` (local year 1981, 8,760 hours, none missing).
+- Datum: threshold set to give the paper's 309 h/yr = MLLW - 0.12 m (MLLW as mean daily lowest level, 752 mm station datum); MLLW + 0.2 m would give 1,313 h, so the paper's datum sat lower than MLLW. Pattern: lowest water in daylight Mar-Jul (78 h), at night Nov-Apr (232 h). Paper: midday lows below 0.2 m only Apr-Sep. Possible causes noted in caption: weather and seasonal sea level in measured data; datum.
+- Check against the paper: the lowest daylight water of the field week fell on 29 June (10-11 h) and 30 June (11-13 h, -0.15 m re MLLW at noon); the paper recorded mid-day low-tide temperatures on 28 and 30 June. NOT ruled.
+
+### Kim, 2026-12-14 11:28 (verbatim)
+I accept the figure. It shows a lot more than I did in the publication. It also shows that you need some flexibility, as our visit should have been a week later. In a way, it is the same thing as missing the cherry blossoms in Japan. Reality can be slightly different than a generalized model. Field testing keeps you honest. Here, the visualizations are a big component of the story and I'm glad to see this added to the set.
+- Rulings: Yap low-tide figure accepted (ch.3, with the depth profiles). Lesson for the text: the visit should have been a week later; like missing the cherry blossoms in Japan, reality departs slightly from a generalized model; field testing keeps you honest; the visualizations are a big part of the story.
+
+### Result, 2026-12-14: ch.3 seagrass section drafted
+- New tab "Seagrass tiles (ch. 3)" in the MWT Claude Doc (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#e4316984-4163): A meadow has no point (tile schematic); Scale decides how a tile is bounded (west-coast shore tiles); The offshore edge (depth profiles, Coles 2009 verified: survey deeper than 15 m, all Halophila, to 61 m); Yap, 1981 (Kim's story in first person, low-tide figure, field results from the paper); Data, limitations and sources. Four figures embedded. Draft, NOT ruled.
+
+### Kim, 2026-12-14 11:32 (verbatim)
+The seagrass stories have a good flow. I like the way this has evolved. What's next?
+- Rulings: ch.3 seagrass draft accepted as it flows.
+
+### Kim, 2026-12-14 11:45 (verbatim)
+Here's a short statement about point 1. Walk along a California beach and you may see a green strand among the drying brown algae. Green is unexpected, especially as this looks more like a leaf from a land plant than something growing in the ocean. Seagrasses are flowering plants and they look very similar to their terrestrial counterparts. Rhizomes anchoring the plants in the soft substrate. Flower, underwater, too. Mapping the distribution is a challenge. Recording the area covered by the plants while swimming is a challenge that involves cold water, waves and limited visibility. So many of the locations come from that beach debris, based on the assumption that it was wave action that brought the broken bits on shore, not along the coast. A small assumption, yet one that runs counter to the general practice of vouchered plant collecting. Perhaps that's why our distributional records are so sparce. Now, combine this with the problem of plotting the plant locations. We don't know the actual limits of the seagrass meadow as it stretches along the coast. So we need to aggregate our data to a location. Fortunately, coastal segments are named for communities, favorite beaches, surfing locations and a lot of other things. These are the reference points that are handy, generally at a useful scale, to anchor our species' distributions.
+- Rulings: text for the ch.4 seagrass passage -- beach drift as the common source of records, assuming waves bring pieces onshore rather than along the coast (counter to vouchered collecting; may explain sparse records); meadow limits unknown, so aggregate to named coastal segments (communities, beaches, surf spots) as reference points at a useful scale.
+
+### Result, 2026-12-14: ch.4 seagrass passage drafted
+- Main tab of the MWT Claude Doc, new section "Example 3: Seagrass on the beach" before "What the tiles...": Kim's 11:45 statement (light edits: "Rhizomes anchor...", "they flower underwater, too", "sparse"), the St. Croix drift photo with caption, then the tile reading (lichens: elevation sharpens location; seagrass: pooled locations sharpen habitat; 14% of records carry a habitat note; 1.7 vs 4.4 facets; split-half r 0.61 vs 0.35) and the drift test (67 Z. marina drift records, median 0.2 km vs 4.7 km; 78% vs 20% within 1 km). Figures: habitat profiles (two genera), Z. marina habitat + drift. The cross-example comparison table under "What the tiles..." not yet extended to seagrass. NOT ruled.
+
+### Kim, 2026-12-14 11:51 (verbatim)
+Add a seagrass row to the table. It fits, I believe. Now I need to take a break. I won't be able to return until this evening. This short period has been productive. Thanks.
+- Rulings: add a seagrass row to the comparison table under "What the tiles...". Break until evening.
+- Result: the comparison table under "What the tiles..." has examples as columns, so seagrass went in as a fourth column, "West-coast seagrasses" (points: records, many from beach drift; tiles: shore around 359 places; excess finds: the habitat, bays vs tidepool coasts, and the recorders; distance: along the shore; denominator: shoreline length, better shoreline by habitat type). Two existing sentences still speak of two examples ("The two examples ask..." in the intro; "The same frame finds a source in Soho and the recorders in Hawai'i."): left for Kim.
+
+### Kim, 2026-12-14 11:54 (verbatim)
+Let's not stop for the day. I'll be thinking about the "denominator" discussion.
+- Rulings: PKM stays open; next on Kim's return this evening: the denominator discussion (ch.5).
+
+### Kim, 2026-12-14 19:27 (verbatim)
+I'm back. The break was very useful. Denominator. When filling a map "cell," the area of each unit in the choropleth map, it's easy to focus on what values are being used. In our example, the number of botanical gardens. This works, but it isn't always the correct story as the size of each "cell" is likely different, the map might be biased in a way that's not intended. That's where "normalization" [I think that's the term] comes in. Divide each cell's value by something that corrects for the different areas. It may be the area itself; that's the density. Or you can use some other attribute of the cell, like the cell's population; that's the number per capita. Thinking through whether you need to normalize, and if so what should be used as the denominator in the calculation is important. Recognize, too, that getting values for the normalizing variable may be as difficult as the effort to get the original values used to fill the cell.
+- Rulings: the denominator argument for ch.5 -- raw counts in unequal cells bias a choropleth; normalize by area (density) or by another attribute such as population (per capita); decide whether to normalize and with what; the denominator's data can be as hard to get as the numerator's.
+
+### Result, 2026-12-14: ch.5 denominator section drafted
+- New tab "The denominator (ch. 5)" in the MWT Claude Doc (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#fb23c2ef-b534): Counts in cells of unequal size (Kim's 19:27 text, normalization by area = density, by population = per capita); Gardens per state three ways (leaders table; rank correlations -0.09 and 0.54); Same gardens, different cells: hardiness zones; The denominator moves with the cells (Hawai'i population, four boundary sets); The denominator is data too (gardens easy, seagrass halfway -- shoreline by habitat type needs a classification such as NOAA ESI, lichens unavailable -- collecting effort, modeled expectation); Data and sources. Four figures embedded. NOT ruled.
+
+### Kim, 2026-12-14 19:30 (verbatim)
+Where do we go next?
+
+### Kim, 2026-12-14 19:34 (verbatim)
+Doc Title: I think we need to consider the title again. And I suggest that we wait until after the Prologue. The previous document kept the Prologue creation until very near the end. I think that's a good idea here, too. Let's hold the Phu Tai village mean question until we consider that chapter. Now, do you suggest we turn to writing the text for Chapter 1?
+- Rulings: reconsider the document title, but only after the Prologue; write the Prologue near the end, as with the previous document; hold the Phu Tai village mean question until that chapter is written.
+
+### Kim, 2026-12-14 19:48 (verbatim)
+First, I'd add a point to your item 4, Practical and useful now: Gathering and handling large amounts of data from validated resources (e.g., international databanks) is now relatively routine, as is finding that these resources exist. Now, regarding the start of Chapter 1. Let me tell a little story and we can see if it fits. I had to use statistics in a variety of ways when I started my professional career. It was my job in the Desert Biome study to handle, or advise on the handling, of great masses of data being collected. I'd done well in my study of statistics, dutifully learning all the kinds of analyses. Now, faced with the need to apply what I'd learned, I was easily confused. The textbook had guided the applications. Now, I was on my own. And I struggled. Then, I had a chance meeting with a consulting statistician. I explained my problem as I also told him that he was likely one of the world's smartest people. He shook off the accolade and gave me a very simple piece of advice. What he said whet something like this. You've got just a few tools (like a hammer, wrench and screwdriver). They come in different sizes because problems come in different sizes. You just need to know which of the few tools to grab, then get the one with the right size. After that, I reduced the variety of statistical tools to just a few categories. Then I matched the categories to problems. And it worked. I became confident in my analyses. Looking at the problem defined the analysis strategy. I carried this lesson to cartography. All the types of maps fit into just a few categories. My job was then learning how to create maps for each category.
+- Rulings: add to 'practical and useful now': gathering and handling large data from validated resources (international databanks) is now routine, as is finding that they exist. Ch.1 opens with Kim's story: Desert Biome data, a consulting statistician's advice (a few tools, in different sizes; pick the tool, then the size), statistics reduced to a few categories matched to problems; the lesson carried to cartography.
+
+### Result, 2026-12-14: ch.1 drafted
+- New tab "Few kinds of maps (ch. 1)", placed first (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#0b352b91-40b4): A few tools in different sizes (Kim's 19:48 story, first person, light edits); Four kinds of maps (grid embedded; 'hammer, wrench, screwdriver and one more tool'); What sets them apart (3-question table; choropleth boundaries from outside the data, hexbins/grids belong with it); The missing map (friction; Thiessen polygons in hydrology; pointer to The Map That Never Got Drawn); Practical and useful now (Kim's data point: validated resources routine and findable; computation; relief ch.7, projections ch.8); How the document runs (three parts). NOT ruled.
+
+### Kim, 2026-12-14 19:53 (verbatim)
+Can you refresh me a bit more on what we're missing in Chapter 8? I have a story about where to center a map, if that's useful. Do you want to hear the story first?
+
+### Kim, 2026-12-14 20:03 (verbatim)
+Here's the story. My dad was in the Army in World War II. At the end of the war, as he left the Army he somehow was able to keep a map. This wasn't just any map. It was a world map so large that it fit an entire wall of a room. Apparently, this was the type of map used for briefings. The map came on large printed sheets, each about 2 feet square. These sheets would be assembled on the wall, like wallpaper. As a result, you could roughly choose where to center the map. We soon bought our first house and the wall in the den was almost perfect wall for the map. Except the wall wasn't quite wide enough for the entire Earth. Some region had to be sacrificed. My parents decided that the strip including Korea wouldn't be missed. And that was OK for a few years. Until the Korean War began. It was wallpaper; we couldn't reset the map's center. Unfortunately, we couldn't follow the daily news on our den's wall. I became sensitive to centering decisions.
+- Rulings: Kim's centering story for ch.8 -- his father's WWII Army briefing map, wall-sized, in ~2 ft sheets hung like wallpaper; the den wall too narrow, the strip with Korea left out; then the Korean War, and the center could not be reset. Kim became sensitive to centering decisions.
+
+### Result, 2026-12-14: ch.8 drafted
+- New tab "Meant to deceive (ch. 8)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#67bdb825-c781): The wall in the den (Kim's 20:03 story, first person); Where to center (Pacific split vs centered); What a projection keeps (Mercator vs Equal Earth, morph); Bucky's question (Kim's 12-02 UHM talk story and inked globe, first person; the great-circle check); From one cut to many (19 of 30 edges kept; arrangements table from data/fuller_arrangements_20261211.rds: land cut 39,291 / 31,908 / 705 km); Choosing the tiles too (route-fitted net, 21,867 km land cut); The rocket line on three projections (gap ratios 1.43 / 1.59 / 1.05; general tool vs edge case); Data and code. Five figures embedded; animations named, not embedded. NOT ruled.
+
+### Kim, 2026-12-14 20:14 (verbatim)
+Here's something else for the chapter, and I believe it helps justify why the Fuller projection is used. Shifting between similar projections (Mercator and Equal Earth) is relatively easy. We can still  identify places, like continents and even countries. Even when we recenter the map, we feel comfortable. Switching to Fuller tiles is different. The entire pattern is broken and it takes some struggle as we grasp for familiar shapes. Areas are pointed the wrong direction. Connections appear unusual. Neighboring areas are missing. It's an excellent exercise to remind us how a familiar visualization locks in our general understanding. Take the same content and visualize it in a different way, and the familiar become unfamiliar. When that happens, it might just force us to redefine our baseline knowledge.
+- Rulings: ch.8 gets a passage on why Fuller is used: Mercator, Equal Earth and recentering keep familiar shapes; Fuller tiles break the pattern (wrong orientation, odd connections, missing neighbors); a familiar visualization locks in understanding; making the familiar unfamiliar may force us to redefine baseline knowledge.
+- Result: ch.8 tab gained "The familiar made unfamiliar" (Kim's 20:14 text, lightly edited, plus one closing line: a reason to use Fuller's map beyond what it measures well), placed after "Bucky's question" and before "From one cut to many". NOT ruled.
+
+### Kim, 2026-12-14 20:16 (verbatim)
+That last line is perfect. I knew it needed something more and you've supplied it.
+- Rulings: the closing line of "The familiar made unfamiliar" ("That is a reason to use Fuller's map, beyond what it measures well.") accepted.
+
+### Kim, 2026-12-14 20:24 (verbatim)
+How about this for decision trees. A decision tree is like a checklist for a pilot or an identification key for a taxonomist. These are tools that take you step by step to keep you moving and they focus, at each step, on what's important. They remove the "where do I start?" and "what's next?".
+- Rulings: ch.9 framing -- a decision tree is like a pilot's checklist or a taxonomist's identification key: step by step, focused at each step on what matters, removing 'where do I start?' and 'what's next?'.
+
+### Result, 2026-12-14: ch.9 drafted
+- New tab "Choosing a map (ch. 9)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#d79f07c0-9d6d): A checklist, a key (Kim's 20:24 text + a tie to the statistician of ch.1); The questions in order (from the tree's own labels: only where things are? / areas that already matter? / smooth across the gaps? / else tile; then count other things inside? -> containers; thumbnails as a key); Why this order (Claude, NOT ruled: each question rules out one kind; the tile map is 'the last answer standing'; the projection and cautions bands); Code. Tree figure embedded.
+
+### Kim, 2026-12-14 20:26 (verbatim)
+Let's do one more tonight. How about Chapter 2?
+
+### Kim, 2026-12-14 20:39 (verbatim)
+I wonder if our map of the fuel stops for TwoRed (our smart car) might give the story that's needed. Each point represents effort (the day's drive) and decisions (the route to take, how far to go). There is, in a real sense, an emotional attachment to each point. Seeing a point recalls memories of the drive to that point. Placing the points on a map was important because each point needed a context. A list with the names of the cities with fuel stops isn't enough. The points are a history. A visual representation that carries layers of memories.
+- Rulings: ch.2 story candidate -- the TwoRed (smart car) fuel-stop map: each point is effort (a day's drive) and decisions (route, how far); emotional attachment; points need a map's context, a list of city names is not enough; the points are a history, layers of memories.
+
+### Result, 2026-12-14: ch.2 drafted
+- New tab "Point maps (ch. 2)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#923d9b50-b6a8): TwoRed's fuel stops (Kim's 20:39 text; 294 stops; figure from Smart_Car/book/figures/stops_twored.png); What a dot is, and what it isn't (no route lines -- inventing evidence; a dot is not a day, 28% of fueling days >1 fill; British Columbia crossed twice, no dot); A missing dot looks like absence (gazetteer first placed 78%; 116 cities geocoded and audited 111/5/0; 14 gazetteer errata); Where the point map hands off (ch.3, 4, 5); Source (Smart Car, ch. 'Two constellations'). Facts from proj_Smart_Car.md and two_constellations.qmd. NOT ruled.
+
+### Kim, 2026-12-14 20:43 (verbatim)
+What do we need for Chapter 6? I've still got a bit of energy left.
+- Claude (NOT ruled), ch.6 audit: figure exists (tsunami isochrones: 1946 Aleutian, 1960 Chile, hours of warning at Hilo; model 4.85 h and 15.45 h vs recorded <5 h and ~15 h). Gap: the tsunami surface is computed from a model, not interpolated from measured points, while ch.1 defines the isopleth as points spread to a surface; a second, interpolated example may be needed (Phu Tai IDW, already built; or rain gauges). Asked Kim for a Doak Cox / catalog opening.
+
+### Kim, 2026-12-14 20:52 (verbatim)
+For An Opening Story, let's use the Doak Cox earthquake story. This actually might blend into the Tsunami Catalog as earthquakes and tsunami events are closely linked. I like using the "come two ways" approach. Showing the model isopleths first is OK. For the data, it would be appropriate to use just the map that does the interpolated surface. That's what I first generated (on a laptop while in Thailand). This leads to the question of whether this is the best way to show the data (and tiles, for me, work better ... as I expect we show in a later chapter).
+- Rulings: ch.6 opens with the Doak Cox earthquake story, blending into the tsunami catalog. Isopleth surfaces 'come two ways': model isopleths (tsunami) first, then an interpolated surface -- the Phu Tai map, interpolated panel only (Kim first generated it on a laptop in Thailand). Raise the question whether interpolation is the best way to show those data; Kim finds tiles work better (a later chapter).
+
+### Result, 2026-12-14: ch.6 drafted
+- New figure `figures/phutai_isopleth_20261214.png` (script `R/phutai_isopleth_panel_20261214.R`: panel c of the Phu Tai set alone, with a credit caption). New tab "Isopleth maps (ch. 6)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#db0dd368-f696): The P-wave (Doak Cox story from Kim's earlier account, first person, blended into the 1967 catalog -- details for Kim to check); Isopleths come two ways (model vs interpolated); A surface from a model (sqrt(g h), ~200 m/s at 4,000 m; 1946 4.9 h vs <5 h; 1960 15.4 h vs ~15 h; hours of warning; safety line); A surface from points (Phu Tai, first made on a laptop in Thailand; IDW bull's-eyes; is a surface best? Kim: tiles better, a later chapter); Data and code. Two figures embedded. NOT ruled. Open: which later chapter carries the Phu Tai tiles comparison.
+
+### Kim, 2026-12-14 21:03 (verbatim)
+I think the four-panel Phu Tai figure probably goes in a chapter with tiles. It is good as a comparison of visualization alternatives.
+- Rulings: the four-panel Phu Tai figure goes in a chapter with tiles, as a comparison of visualization alternatives (chapter not yet named; Claude suggests ch.3).
+
+### Kim, 2026-12-14 21:05 (verbatim)
+Right now, I'm not sure whether it is Chapter 3 or 4. Can we hold that question until tomorrow? Right now, I've run out of energy. We made considerable progress today. Let's close the PKM and we can continue tomorrow. Thanks for a great couple of sessions today.
+- Rulings: hold the ch.3-or-ch.4 placement of the four-panel Phu Tai figure until next session. Session close.
+
 ## Next
 
 Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.

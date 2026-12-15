@@ -1,5 +1,5 @@
 # PROJECT: MWT -- Maps with Tiles
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-14_
 _Status: Active_
 _Focus readiness: Ready_
 
@@ -10,7 +10,7 @@ Content project, data-driven: Quarto multi-chapter document (R + Quarto), with w
 *Maps with Tiles* (working subtitle *Boundaries in space*) is the second document of Kim's trilogy: MRC = value, MWT = space, S3 = time. Its argument: there are only a few kinds of maps, sorted by what happens to the points -- POINT (no interpolation, no fill), ISOPLETH (points interpolated to a surface), TILE (points extended into areas) and CHOROPLETH (points fill fixed areas). Tile maps are the neglected type, unfamiliar because they were hard to draw by hand; the document shows visualizations that were difficult in the past and are now practical and useful (Kim, 2026-12-02). Threads: friction (mapping was hard, now it is not); the inverse; 'maps are meant to deceive' (choosing a projection's properties); Kim's personal stories. Clear exposition, common-sense examples, real data.
 
 ## Current Status
-Formal intake 2026-12-11 (Mechanism 1), after round three of idea capture adopted an 11-chapter outline in three parts (Kim's rulings 2026-12-11 11:33): Prologue, The Pacific, twice. I What a map does with points: 1 Only a few kinds of maps; 2 Point maps; 3 Tile maps (the missing map); 4 Tiles as containers; 5 Choropleth maps and the denominator; 6 Isopleth maps. II The surface under the map: 7 Relief; 8 Maps are meant to deceive (projections, from one cut to many; the Fuller sequence anchored by the rocket line on three projections). III Using and judging maps: 9 Choosing a map (decision tree); 10 The overlay (Kipuka Puaulu); 11 The inverse (the continuum). Figures now exist for chapters 1-11 (ch.1 four-type grid accepted 2026-12-11 as the reference diagram; Part III built 2026-12-11); only the Prologue lacks one, its content not yet ruled. A draft of the Snow + lichens tile section is in the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu (tucked away). Text owed: the seagrass section (now with a tile schematic and depth profiles including Yap, Bridges & McMillan 1986); the denominator discussion.
+Formal intake 2026-12-11 (Mechanism 1), after round three of idea capture adopted an 11-chapter outline in three parts (Kim's rulings 2026-12-11 11:33): Prologue, The Pacific, twice. I What a map does with points: 1 Only a few kinds of maps; 2 Point maps; 3 Tile maps (the missing map); 4 Tiles as containers; 5 Choropleth maps and the denominator; 6 Isopleth maps. II The surface under the map: 7 Relief; 8 Maps are meant to deceive (projections, from one cut to many; the Fuller sequence anchored by the rocket line on three projections). III Using and judging maps: 9 Choosing a map (decision tree); 10 The overlay (Kipuka Puaulu); 11 The inverse (the continuum). Figures now exist for chapters 1-11 (ch.1 four-type grid accepted 2026-12-11 as the reference diagram; Part III built 2026-12-11); only the Prologue lacks one, its content not yet ruled. DRAFTING began 2026-12-14: the Claude Doc holds one tab per chapter; drafted ch.1, 2, 3 (seagrass), 4 (Snow, lichens, seagrass), 5, 6, 8, 9. A draft of the Snow + lichens tile section is in the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu (tucked away). Text still to draft: ch.7, 10, 11; the Prologue near the end, then the title.
 
 ## Locations
 - Code: G:\My Drive\Projects\MWT\R
@@ -41,11 +41,11 @@ R on Kim's machine (ClaudeR bridge): builds on tessellr/whittakerr and Kim's dat
 - proj_Koch_voronoi.md: the counting frame (credit the collaboration)
 
 ## Next Steps
-1. Decide where the five seagrass figures go (west-coast shore tiles, habitat-text profiles, Z. marina drift, tile schematic, depth profiles): ch.3 vs ch.4.
-2. Write the seagrass section in the Claude Doc: tiles bounded by named features and by depth or tides; scale (linear halfway tiles at region scale, depth at detail scale); regional depth order; Yap's common tidal reference and site choice; sampling for a question.
-3. Prologue: content waits on Kim (SPC boxes vs Voronoi vs EEZ proposed, NOT ruled).
-4. Text owed: the denominator discussion.
-5. Open (NOT ruled): Phu Tai village mean 193 vs 162.8 on Kim's 2006 slide; data layers on hill shading.
+1. Rule where the four-panel Phu Tai figure goes (ch.3 or ch.4); fix the ch.6 pointer; settle the Phu Tai village mean (193 vs 162.8) there.
+2. Draft ch.7 (relief; vertical exaggeration), ch.10 (Kipuka Puaulu overlay), ch.11 (the inverse: IBP transect; sampling for a question, Yap as a second case).
+3. Kim to check first-person passages drawn from his earlier accounts (Doak Cox, ch.6; Bucky's talk, ch.8). Update the two ch.4 sentences that speak of two examples.
+4. Prologue near the end (Kim's ruling, as with the previous document); then reconsider the document title.
+5. Open (NOT ruled): data layers on hill shading.
 
 ## Collaborators / Dependencies
 Will McClatchey (Phu Tai data collection); Cliff Smith (lichens); Tom Koch (counting frame, credited).
@@ -55,6 +55,9 @@ None.
 
 ---
 ## Log
+### 2026-12-14
+Yap low tides recomputed from the UHSLC gauge (1981). Seagrass placement ruled (ch.3: schematic, west-coast tiles, depth profiles; ch.4: habitat profiles, drift). Chapters 1, 2, 3 (seagrass), 4 (seagrass), 5, 6, 8, 9 drafted in the Claude Doc, each opened by one of Kim's stories. New figures: `yap_low_tides_1981_20261214.png`, `phutai_isopleth_20261214.png`.
+
 ### 2026-12-11
 Formal intake after round three; outline adopted (see Current Status). Figures to date listed in ideas_MWT.md, 2026-12-08 to 2026-12-11.
 Later the same day: Part III figures (decision tree, Kipuka Puaulu overlay, IBP transect + cross-check); seagrass tile schematic and depth profiles (Yap measured, Bridges & McMillan 1986, DOI 10.1016/0304-3770(86)90106-3); ch.1 four-type grid accepted as the reference diagram; decision-tree thumbnails matched to it.

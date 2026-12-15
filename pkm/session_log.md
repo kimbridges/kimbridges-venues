@@ -11,6 +11,22 @@ Mechanism 4.
 
 ---
 
+## 2026-12-14 -- MWT: Yap low tides recomputed from the gauge; seagrass text for ch.3 and ch.4; chapters 1, 2, 5, 6, 8 and 9 drafted in the Claude Doc
+
+**Date / duration:** 2026-12-14 (Monday), about 10:57-11:54 and 19:27-21:05 HST.
+
+**Active focus:** MWT throughout. PubMaps service check at open: 0 in inbox, 0 awaiting review, 0 failed. Lichens wait on Cliff Smith. Kim's news: Nancy finished the Honolulu Marathon on 12-13.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`; files under `MWT\`; text in the Claude Doc, one tab per chapter):**
+- **Yap low tides recomputed:** Kim's 1986 Fig. 1 redrawn from the Yap tide gauge (UHSLC station 008, research-quality hourly; 1981 complete, 8,760 h). Lowest water at night Nov-Apr, in daylight only Mar-Jul; the field week caught the start of the daytime lows (lowest at noon 30 June); threshold set to the paper's 309 h (MLLW - 0.12 m). Kim: 'Field testing keeps you honest.' `figures\yap_low_tides_1981_20261214.png`.
+- **Seagrass placement ruled:** ch.3 = tile schematic, west-coast shore tiles, depth profiles (+ Yap story and tide chart); ch.4 = habitat-text profiles, Z. marina drift (+ St. Croix photo). Ch.3 tab 'Seagrass tiles'; ch.4 'Example 3: Seagrass on the beach' from Kim's text; seagrass column added to the ch.4 comparison table.
+- **Chapters drafted from Kim's stories:** ch.1 (the consulting statistician: a few tools in different sizes; four-kinds grid); ch.2 (TwoRed's fuel stops; a dot is not a day); ch.5 (normalization, from Kim's text; gardens, hardiness zones, Hawai'i four boundaries; the denominator is data too); ch.6 (Doak Cox and the P-wave; isopleths come two ways: tsunami model, Phu Tai interpolated; new figure `figures\phutai_isopleth_20261214.png`); ch.8 (the wall map in the den and Korea; Bucky's question; the familiar made unfamiliar; Fuller arrangements; rocket line); ch.9 (a pilot's checklist, a taxonomist's key).
+- **Rulings:** title revisited only after the Prologue; Prologue near the end (as with the previous document); Phu Tai mean held for its chapter; four-panel Phu Tai figure goes in a tiles chapter (ch.3 or 4, held).
+
+**Open / next:** place the four-panel Phu Tai figure and fix the ch.6 pointer; draft ch.7, 10, 11; Kim to check first-person passages drawn from his earlier accounts. NOT ruled: data layers on hill shading.
+
+---
+
 ## 2026-12-11 -- MWT: Fuller rearrangements + straight route line; rocket line on three projections; round-three outline and formal intake; Part III figures (decision tree, Kipuka Puaulu overlay, IBP transect digitized + cross-check); seagrass tile schematic and depth profiles (Yap measured); ch.1 four-type grid
 
 **Date / duration:** 2026-12-11 (Friday), to about 16:50 HST, with breaks.

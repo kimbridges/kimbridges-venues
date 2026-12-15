@@ -1,5 +1,5 @@
 # PKM Health Report
-_Generated 2026-12-11 16:52 by pkm_health.R. Regenerate; do not edit._
+_Generated 2026-12-14 21:07 by pkm_health.R. Regenerate; do not edit._
 
 ## Summary
 
@@ -13,7 +13,7 @@ _Generated 2026-12-11 16:52 by pkm_health.R. Regenerate; do not edit._
 - **Venues without a source repo:** 5 of 5
 - **Repo/clone mismatches:** 0
 - **Legacy pages awaiting account deletion:** 58
-- **Build scratch in C:/temp:** 9 folder(s), 567 MB
+- **Build scratch in C:/temp:** 10 folder(s), 597 MB
 
 ## Reconciliation failures
 
@@ -58,15 +58,16 @@ None.
 
 | folder | age_days | MB | past_threshold |
 |---|---|---|---|
-| cherry_20261125 | 0.0 | 256 | FALSE |
-| fuller_rearrange_frames | 0.3 |  96 | FALSE |
-| phzm | 2.2 |  72 | FALSE |
-| fuller_frames | 1.9 |  46 | FALSE |
-| fuller_belt_frames | 0.2 |  45 | FALSE |
-| lichens_20261205 | 5.3 |  41 | FALSE |
-| worldclim_cache | 2.0 |   8 | FALSE |
-| morph_frames | 2.0 |   3 | FALSE |
-| mwt_tree | 0.2 |   0 | FALSE |
+| cherry_20261125 | 0.0 | 269 | FALSE |
+| fuller_rearrange_frames | 3.4 |  96 | FALSE |
+| phzm | 5.4 |  72 | FALSE |
+| fuller_frames | 5.0 |  46 | FALSE |
+| fuller_belt_frames | 3.4 |  45 | FALSE |
+| lichens_20261205 | 8.5 |  41 | FALSE |
+| mwt_yap | 0.4 |  17 | FALSE |
+| worldclim_cache | 5.2 |   8 | FALSE |
+| morph_frames | 5.2 |   3 | FALSE |
+| mwt_tree | 3.4 |   0 | FALSE |
 
 ## Legacy pages by platform
 
@@ -82,4 +83,4 @@ None.
 None.
 
 ---
-_Ran in 102.4 s._
+_Ran in 95.6 s._
