@@ -1100,6 +1100,143 @@ I think the four-panel Phu Tai figure probably goes in a chapter with tiles. It 
 Right now, I'm not sure whether it is Chapter 3 or 4. Can we hold that question until tomorrow? Right now, I've run out of energy. We made considerable progress today. Let's close the PKM and we can continue tomorrow. Thanks for a great couple of sessions today.
 - Rulings: hold the ch.3-or-ch.4 placement of the four-panel Phu Tai figure until next session. Session close.
 
+### Kim, 2026-12-15 10:28 (verbatim)
+Let's open the PKM. I'm reading all the chapters again so I'm up to date with what we've done.
+- Session open; Kim rereading all drafted chapters.
+
+### Kim, 2026-12-15 11:27 (verbatim)
+I've done some updating of the text, particularly with the Cox and Fuller sections. Also for my dad's Army map centering. I'm thinking that the Phu Tai four panel figure goes in Chapter 4. I can't find the Chapter 4 draft, so maybe I should see that next.
+- Rulings: Kim edited the Cox (ch.6), Fuller (ch.8) and Army-map centering (ch.8) passages in the doc. The four-panel Phu Tai figure goes in ch.4. Kim could not find the ch.4 draft (it is the doc's original 'Tab 1').
+- Result: the doc's original tab renamed "Tiles as containers (ch. 4)" and moved after the ch.3 seagrass tab (order W5); ch.6 pointer now reads "chapter 4 makes that comparison". Phu Tai section for ch.4 waits on the village-mean question (panel d of the four-panel figure shows mean 193; Kim's 2006 slide 162.8).
+
+### Kim, 2026-12-15 11:35 (verbatim)
+In looking over Chapters 3 and 4, I now think that the Phu Tai 4-panel figure would overload an already heavy Chapter 4. This figure might actually fit in the Preface as a slight preview. Should we hold it for that to see if it will work?
+- Rulings: the four-panel Phu Tai figure stays out of ch.4 (already heavy); hold it as a candidate preview for the Preface. The Phu Tai village-mean question moves with it.
+- Result: ch.6 pointer removed (sentence now ends 'I find tiles work better, each village holding its own area.'); to restore a pointer once the Preface placement is ruled.
+
+### Kim, 2026-12-15 11:37 (verbatim)
+Now, I think we need to work on Chapter 4. My one concern is whether the "look on the beach" type of story is split between Chapters 3 and 4; maybe we need to evaluate that, too.
+- Rulings: work on ch.4 now; evaluate whether the beach-drift story is split between ch.3 and ch.4.
+
+### Kim, 2026-12-15 11:39 (verbatim)
+Yes! You've straightened out the seagrass story into the proper order. Please make the move.
+- Rulings: move the beach story (two paragraphs, St. Croix photo) and the drift test with its Z. marina figure to open ch.3; merge the named-segments paragraph into 'A meadow has no point'; ch.4 keeps a short Example 3 on pooled habitat notes with a pointer back to ch.3; fix the two-example sentences.
+
+### Result, 2026-12-15: seagrass beach story moved to ch.3
+- Ch.3 tab now opens with 'On the beach' (Kim's two beach paragraphs, St. Croix photo and caption, the Z. marina drift test and its figure); Kim's named-segments paragraph merged into 'A meadow has no point' (replacing the duplicate sentence); Z. marina drift script added to the ch.3 data table.
+- Ch.4 tab: Example 3 renamed 'Seagrass habitat notes', opens with a pointer back to ch.3, keeps the pooled-habitat paragraph and the two-genus habitat figure; the beach paragraphs, photo, named-segments paragraph, drift paragraph and Z. marina figure removed. 'The two examples' -> 'The three examples' (+ seagrass: tiles collect the habitat); 'The same frame finds a source in Soho, the recorders in Hawai'i and the habitat along the west coast.'
+
+### Kim, 2026-12-15 11:55 (verbatim)
+We need to change the title of Chapter 4 to "Tiles as containers". The chapter works much better now. Let's go on to Chapter 10.
+- Rulings: ch.4 title = 'Tiles as containers'; ch.4 works much better after the move. Next: ch.10.
+- Result: ch.4 tab title (H1) now 'Tiles as containers'. Ch.10 audit (Claude): figure exists (overlay_kipuka_puaulu_20261211.png: 1974 Mueller-Dombois & Fosberg map, canopy-constrained tiles, overlay, releve curve; 55% vs 45% agreement; 70% vs 17% boundary recall; canopy lead at 6-48 releves, convergence near 96); no text; asked Kim for an opening story.
+
+### Kim, 2026-12-15 12:07 (verbatim)
+Data mining and meta analyses have their place. We use them here. But, in the end, it's important to check the results. For that, we generally rely on experience in judging whether a map has value in answering a question. A place I feel most comfortable doing such an evaluation is in Hawai`i Volcanoes National Park. Most specifically, at Kipuka Puaulu. This is a popular place to hike as there is a trail that loops through the forest around the kipuka. I've taken students there many times and I go there every time I visit the Park. I've watched individual trees grow over the years and, in too many cases, seen them die. For me, it's a good testing ground. It's not just my observations that count. Other people have made maps of the area that we can use for validation.
+- Rulings: ch.10 opening -- data mining and meta-analyses have their place, but results must be checked, mostly by experience; Kipuka Puaulu (HVNP) is Kim's testing ground (loop trail, students, every visit, trees watched growing and dying); others' maps of the area serve for validation.
+
+### Result, 2026-12-15: ch.10 drafted
+- New tab "The overlay (ch. 10)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#9444cefd-9413): A testing ground (Kim's 12:07 text, first person); Two maps of one kipuka (1974 Mueller-Dombois & Fosberg map from 1954 air photos, five classes; tiles from 12 releves within Meta/WRI canopy classes; method cited to The Map That Never Got Drawn); What the overlay shows (55% vs 45%; 70% vs 17%; Claude, NOT ruled: disagreements partly forest change since 1954 -- 'the trees I have watched grow, and those that died' -- and 'an overlay does not say which map is right; it shows where to look'); How many releves (59% vs 47% at 6, lead to 48, converge near 96, 79% vs 78% at 192); Data and sources. Figure embedded.
+
+### Kim, 2026-12-15 12:09 (verbatim)
+I need to take a short lunch break. I'll be back and we can do Chapter 11.
+- Rulings: lunch break; ch.11 next on return. PKM stays open.
+
+### Kim, 2026-12-15 14:09 (verbatim)
+Before starting Chapter 11, I'm going to suggest the title: The Missing Maps. They weren't lost maps; they were maps that weren't made. This covers the tile-map category, but also those maps that were too difficult to make because of computational complexity or the difficulty in getting data (especially large amounts of data). Now for Chapter 11. Do you want me to tell my IRP story?
+- Rulings (proposed by Kim): document title 'The Missing Maps' -- not lost maps but maps that weren't made: the tile-map category, and maps too difficult to make because of computational complexity or the difficulty of getting (large amounts of) data. Ch.11 next, opening with Kim's IRP story.
+
+### Kim, 2026-12-15 14:23 (verbatim)
+I was studying deserts. I particularly enjoyed doing "big picture" science. The research project, the Desert Biome study, was a large project of the International Biological Program (IBP) sponsored by the National Science Foundation (NSF). This project let me exercise my skills using computers to analyze data and create simulation models. Then, almost accidentally, I was given an offer to return to Hawai`i to study a mountain transect. This other IBP project was smaller in scope and more focused on a question. Do species form communities along an environmental gradient? This was a key ecological question of the day. Hawai`i had a near perfect gradient for the test. I accepted the offer and joined the Island Ecosystem Study Integrated Research Project (IRP).
+- Rulings: ch.11 opening -- from the large Desert Biome study (IBP, NSF; computers, simulation models) to the smaller, question-focused IRP on a Hawai'i mountain transect: do species form communities along an environmental gradient? Hawai'i had a near-perfect gradient.
+
+### Result, 2026-12-15: ch.11 drafted
+- New tab "The inverse (ch. 11)" (https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#99d65020-993c): A question and a gradient (Kim's 14:23 story, first person); Communities or a continuum (Claude, NOT ruled: two classic answers; zone/tile maps assume edges; the chapter as the inverse -- 'whether there is a boundary at all'); The transect redrawn (13 of 17 cross; median 27%; ohia 65%, pukiawe 48%; zones likely at manele, naio, hapu'u limits; cross-check 0.78-1.00); Sampling for a question (14 sites vs 2,625 GBIF records ending at 2,030 m; Yap as the sea-level case); Data and sources. Two figures embedded. Every chapter except ch.7 (relief) now has a draft; Preface, Prologue and title remain.
+
+### Kim, 2026-12-15 14:25 (verbatim)
+I think that I might add that I didn't know it at the time, but the answer to was really a map question. Can be draw boundaries based on the aggregate distributions of the species? And drawing boundaries, along with identifying what's inside the boundaries, is a big part of mapping.
+- Rulings: added to ch.11 'A question and a gradient' as a third first-person paragraph, lightly edited ("the answer to that question"; "Can we"). Claude's following paragraph partly repeated it; Kim 14:27 'Yes, make the cut' -- opening sentence 'The answer matters for maps.' removed.
+
+### Kim, 2026-12-15 14:33 (verbatim)
+This leaves a prolog. Are there enough notes to get this started?
+- Claude reply: yes. Ruled 12-09 title 'The Pacific, twice'; core is Kim's 12-02 19:32 SPC-map story (verbatim) + the map itself (photos/SPC_map_revisited.pdf, CPIS 2010, Jane Wingert/Manoa Mapworks; its note says the lines are separators, not boundaries). NOT ruled: thesis 'no concept, no seeing'; the SPC map as a judged tile map Kim could not have made then (ties to the title 'The Missing Maps'); figure = SPC judged boxes beside Voronoi tiles from the same islands (not built); avoid repeating ch.8 'Where to center'. Gaps asked: when/where Kim found the original map; how it ended. Also noted: ch.7 Relief and the Preface still undrafted.
+
+### Kim, 2026-12-15 14:59 (verbatim)
+Hold these thoughts. I forgot we needed Chapter 7. I'll feel better if we do that chapter before the Prologue. Here's a story. I used to make regular visits the third floor of the Physical Science building on the UH Manoa campus. This was where magic was happening. This was the cartography enclave. It had a few large studio rooms with drawing tables and a darkroom full of specialized gear. Student, under the direction of Ev Wingert, were doing a pure form of map visualization. For years, this was a manual practice; etching lines on scribe coat, cutting holes in rubylith, compositing layers with photographic emulsions on plastic sheets. Each map was a work of art. Walking the hallway and seeing the latest productions was always inspiring. Then, quite unexpectedly, Ev showed me something different. Another map technique. It wasn't special lines. It wasn't colored areas. It was shading. And on that map, I could see the shape of the mountains. I was an instant convert. This was what maps needed. But there was a problem. I soon learned that creating this kind of map required a special visualization skill. Tom Patterson had drawn that map. And Tom is, indeed, a gifted cartographer. The desire to create shaded relief maps stayed with me. It was another technique beyond my reach.
+- Rulings: Prologue thoughts held; ch.7 Relief drafted before the Prologue; the story opens ch.7 (first person).
+- Result: new tab "Relief (ch. 7)" (order X7; https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#5c5836c7-7454): Beyond my reach (Kim's story; plus Claude's line on Patterson -> NPS Harpers Ferry, Equal Earth co-author, verified 11-29); Shading in place of lines (Claude, NOT ruled: contours describe, shading shows; NW light convention; relief inversion); Hawai'i Volcanoes in shade (hvnp figure; multidirectional, 3x/2x; pre-2018 summit); A distortion we need (1x vs 5x; Kim's 12-09 ruling on vertical exaggeration); Zimmerman's view (Kim 12-04 first person: bought the book soon after arrival; perspective vs drawing; 'meant to deceive' link, NOT ruled); Within reach (Claude friction, NOT ruled; hand generalization not equal to computed shade); Data and sources (rights check flagged for the 1948 Fig. 5). Three figures embedded. Flaw noticed: bigisland_hillshade_ve caption clipped at the right edge (to fix).
+
+### Kim, 2026-12-15 15:13 (verbatim)
+I think the story really helped Chapter 7. Now we can return to the Prologue.
+- Rulings: ch.7 accepted ('the story really helped'). Next: the Prologue. Claude re-asked the two gaps (when/where Kim found the SPC map; how the Prologue should end) and the figure (judged boxes vs Voronoi tiles), NOT ruled.
+
+### Kim, 2026-12-15 15:34 (verbatim)
+The year was 1978 and I first encountered the small version of the map. The original, large version, was created in 1977. In the version I used, the borders that Jane drew weren't on the map. The country names functioned like data points. The names gave me locations, not extents. To visualize the political landscape, I needed the boundary lines. I slowly developed my own sense of the functional boundaries as I traveled among the island nations. Each country, dividing up the Pacific region, just like tiles. Jane's 2010 version makes it much easier to understand. [Draft text for the end of the Prologue] What's shown in this document are visualization that might not be familiar. That's the intent. Once seen, they may stimulate you to try the visualization with your own data. One of the important, and somewhat understated attributes of this document, is that the computer code, using the R language, is available. This simplifies trying a new visualization.
+- Rulings: Kim found the small version in 1978 (original large version 1977); it had no borders -- names as points, locations not extents; Kim built functional boundaries (tiles) in his head while traveling; Jane's 2010 version easier to understand. Prologue ending = Kim's draft text.
+- Result: new tab "Prologue" (order S, first; https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#26b1fafc-5229), title 'Prologue: The Pacific, twice' (ruled 12-09): A map without lines (Kim 12-02 story + 15:34, first person); 2010 SPC map embedded (rendered 200 dpi from photos/SPC_map_revisited.pdf; (c) CPIS, all rights reserved -- permission flagged); From points to tiles (Claude, NOT ruled: names = point map, Kim's mental boundaries = tile map, Jane's lines = judged tiles; quotes the map's note); Seeing, then trying (Kim's ending, lightly edited); Sources. 'Twice' now reads as the map without lines, then with them (NOT ruled). Points-vs-computed-tiles figure not built (NOT ruled).
+
+### Kim, 2026-12-15 15:54 (verbatim)
+Can the Phu Tai fit in the Preface? We need to introduce some key terms (map types). It's nice to do this with an example. Do you already have ideas for the Preface?
+- Rulings: the Preface introduces key terms (map types) with an example.
+- Claude (NOT ruled): yes, Phu Tai fits as the one real example, but the 2x2 figure has points/tiles/isopleth/bars -- no choropleth; replace the bars with a choropleth of village means by tambon (subdistrict), so all four types are shown on one dataset. Avoid duplicating ch.1: Preface names the four with one line each on Phu Tai; ch.1 keeps the formal definitions, 16-point grid and three questions. Preface outline: why this document (Kim's two assumptions of 12-02: four types with tiles neglected; maps hard then, practical now); Phu Tai four ways; how to read it (stories, code, Data and code tables); title explanation if 'The Missing Maps' is ruled. Open: village mean 193 (xlsx Total) vs 162.8 (2006 slide).
+
+### Kim, 2026-12-15 15:59 (verbatim)
+The outline structure works for me. I also like the title "The Missing Maps" so some explanation is needed. The choropleth panel is needed as a replacement for the bar chart. I'd go with the column mean of 193; my calculation while in Thailand was done under pressure of a deadline.
+- Rulings: Preface outline accepted (why this document; one example, four maps; how to read it; the title). Title 'The Missing Maps' liked -- the Preface explains it. Phu Tai figure: choropleth panel replaces the bar chart. Village mean = 193 (xlsx Total column); the 2006 slide's 162.8 was a deadline calculation -- question closed.
+
+### Result, 2026-12-15: Preface drafted
+- New figure figures/phutai_four_maps_20261215.png (script R/phutai_preface_four_maps_20261215.R; sources the 12-09 script up to its bar panel): a points, b tiles, c CHOROPLETH by tambon, d isopleth. Tambons: GADM 4.1 level 3 via geodata (data/phutai/gadm_tambon_waritchaphum_20261215.rds): Kham Bo 132 (5 villages), Pla Lo 200 (9), Waritchaphum 223 (8), Nong Lat empty. GADM draws Pla Lo in two parts and puts Kham Bo village in Pla Lo (village positions +/- 0.5 km) -- used in the text as a choropleth lesson. geoBoundaries unreachable from R (connection refused). Legend in c shows keys only for the two classes present (minor, to fix).
+- 193 is the mean of the 22 VILLAGE means; the mean over all 53 interviews (the column) is 184. Both stated in the Preface.
+- New tab "Preface" (order R, before the Prologue; https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu#ad5209ed-ac89): Why this document (Kim's 12-02 two assumptions, first person); One example, four maps (Phu Tai, credit McClatchey + students; Kim's 'tiles work best'); How to read it; The missing maps (Kim's 14:09 wording); Data and sources. Written in Kim's voice from his words; Claude's framing sentences NOT ruled.
+
+### Kim, 2026-12-15 16:21 (verbatim)
+I like the way the Preface came out. Thanks! I provided a PPT file (in data/phutai) called PhutaiBotany.ppt. Slide 22 shows the subdistrict boundaries. They are slightly different than in the figure (C panel), but the village assignment appears to be correct. I'd consider your version the better of the two, but the match is close enough that we should be OK.
+- Rulings: Preface accepted. GADM tambon lines close enough to slide 22.
+- Claude check of slide 22 ('Research Planning Visit', Waritchaphum District): FIVE tambons -- Pla Lo, Nong Lat, Kho Khieo, Kham Bo, Waritchaphum. GADM has four; its detached western 'Pla Lo' part is Tambon Kho Khieo. Script now splits it (R/phutai_preface_four_maps_20261215.R): Kham Bo 132 (5), Kho Khieo 279 (3: Khok Kho Khieo, Khok Dong Bang, Kham Bo village), Pla Lo 161 (6), Waritchaphum 223 (8), Nong Lat empty. Preface bullet (c), figure and Places source updated; 'puts Kham Bo village in Pla Lo' claim removed. To confirm with Kim.
+
+### Kim, 2026-12-15 16:25 (verbatim)
+I think this is OK now. Thanks for the careful checking. Given our resources, this works. We can leave this as settled.
+- Rulings: Preface choropleth with five tambons (Kho Khieo split per slide 22) SETTLED; village assignment accepted as is.
+
+### Kim, 2026-12-15 16:34 (verbatim)
+Now that we have a full draft, I have several concerns. Mostly, I want this document to fit with the other two since they have been called a "trilogy". The biggest difference is the R code. With the other documents, the essential code was made into functions and these functions were gathered into a package. This lets the reader use the code by supplying values to the parameters; as it is, your code makes the adaptation quite difficult. I'd suggest that you view the structure of S3, for example, to see how this was done. While thinking about this, I guess we also neglected to mention this is the third of the trilogy (Measurements Require Categories & Stretches, Spells and Snaps as the other two). The other big overall thing is the structure needs to become an HTML document that we can move to my website. You probably know all of this, but I'm repeating it here so we're clear on what's ahead.
+- Rulings: next phase = trilogy fit. (1) Essential code becomes functions gathered in a package, as in S3 (reader supplies parameter values); study S3's structure. (2) State that MWT is the third of the trilogy, with MRC and S3. (3) Convert to an HTML document for Kim's website.
+
+- Claude read S3's structure: Quarto book (_quarto.yml: index = Preface, prologue, 3 parts, closing, appendices A figure catalog + B moving pictures; code-fold; chunks eval:false showing short spellr calls; PNGs pre-rendered). spellr: getters (ghcn_daily...), computations, one fig_* per figure, bundled data, man/, tests; GitHub kimbridges/spellr; published at kimbridges-documents /s3/. S3 Preface already says 'The third will take up boundaries in space' and has a joint-authorship paragraph. MRC: same book format, subtitle 'Boundaries in value'. MWT has 47 scripts in R/; tessellr (Voronoi document) already holds tile functions.
+- Claude plan (NOT ruled): (1) MWT package -- name Kim's call; depends on tessellr for tiles; getters, computations, fig_* per figure, small bundled data (Phu Tai villages, IBP transect digitized); pilot on one chapter first, as S3 did. (2) Quarto book in Projects/MWT mirroring S3: index = Preface, prologue, Parts I-III, appendices (figure catalog; moving pictures: projection morph etc.). (3) Trilogy framing in the Preface: third of three, subtitle 'Boundaries in space', joint-authorship paragraph. (4) Publish to kimbridges-documents. Questions: package name; subtitle; Closing chapter (S3 has one, MRC does not); cover/logo art. Noted: S3's book title is 'Spells, Stretches and Snaps' (Kim's message had 'Stretches, Spells and Snaps').
+
+### Kim, 2026-12-15 16:43 (verbatim)
+You've got it all correct! Those are the tasks. Here are the decisions: 1. Package name - tilesr. 2. Subtitle - Boundaries in space is correct. It matches nicely. 3. We should consider an ending chapter. That's something I'll think about, so let's leave that open for now. 4. Cover and Logo - I'll work on that; it's something I do. S3 title: You're right, it is "Spells, Stretches and Snaps". My bad. A comment about the functions in the package. It would be worth looking at each one to see if it is generalizable (i.e., has useful parameters) and not just locked into creating the specific figure. These functions are meant to be used for other mapping purposes. Not all fit that category, of course. But where they can, they should be structured (and documented) to allow broader use. We can discuss this as we go if that's necessary.
+- Rulings: plan accepted (package; Quarto book like S3; trilogy framing; publish). Package name tilesr. Subtitle 'Boundaries in space'. Closing chapter: open (Kim thinking). Cover and logo: Kim. S3 title confirmed 'Spells, Stretches and Snaps'. Package design rule: review each function for generality -- useful parameters and documentation for other mapping uses, not locked to one figure, where that fits.
+
+- Result: draft package plan written to Projects/MWT/tilesr_plan_20261215.md (NOT ruled): 14 general functions, ~24 fig_* functions, 4 animations, bundled data; pilot = the Preface Phu Tai figure.
+
+### Kim, 2026-12-15 16:48 (verbatim)
+Let's start the pilot now. Your analysis of the functions is very good! And, thanks for remembering we have some really, really good animations. We need to make sure that they are included and that people can find them.
+- Rulings: function analysis accepted ('very good'); start the tilesr pilot (Preface figure). The animations must be included and easy to find.
+
+### Result, 2026-12-15: tilesr pilot
+- Package G:/My Drive/Projects/tilesr (v0.0.1, installed; 7 tests pass): utm_crs, study_hull, get_dem (elevatr, cached), get_admin_areas (GADM via geodata; fetched, not shipped -- GADM forbids redistribution), hillshade (multidirectional, exaggeration, stretch, gamma), interpolate_surface (IDW, masked), summarise_in_areas (count/summary, denominator 'area_km2' or a column, per), split_area_part (repair a borrowed boundary: the Kho Khieo case), value_classes (shared legend classes), fig_points_four_ways (any points + value; areas optional -> hexagons; dem optional). Data: phutai_villages (plants = village mean; mean 193). Imports tessellr::tile_points.
+- Reader code: MWT/R/preface_four_maps_tilesr_20261215.R (about 12 lines) -> figures/phutai_four_maps_tilesr_20261215.png; Preface figure and script row updated. Generality test: sp::meuse zinc (155 samples, default hexagons, no relief) drew correctly.
+- Fixes during the pilot: utm_crs for a single point; patchwork operators replaced by wrap_plots; ggnewscale dropped (hill shading drawn as an RGB image); one shared class legend; short panel titles with wrapped subtitles. Package files written in the container and committed via C:/temp (the R tool refuses code whose text looks like a shell call).
+- Animations: Kim -- must be included and easy to find (appendix + links from chapters; NOT yet built).
+
+### Kim, 2026-12-15 17:20 (verbatim)
+This is going well. I like the confirmation figure. It is time to work through the chapters general functions. Let's keep this going.
+- Rulings: pilot accepted, including the Meuse confirmation figure. Next: the chapters' general functions, in book order.
+
+### Result, 2026-12-15: tilesr chapters 1-4 (general functions)
+- tilesr now 40-odd exported functions, 20 tests passing. Reader scripts in MWT/R/*_tilesr_20261215.R; figures in MWT/figures/*_tilesr_20261215.png. Each checked against the original:
+  - ch.1/ch.9: fig_four_kinds(), fig_decision_tree(); schematic_points/districts/frame/items(); interpolate_surface(method = 'loess'). Figures match.
+  - ch.2: fig_point_map(), match_places(), check_points_in_areas() (rule changed: within tolerance = 'near'; St. Louis 209 m outside Missouri on Natural Earth -> near), records_per() (28% multi-fill days), equal_area_crs(); data twored_stops (294).
+  - ch.3: line_network(), tiles_along_line(), share_in_tiles(), compare_to_expected(), unroll_line(), fig_line_tiles(), fig_unrolled(), get_gbif_points(); exact match (359 places; 1,523 / 1,757 sites; 25 more, 10 fewer). Yap: get_tide_hourly() (any UHSLC gauge), sun_times(), low_water_hours(), fig_tide_hours(); 310 h, 78 in daylight (match).
+  - ch.4: street_network(), network_tiles(), fig_line_vs_network() -- Snow exact (359 / 381 / 93 switched / 50.7 expected). code_text(), tile_profiles(), profile_reliability(), fig_profile_grid(), along_line_distance(); data seagrass_vocabulary -- habitat exact (719 texts, 144 tiles, 1.7 vs 4.4 facets; single 0.35); split-half median 0.63 vs 0.61 (random splits in a different tile order -- doc text to follow the code when the book is built). Also written, not yet run on the lichens: hex_tiles(), distance_raster(), raster_cells(), expected_from_covariates(), tile_points_by_part(), dissimilarity_null(), fig_tile_ratio().
+- Open for tilesr: lichen figures (need the Hawaii_lichens precision classifier and rasters; decide what is bundled); Z. marina drift figure; seagrass schematic + depth profiles; chapters 5-11.
+
+### Kim, 2026-12-15 18:06 (verbatim)
+Let's do the session close. Yes, it has been a long day. We'll pick it up again tomorrow.
+- Rulings: session close; resume tilesr tomorrow.
+
 ## Next
 
 Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.

@@ -1,5 +1,5 @@
 # PKM Health Report
-_Generated 2026-12-14 21:07 by pkm_health.R. Regenerate; do not edit._
+_Generated 2026-12-15 18:08 by pkm_health.R. Regenerate; do not edit._
 
 ## Summary
 
@@ -8,12 +8,12 @@ _Generated 2026-12-14 21:07 by pkm_health.R. Regenerate; do not edit._
 - **Rendered pages with no source:** 0
 - **Broken _Log: pointers:** 0  |  **orphaned log files:** 0
 - **Projects drifting from their code:** 0
-- **Files over size budget:** 2
-- **Active Focus block:** 2.8 KB (budget 6)
+- **Files over size budget:** 3
+- **Active Focus block:** 3.2 KB (budget 6)
 - **Venues without a source repo:** 5 of 5
 - **Repo/clone mismatches:** 0
 - **Legacy pages awaiting account deletion:** 58
-- **Build scratch in C:/temp:** 10 folder(s), 597 MB
+- **Build scratch in C:/temp:** 10 folder(s), 686 MB
 
 ## Reconciliation failures
 
@@ -32,13 +32,14 @@ None.
 | file | class | kb | budget_kb | over | splittable |
 |---|---|---|---|---|---|
 | ideas_three_documents.md | REFERENCE | 296.3 | 200 | 96.3 | FALSE |
-| project_index.md | HOT |  32.4 |  30 |  2.4 | FALSE |
+| ideas_MWT.md | REFERENCE | 203.3 | 200 |  3.3 | FALSE |
+| project_index.md | HOT |  32.8 |  30 |  2.8 | FALSE |
 
 ## Active Focus size
 
 | line | kb | budget_kb | over |
 |---|---|---|---|
-| 8 | 2.8 | 6 | -3.2 |
+| 8 | 3.2 | 6 | -2.8 |
 
 ## Venues without a source repo
 
@@ -58,16 +59,16 @@ None.
 
 | folder | age_days | MB | past_threshold |
 |---|---|---|---|
-| cherry_20261125 | 0.0 | 269 | FALSE |
-| fuller_rearrange_frames | 3.4 |  96 | FALSE |
-| phzm | 5.4 |  72 | FALSE |
-| fuller_frames | 5.0 |  46 | FALSE |
-| fuller_belt_frames | 3.4 |  45 | FALSE |
-| lichens_20261205 | 8.5 |  41 | FALSE |
-| mwt_yap | 0.4 |  17 | FALSE |
-| worldclim_cache | 5.2 |   8 | FALSE |
-| morph_frames | 5.2 |   3 | FALSE |
-| mwt_tree | 3.4 |   0 | FALSE |
+| cherry_20261125 | 0.0 | 358 | FALSE |
+| fuller_rearrange_frames | 4.3 |  96 | FALSE |
+| phzm | 6.3 |  72 | FALSE |
+| fuller_frames | 5.9 |  46 | FALSE |
+| fuller_belt_frames | 4.3 |  45 | FALSE |
+| lichens_20261205 | 9.4 |  41 | FALSE |
+| mwt_yap | 1.3 |  17 | FALSE |
+| worldclim_cache | 6.0 |   8 | FALSE |
+| morph_frames | 6.0 |   3 | FALSE |
+| mwt_tree | 4.3 |   0 | FALSE |
 
 ## Legacy pages by platform
 
@@ -83,4 +84,4 @@ None.
 None.
 
 ---
-_Ran in 95.6 s._
+_Ran in 92.7 s._

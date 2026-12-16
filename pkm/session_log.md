@@ -11,6 +11,24 @@ Mechanism 4.
 
 ---
 
+## 2026-12-15 -- MWT: every part drafted (ch.4 reorganized, ch.7, 10, 11, Prologue, Preface); title 'The Missing Maps: Boundaries in space'; companion package tilesr begun, chapters 1-4
+
+**Date / duration:** 2026-12-15 (Tuesday), about 10:28-12:09 and 14:09-18:06 HST.
+
+**Active focus:** MWT throughout. Lichens wait on Cliff Smith.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`; text in the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu):**
+- **Kim edited the doc himself:** Cox (ch.6), Fuller (ch.8), the Army-map centering (ch.8).
+- **Seagrass story ordered:** location material moved to ch.3 (Kim's beach story, St. Croix photo, drift test); ch.4 renamed 'Tiles as containers', example 3 = habitat notes.
+- **Drafted:** ch.10 (Kipuka Puaulu testing ground), ch.11 (Kim's IRP story; communities or a continuum; 'the answer was really a map question'), ch.7 Relief (Kim's story of the Physical Science building, Ev Wingert, Tom Patterson's shaded map; HVNP, 1x vs 5x, Zimmerman's view), Prologue 'The Pacific, twice' (the 1978 map without lines; Jane Wingert's 2010 map; Kim's ending on trying the code), Preface (two assumptions; Phu Tai drawn four ways; how to read it; the title).
+- **Rulings:** title 'The Missing Maps' (maps not made); subtitle 'Boundaries in space'; MWT is the third of the trilogy (MRC, S3); Phu Tai four-panel figure in the Preface with a choropleth by tambon replacing the bars; village mean 193; five tambons per Kim's slide 22 (Kho Khieo split from GADM's Pla Lo), settled.
+- **Trilogy fit (Kim 16:34):** essential code into a package as with S3; HTML book for the website. Package named **tilesr**; generality rule: useful, documented parameters. Closing chapter open; cover and logo Kim.
+- **tilesr v0.0.1 (`Projects\tilesr`):** pilot (Preface figure; Meuse zinc generality test), then chapters 1-4. Original figures reproduced exactly: four kinds, decision tree, TwoRed stops, seagrass shore tiles (359 places; 1,523 / 1,757 sites), Yap low tides (310 h, 78 daylight), Snow (359 / 381 / 93), habitat profiles (719 texts, 144 tiles). 20 tests pass. Reader scripts `MWT\R\*_tilesr_20261215.R`; plan `MWT\tilesr_plan_20261215.md`.
+
+**Open / next:** tilesr from ch.4 (lichen figures; Z. marina drift; seagrass schematic and depth profiles), then ch.5-11; animations appendix; then the Quarto book and publication. Permissions: Zimmerman drawing, SPC map. Confirm Phu Tai village data may go public with tilesr.
+
+---
+
 ## 2026-12-14 -- MWT: Yap low tides recomputed from the gauge; seagrass text for ch.3 and ch.4; chapters 1, 2, 5, 6, 8 and 9 drafted in the Claude Doc
 
 **Date / duration:** 2026-12-14 (Monday), about 10:57-11:54 and 19:27-21:05 HST.

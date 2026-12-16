@@ -1,5 +1,8 @@
 # Focus History and Change Log
 
+<!-- superseded 2026-12-15 (every part drafted; title The Missing Maps; tilesr package begun) -->
+**Active Focus (2026-12-14 21:05): MWT -- *Maps with Tiles*, DRAFTING (`proj_MWT.md`; ideas `ideas_MWT.md`; draft text in the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu, one tab per chapter). Drafted: ch.1, 2, 3 (seagrass), 4 (Snow, lichens, seagrass), 5, 6, 8, 9. Still to draft: ch.7, 10, 11; the Prologue near the end, then the title. Lichens wait on Cliff Smith (`ideas_lichens.md`). The superseded blocks are in `logs/focus_history.md`.**
+
 <!-- superseded 2026-12-14 (MWT formal intake 2026-12-11, proj_MWT.md; drafting began 2026-12-14) -->
 **Active Focus (2026-12-08 15:17): MWT -- *Maps with Tiles* (capture; `ideas_MWT.md`, folder `Projects\MWT`). Kim: 'Let's go back to MWT. We can do the lichens with tiles example now.' First: rerun the lichen tiles and eras on the refined georeferencing of 12-08 (`Hawaii_lichens\data\georef_all_records_20261208.csv`: duplicate rule, bog anchors, Kipuka Ki LSU point). Lichens georeferencing paused: the 76-place review Sheet and the 'situation radius' idea wait for Kim's talk with Cliff (`ideas_lichens.md`). The superseded blocks are in `logs/focus_history.md`.**
 
