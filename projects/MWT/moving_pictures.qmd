@@ -1,0 +1,61 @@
+# Moving Pictures
+
+Some ideas are easier to see in motion. This appendix collects the animations made for chapter 8. Unlike the figures in the chapters, they aren't drawn by a single call to a tilesr function. The Mercator morph comes from `morph_projections()`; the three Fuller animations come from standalone R scripts in the document's `R` folder, named under each one. Their folding functions will move to a separate package for Fuller-style maps.
+
+The videos can be paused and scrubbed. Stopping on a single frame is often the best way to read them.
+
+## Mercator into Equal Earth
+
+::: {#fig-anim-morph}
+{{< video figures/proj_mercator_to_equalearth_tilesr_20261216.mp4 >}}
+
+Mercator easing into Equal Earth and back. The red circles are all the same size on the globe. Blue: Greenland. Orange: the Democratic Republic of the Congo, about the same area as Greenland.
+:::
+
+Greenland shrinks to about the size of the Democratic Republic of the Congo, which is roughly its true area (chapter 8, @fig-mercator).
+
+```{r}
+#| label: code-anim-morph
+#| eval: false
+#| code-summary: "Show the code for the animation"
+
+## uses `C` from the code for the Mercator and Equal Earth figure in chapter 8
+## Animation: Mercator morphing into Equal Earth and back
+W1 <- trim_latitudes(ne_countries(scale = 110, returnclass = "sf")[, "name"])
+morph_projections(list(land = W1[W1$name != "Greenland", ], drc = W1[W1$name == "Dem. Rep. Congo", ], greenland = W1[W1$name == "Greenland", ], circle = C),
+                  from = "+proj=merc", to = "EPSG:8857", file = file.path(mw, "figures/proj_mercator_to_equalearth_tilesr_20261216"),
+                  colors = c(land = "grey80", drc = "#fdae61", greenland = "#2b83ba"),
+                  labels = c("Mercator: true shapes, false areas", "Morphing between Mercator and Equal Earth", "Equal Earth: true areas"),
+                  note = "Red circles: all the same size on the globe.  Blue: Greenland.  Orange: D.R. Congo (about the same area as Greenland).",
+                  frames_dir = tempdir())
+```
+
+## The route-fitted map unfolding
+
+::: {#fig-anim-route-belt}
+{{< video figures/fuller_route_belt_unfold_20261211.mp4 >}}
+
+The globe opening into the route-fitted Fuller-style map, in which the rocket's great circle is one straight line.
+:::
+
+This is the map of Bucky's answer (@fig-fuller-answer). Script: `fuller_route_belt_animation_20261211.R`.
+
+## The net folding into a globe
+
+::: {#fig-anim-fold}
+{{< video figures/fuller_fold_to_globe_20261209.mp4 >}}
+
+A Fuller-style net folding into an icosahedron, the icosahedron swelling into a sphere, and the globe turning with the rocket's great circle whole.
+:::
+
+Script: `fuller_fold_animation_20261209.R`.
+
+## Three arrangements of the same faces
+
+::: {#fig-anim-rearrange}
+{{< video figures/fuller_rearrange_20261211.mp4 >}}
+
+The 20 faces sliding from one arrangement to another: single ocean, route first and single continent. Every arrangement folds back into the same solid.
+:::
+
+The arrangements are compared in @fig-arrangements. Script: `fuller_rearrange_animation_20261211.R`.

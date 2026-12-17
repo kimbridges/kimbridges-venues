@@ -1237,6 +1237,132 @@ This is going well. I like the confirmation figure. It is time to work through t
 Let's do the session close. Yes, it has been a long day. We'll pick it up again tomorrow.
 - Rulings: session close; resume tilesr tomorrow.
 
+### Kim, 2026-12-16 10:36 (voice, verbatim)
+Can I interrupt you for a second? I'm curious if we still have the I to Rongelap story.
+- Claude: yes -- Kim's 2026-12-02 20:25 telling (verbatim above), the 30 vs 10 mile fuel note, photos and the 2002 packet's caution box; not yet in any chapter (proposed 12-02 as a ch.2 opener, NOT ruled).
+
+### Kim, 2026-12-16 10:37 (voice, verbatim)
+Okay, I see that it's still there. So that's all I needed for right now. Thanks for looking it up. I'm taking a little bit of a break while I run some errands. But if you want to start working on recasting the chapters the way we've been doing the first few, uh, perhaps you can do that while I'm gone.
+- Rulings: continue tilesr (recasting chapters' code into general package functions) while Kim is away.
+
+### Claude, 2026-12-16 11:19 -- tilesr, chapters 5-11 recast while Kim was out (NOT ruled)
+- Package: 89 exported functions; 24 tests pass; R CMD check 0 errors, 0 warnings, 0 notes. Package doc lists the functions by chapter.
+- New files: overlay.R (assign_nearest, class_agreement, fig_overlay, fig_sample_curve), gradient.R (zone_spill, fig_gradient_profiles, fig_zone_spill, fig_gradient_coverage, profile_agreement, fig_profile_crosscheck), projections.R (geodesic_circles, trim_latitudes, fig_world, morph_projections, great_circle, fig_world_route), icosahedron.R (icosahedron, ico_fit_circle, ico_face_of, ico_edge_land, ico_face_land, ico_tree, ico_unfold, ico_turn, ico_project, ico_path, ico_net_layers, fig_ico_map), figures_isopleth.R (fig_isopleth).
+- Changed: summarise_in_areas() gains `by` (areas in several parts) and `point_key` (points that already carry their area); "area_km2" now uses a column of that name if present. Non-ASCII in code escaped.
+- Reader scripts (MWT/R, *_tilesr_20261216.R) and checks against the originals:
+  - ch05 hardiness: counts exact (0,1,2,18,88,183,199,134,93,66,16,30,0); uses each garden's zone from the full-resolution map -- point-in-polygon on the simplified polygons would lose 8 coastal gardens.
+  - ch06 tsunami: Hilo 4.85 h and 15.45 h (exact). ch06 Phu Tai isopleth: same surface (range 52-425), new fig_isopleth().
+  - ch07 relief: HVNP and Big Island 1x/5x and the perspective view match the originals.
+  - ch08 projections: Mercator vs Equal Earth, Pacific split vs centred, and the morph animation (gif+mp4) remade.
+  - ch08 Fuller: 12-09 net, three arrangements (pieces 2/1/7, Paris-Dubai 3/3/1, land cut 39/32/1 thousand km), route belt (spin 30, one piece), rocket line (stretch 1.43/1.59/1.05) -- all as before. Lines now break only at cut edges, so one segment on the 12-09 map breaks where the original drew it joined across a vertex.
+  - ch10 overlay: 55% vs 45% agreement, 70% of boundaries within 50 m (exact).
+  - ch11: transect (13 of 17 species cross zone edges, median 27%) and the cross-check (rho 0.78-1.00) exact.
+- Not recast: the three Fuller animations (fold to globe, rearrange, route-belt unfold) are ~200-line render scripts; they still run from the saved nets. A tilesr ico_fold_animation() is possible (NOT ruled). The Mauna Loa gradient figure was left as is (not yet checked whether a chapter uses it).
+- Still open: ch03 seagrass schematic and depth profiles; ch04 Z. marina drift and lichen figures (data to bundle); animations appendix; Quarto book; Kim's items (closing chapter, cover/logo, permissions, Phu Tai data public, 0.63 vs 0.61, Rongelap placement).
+
+### Kim, 2026-12-16 14:24 (verbatim)
+I'm back, having finished my errands.
+- Rulings: none; Kim returned (Claude's report of the chapters 5-11 work is above).
+
+### Kim, 2026-12-16 14:33 (verbatim)
+Here are my responses to the decision questions. 1. Fuller animations - I can envision a separate project where we plot data on Fuller projection maps, such as species distributions. Would it be helpful to have the animation functions available to allow the additional visualizations? If so, it might be worth adding making the functions. Otherwise, we can leave this as something for the next project as it might better fit into a Fuller-oriented package that includes a set of useful functions for Fuller-type mapping. 2. Lichen figures - Both the lichen and rainfall data will get old pretty fast, so I'd suggest that we only provide a way to get new data. Does that make sense?
+- Rulings: lichen figures -- provide a way to get new data rather than shipping the lichen and rainfall data (Kim's suggestion, asked as a question). Fuller animations: undecided, depends on whether they help a future Fuller-mapping project.
+
+### Kim, 2026-12-16 14:38 (verbatim)
+I agree that building a separate Fuller package is the correct decision. So we won't have the folding functions here. I think your reasoning says we should include both the lichen and rainfall data. That's OK with me.
+- Rulings: Fuller animations and folding functions go to a separate Fuller package, not tilesr. Bundle both the lichen data and the rainfall data in tilesr.
+
+### Claude, 2026-12-16 14:49 -- ch.4 lichen figures recast with bundled data (NOT ruled)
+- Bundled in tilesr (data-raw/hawaii_lichens.R): hawaii_lichens (12,189 GBIF records: 4,378 with coordinates, with radius and precision class; 7,811 georeferenced, 0.25 MB), hawaii_places (563 GNIS populated places), Rainfall Atlas annual grid as inst/extdata, read by hawaii_rainfall() (0.96 MB). Roads (get_roads, TIGER 2023) and elevation (get_dem, zoom 9) are fetched.
+- New functions: records_to_sites, raster_land, get_roads, hawaii_rainfall, fig_expectation_ladder, fig_group_shares; fig_tile_ratio gains none_label and points; tile_points_by_part gains merge_within. 95 exports; 26 tests pass; R CMD check clean.
+- Reader: MWT/R/ch04_lichens_tilesr_20261216.R makes the three ch.4 lichen figures (*_tilesr_20261216.png). Every result in the chapter holds: 417 tiles, 16,862 km2, top 20 tiles 50%; more-than-expected tiles 18/15/16; dissimilarity 0.59/0.54/0.54; roads 41% vs 22% within 250 m, 0.8% vs 3.6% beyond 5 km; town tiles 559, 18 more and 5 fewer; Kokee+Kilauea 6% -> 16% (p = 0.011) and with georeferenced 10% -> 16% (p = 0.031); with georeferenced 51%, 0.55, 19 more, 7 fewer, 41%.
+- Counts differ slightly: records 4,268 vs 4,251, sites 1,450 vs 1,439, counted 1,179 vs 1,170, georeferenced sites added 569 vs 562 (1,748 vs 1,732), eras 83/498/569 vs 83/497/566. Cause checked: the fetched elevation grid is the same where both have values, but the old file was blank along the shore, so 17 coastal records were dropped before. The book text should follow the code when the book is built (as with 0.63 vs 0.61).
+- Licensing to settle before tilesr is public (raised with Kim 2026-12-16): Rainfall Atlas conditions of use not found online (the related ET atlas is non-commercial); GBIF records keep their dataset licenses, and GBIF asks API users to register a derived dataset with a DOI.
+
+### Kim, 2026-12-16 14:53 (verbatim)
+Those chapter 3 and 4 figures can be placed, as is, without needing code. They are not items that would need to be regenerated.
+- Rulings: the seagrass schematic, the depth profiles and the Z. marina drift figure go into the book as static images; no tilesr code for them.
+
+### Kim, 2026-12-16 14:58 (verbatim)
+Before you do that, I'd like to do an examination of the order of the Fuller maps. It seems to me that seeing the final Fuller map (with the straight horizontal line as the Rocket path) shows the power of the projection, and then with the separate tile arrangement you see the different ways the oceans and land can fit together. It may take something more than a simple re-arrangement. I know the story and can understand it, but someone new to the Fuller projection might be confused.
+- Rulings: before the Quarto book, examine the order of the ch.8 Fuller maps (route-fitted map first to show the projection's power, then the arrangements), for readers new to Fuller.
+
+### Claude, 2026-12-16 14:58 -- proposed order for the ch.8 Fuller section (NOT ruled)
+- Now: Bucky's question -> The familiar made unfamiliar (before any Fuller map is shown) -> From one cut to many (icosahedron, 19 kept/11 cut, three arrangements at once, table) -> Choosing the tiles too (route-fitted net) -> rocket line on three projections.
+- Proposed: (1) Bucky's question; (2) The answer: route-fitted map first, with continents labeled and the route-belt unfolding animation (globe to flat); (3) rocket line on three projections right after, as the payoff; (4) The familiar made unfamiliar, now that the reader has seen one; (5) How it is built: icosahedron, gnomonic faces, 19 kept and 11 cut, with the fold-to-globe animation; (6) Same tiles, other arrangements (ocean / route first / continent), closing on the two levers: arranging the tiles vs turning the solid, which is what made the straight line at the start.
+- More than a reorder: continent labels on the first Fuller map; simpler caption for that first map, technical terms moved to section 5; the arrangements figure explained as 'where the breaks fall', route-first panel contrasted with the route-fitted map.
+
+### Kim, 2026-12-16 15:00 (verbatim)
+Yes, this arrangement makes much more sense. It is the logical layout. Let's use your suggestion.
+- Rulings: adopt the proposed ch.8 Fuller order (Bucky's question; route-fitted map first with labels and the unfolding animation; rocket line on three projections; the familiar made unfamiliar; how it is built; other arrangements and the two levers). Claude lays the moves and rewording as suggestions in the doc and redraws the route-fitted map with continent labels.
+
+### Claude, 2026-12-16 15:05 -- ch.8 Fuller order applied in the doc
+- Plain edits (the order Kim adopted 15:00): new section 'The answer, on Fuller's map' after Bucky's question, with the labeled route-fitted map (fuller_route_belt_labeled_tilesr_20261216.png, continents and oceans named) and the route-belt unfolding animation; 'The rocket line on three projections' moved up after it; 'The familiar made unfamiliar' follows; 'From one cut to many' renamed 'How Fuller's map is built', with the fold-to-globe animation; new heading 'Same tiles, other arrangements' over the arrangements text, table and figure; 'Choosing the tiles too' renamed 'The second lever: turning the solid'; its old unlabeled figure removed.
+- Two suggestions waiting for Kim (NOT ruled): 'The straight line at the start of this story needed a second lever' in place of 'A straight line needs one more choice'; ': the map shown with Bucky's answer' added after 'the rocket line stays straight across it'.
+- Not yet updated: the chapter's Data and code table still lists the 20261209/20261211 scripts (to follow at the Quarto build).
+
+### Kim, 2026-12-16 15:08 (verbatim)
+I accept both of the suggestions. They are useful. I have one more general editing request. My style guidelines say that I prefer to use conjunctions (e.g., "It's" and "I've") in the writing. My objective is to make the writing more casual and this seems to be a way it's done in these documents. Does that make sense?
+- Rulings: accept both ch.8 suggestions. Style: prefer contractions (it's, I've) to make the writing more casual (question to Claude on how to apply).
+
+### Kim, 2026-12-16 15:12 (verbatim)
+You're right about "contractions" (sorry, a "senior moment" just occurred). I agree that they shouldn't be used in table cells and similar places, along with the places where stress is needed. Or quotations. You can do the edit directly and simply let me know the short list of changes.
+- Rulings: contractions in running text, edited directly (no suggestions), with a short list of changes; not in table cells, captions and similar places, not where stress is needed, not in quotations.
+
+### Claude, 2026-12-16 15:13 -- contractions applied in the doc (all 13 tabs, direct edits)
+- 57 contractions in running text; none in tables, captions, data lists, quotations or stressed denials. Prologue: no change (already in Kim's voice). Kept for stress: 'The residents did not move; the cells did' (ch.5), 'what did not make one?' (ch.2), 'That is a tile.' (ch.3), 'Tom is, indeed' (ch.7).
+- Per tab: Preface 1, ch.1 4, ch.2 6, ch.3 9, ch.4 3, ch.5 7, ch.6 2, ch.7 2, ch.8 6, ch.9 2, ch.10 12, ch.11 3.
+
+### Kim, 2026-12-16 15:16 (verbatim)
+the changes are just what I wanted. Thanks. That makes me more comfortable with the text. I think we're now ready to move forward with the QMD document. Right?
+- Rulings: contractions accepted as done; move on to the Quarto (QMD) book.
+
+### Kim, 2026-12-16 15:17 (verbatim)
+How about these two files as the cover and logo art? [two images attached: MWT_logo_art.png (square, a hand shading Hawai'i Island in pencil) and MWT_cover_art.png (the full drawing on a desk, titled The Missing Maps)]
+- Rulings: cover = MWT_cover_art.png, logo = MWT_logo_art.png (Kim's proposal; saved to MWT/book).
+
+### Kim, 2026-12-16 15:19 (verbatim)
+The tighter crop for the logo is fine.
+- Rulings: logo = the tight crop (MWT_logo_crop.png).
+
+### Claude progress, 2026-12-16 ~15:45 (NOT ruled)
+- Quarto book built at MWT root (mirrors S3; figures/ and photos/ already there): _quarto.yml, index/prologue/few_kinds + 3 parts (ch2-6, ch7-8, ch9-11), closing.qmd placeholder, appendix.qmd (Catalog), moving_pictures.qmd (4 mp4s). Cover MWT_cover_art.png, logo MWT_logo_crop.png. Text exported from the Claude Doc 12-16 (with contractions). 33 figures; eval:false code chunks cut from the *_tilesr_2026121[56].R readers; static: SPC 2010 map (photos/spc_pacific_2010.png, rendered from SPC_map_revisited.pdf), St Croix photo, Z. marina drift, seagrass schematic, depth profiles, Whittaker reference. Ch8 gif placeholders -> links to Appendix B. Script tables updated to tilesr readers. Rendered with quarto 1.8.27: no unresolved crossrefs, no missing images. Generator: container /home/claude/build/make_qmd.py.
+- Still open: Preface trilogy paragraph + joint-authorship line; closing (Kim); publish; code chunks read local data/ and ../Voronoi files.
+
+### Kim, 2026-12-16 16:05 (verbatim)
+I've looked through a few of the chapter in the HTML format. Overall, the document is looking good. However, there are quite a few small changes needed. In the Preface, we do need to trilogy paragraph (I can add something in a moment) and the joint authorship statement (like S3) needs to be added. The text next to the main picture needs to flow so there is text next to the cover picture (that matches the other documents). In the following chapters, there is still a sentence or so following the chapter title that states the intent of the chapter; these are not needed. At the end of each chapter, there are still references to R code (which we've replaced with the drop-down menus). We need to attend to these changes. I'll be working on a "Trilogy" paragraph in the meantime.
+- Rulings: Preface gets joint-authorship statement (as S3) and Kim's trilogy paragraph; preface text flows beside the cover; drop the intent sentence(s) under chapter titles; drop end-of-chapter R script references.
+
+### Claude progress, 2026-12-16 ~16:30 (NOT ruled)
+- Done per Kim 16:05: Preface headings before the sources removed (as S3) and its figure set to body width (a column-outset figure made the section a grid and blocked the float), so the text now flows beside the cover; joint-authorship paragraph added (S3 wording, tilesr); trilogy placeholder for Kim's paragraph; 'How to read it' sentence now points to the code dropdowns. Intent sentence under each chapter title dropped (ch1-3, 5-11; ch4 had none). End-of-chapter script tables and R-file references removed in every chapter (ch3, ch4, ch8 code blocks; ch9 'Code' section; ch10 Script bullet; ch2 Smart_Car figure path); 'Data and code' headings now 'Data and sources' (ch3 'Limitations and sources'). Appendix B still names the three standalone Fuller animation scripts. Re-rendered and checked. Edits live in the build script; the Claude Doc itself unchanged.
+
+### Kim, 2026-12-16 16:32 (verbatim)
+A Trilogy. This document and two companion documents, "Measurements Require Categories" (MRC) and "Spells, Stretches & Snaps" (S3), were written at the end of my research career. In part, these document are a retrospective of my past research. You'll find hints in the text of things that grabbed my interest and sometimes the people who were with me on this adventure. But I intend these documents to do more. I joined with Anthropic's Claude to take on many of the problems that I investigated long ago. The goal is to show how to work in the same area with the help of an AI collaborator. Each of the three documents is a facet of my long-time interests. MRC shows how to interpret measurement data. S3 is, in a way, my prodding ecologists to reclaim a section of the time spectrum. Here, in this document, I'm saying that we should be doing more, and better, mapping. Alongside the documents is R code, packaged to help in other studies. I consider this an essential pairing; what you can do is matched with how to do it. The trilogy is dense. The stories are incomplete. Don't expect research results. Look, instead, for suggestions on how you can now think about problems. An AI collaborator was necessary for me to create the demonstrations. The R code may let you proceed on your own. Don't, however, neglect the importance of a digital colleague. [This can be modified. I see it as several paragraphs.]
+- Rulings: Kim's trilogy text goes in the Preface (may be modified; several paragraphs).
+
+### Kim, 2026-12-16 16:46 (verbatim)
+One other change is needed in the Preface. The explanation of the borders in the choropleth example is way too complicated and it really slows down the flow. Can't we just say something like the borders, as we've drawn them here, come as close to the government data as our records allow.
+- Rulings: Preface choropleth bullet simplified to one sentence on the borders; the Kho Khieo detail stays in Data and sources.
+
+### Kim, 2026-12-16 16:52 (verbatim)
+That's much better. Thanks. As I was reading chapter by chapter, I noticed that I really didn't know what a "tile map" is (aside from seeing the example in the Preface). Perhaps we need a really simple example fairly early (e.g., points in a square frame with tiles of a few colors matching labels on the points). This, with a brief explanation, should help with the understanding. What do you think about this?
+- Claude suggestion (NOT ruled): yes; a three-panel figure in ch.1 'The missing map' section (labeled points in a square; the halfway line between two neighbors; the tiles colored by label, same-label tiles merging into regions), a short explanation, and a new tilesr function fig_tile_basics().
+
+### Kim, 2026-12-16 16:55 (verbatim)
+Yes, that's it exactly. In this example, can the code show some data input, too. (You likely know my style of data input, if not, I'll show you.)
+- Rulings: build the ch.1 tile-basics figure (three panels, fig_tile_basics()) as proposed; its code shows the data input in Kim's style (aligned read_csv text block).
+
+### Claude progress, 2026-12-16 ~17:25 (NOT ruled)
+- Ch.1 tile-basics figure done: tilesr gains tile_labeled_points() and fig_tile_basics() (R/figures_tile_basics.R, test-tile-basics.R; listed under 'The four kinds' in ?tilesr). Reader MWT/R/ch01_tile_basics_tilesr_20261216.R enters 10 points (p1-p10, labels A/B/C, 10 x 10 square) with Kim's aligned read_csv block, prints them, draws figures/tile_basics_tilesr_20261216.png (pair p3-p5; colors as the four-kinds grid). Inserted at the start of ch.1 'The missing map' with a short explanation (Figure 1.2); Catalog entry added. tilesr: 27 tests pass; R CMD check 0/0/0. Book re-rendered, no unresolved refs.
+
+### Kim, 2026-12-16 18:01 (verbatim)
+Excellent. Now I'm going to take a break. When I return, I'll go through all the chapters. I think we should close the PKM now. The progress was very good. I should know, when I return, whether we need a Conclusions chapter or now. Thanks for today's help.
+- Rulings: close the PKM session. Next: Kim reads all chapters; decides whether a Conclusions chapter is needed.
+
+### Kim, 2026-12-16 18:02 (verbatim)
+now should have been "not".
+- Rulings: correction to 18:01 -- 'whether we need a Conclusions chapter or not'.
+
 ## Next
 
 Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.

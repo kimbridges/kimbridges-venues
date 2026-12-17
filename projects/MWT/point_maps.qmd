@@ -1,0 +1,68 @@
+# Point maps
+
+```{r}
+#| label: setup-point-maps
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## TwoRed's fuel stops
+
+TwoRed is our Smart car, and the map shows every one of its 294 fuel stops across North America: four transcontinental crossings, the Alaska Highway running up the left, the Maritimes at the top right.
+
+Each point represents effort, the day's drive, and decisions: the route to take, how far to go. In a real sense there is an emotional attachment to each point. Seeing a point recalls memories of the drive to it.
+
+Placing the points on a map was important because each point needed a context. A list of the cities where we stopped for fuel isn’t enough. The points are a history: a visual record that carries layers of memories.
+
+![TwoRed's 294 fuel stops across North America, with no route lines between them](figures/twored_stops_tilesr_20261215.png){#fig-twored width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-twored
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+stops <- sf::st_as_sf(twored_stops, coords = c("lon", "lat"), crs = 4326)
+
+## context: states and provinces (Natural Earth), without Hawaii
+ctx <- rnaturalearth::ne_states(country = c("United States of America", "Canada"), returnclass = "sf")
+ctx <- ctx[ctx$postal != "HI", ]
+
+## a dot is a purchase, not a day
+records_per(twored_stops$date)$share_multi
+
+## does every dot fall in the state its record names?
+attr(check_points_in_areas(stops, "state", ctx, "postal", tolerance = 2000), "summary")
+
+## the map: dots only, no route lines
+albers <- sf::st_crs("+proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +datum=WGS84 +units=m +no_defs")
+p <- fig_point_map(stops, ctx, crs = albers)
+ggplot2::ggsave("figures/twored_stops_tilesr_20261215.png", p,
+                width = 7.4, height = 5.4, dpi = 200, bg = "white")
+```
+
+## What a dot is, and what it isn't
+
+A point map fills nothing between its points, and that rule is a discipline. The roads between TwoRed's stops weren’t recorded, so no route lines are drawn: drawing them would be inventing evidence.
+
+The dots need the same care. A dot isn’t a day; it’s a transaction, and the two line up only when a day needed exactly one tank. On 28% of TwoRed's fueling days there was more than one fill. Nor is the map a record of where the car went. It records where a driver bought fuel. TwoRed crossed British Columbia twice and never bought anything there, so the province has no dot.
+
+Every point map asks the same question of its dots: what event made this point, and what did not make one?
+
+## A missing dot looks like absence
+
+A point can’t be drawn until it has coordinates, and a fuel log holds city names. At first the project's gazetteer placed 78% of TwoRed's fills. A point map then would have shown the gaps in the gazetteer as if they were gaps in the travel, so the book's map of where the cars reached is a choropleth of states.
+
+The last 116 cities were placed later, and each was checked against the state the log named: 111 fell inside it, 5 were on the coast within 1.8 km, and none was wrong. The check also turned up 14 errors in the gazetteer itself. Only then did every one of the cars' fills have a dot.
+
+On a point map an empty place says nothing was there. Before trusting that, make sure every record was placed. The same care runs through the lichen and seagrass records of chapters 3 and 4, where old labels give a place name and the point has to be worked out.
+
+## Where the point map hands off
+
+A point map answers "where?" one record at a time. It begins to fail when the question is about the space between the points. Thousands of dots overlap until their density can’t be read, and a reader's eye starts to fill the gaps the map refused to fill. Those are the questions for the other kinds: extend each point into the area nearest it (chapter 3), count what falls in each area (chapter 4), or pour the points into areas that already matter (chapter 5).
+
+## Source {.unnumbered}
+
+The map and the numbers come from *Smart Car*, the chapter "Two constellations" ([kimbridges-documents](https://kimbridges-documents.netlify.app/smart_car/)).

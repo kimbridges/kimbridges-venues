@@ -1,0 +1,64 @@
+# Preface {.unnumbered}
+
+This document rests on two assumptions. The first is that maps come in four basic kinds, and that one of them, the tile map, has been neglected. The second is that it should show visualizations that were difficult to make in the past but are now both practical and useful.
+
+The four kinds are easiest to meet on a single set of data. In the Phu Tai villages of Waritchaphum District, Sakon Nakhon Province, in northeastern Thailand, children, adults and older people were asked how many plants they knew. There were 53 interviews in 22 villages. Will McClatchey supervised the data collection, and many university students did the interviews. The village averages run from 52 plants (Nong Paen) to 426 (Huai Bang); the mean of the 22 is 193.
+
+The figure draws those numbers four ways.
+
+- **Point map (a).** Each village is a circle sized by the plants named there. Nothing fills the space between villages.
+- **Tile map (b).** Each village claims the area nearer to it than to any other village. For these data, I find tiles work best: each village holds its own area.
+- **Choropleth map (c).** The villages are averaged within subdistricts (tambōn) drawn by the government, not by the data: Kham Bo 132, Pla Lo 161, Waritchaphum 223, Kho Khieo 279. Huai Bang's 426 and Khon Khwang's 87 both disappear into Waritchaphum's 223. The borders, as we've drawn them here, come as close to the government's as our records allow.
+- **Isopleth map (d).** A surface is estimated between the villages. It fills every place with a value, including places where no one was asked, and it rings single villages with bull's-eyes.
+
+![Phu Tai plant knowledge as a point map (a), a tile map (b), a choropleth by subdistrict (c) and an isopleth map (d), drawn with tilesr](figures/phutai_four_maps_tilesr_20261215.png){#fig-phutai-four width=100% fig-align="center"}
+
+```{r}
+#| label: code-phutai-four
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the villages, in meters (UTM)
+v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+v <- sf::st_transform(v, utm_crs(v))
+
+## subdistricts (tambon) from GADM; it draws Pla Lo in two pieces, and the
+## district map from the research planning visit shows the western one as Kho Khieo
+tambons <- get_admin_areas("THA", level = 3, within = "Waritchaphum")
+tambons <- split_area_part(tambons, "area_name", "Pla Lo",
+                           at = v[v$name == "Khok Kho Khieo", ], new_name = "Kho Khieo")
+
+## elevation for the shading
+dem <- get_dem(sf::st_buffer(study_hull(v, 2500), 2500), zoom = 12)
+
+## one set of points, four kinds of map
+p <- fig_points_four_ways(v, "plants", areas = tambons, area_label = "area_name", dem = dem,
+                          breaks = c(100, 150, 200, 300), value_title = "Plants named",
+                          noun = c("village", "villages"), point_label = "name",
+                          title = "Phu Tai plant knowledge, Waritchaphum District, Sakon Nakhon, Thailand: one dataset, four kinds of map")
+ggplot2::ggsave("figures/phutai_four_maps_tilesr_20261215.png", p,
+                width = 7.2, height = 7.8, dpi = 300, bg = "white")
+```
+
+Each map answers a different question: where the interviews were, what area each village speaks for, what an official boundary does to the data, and what a smooth surface claims. Chapter 1 defines the four kinds, and chapters 2 to 6 take them one at a time.
+
+The chapters mix method with stories from my own work, told in the first person. Every chapter ends with its data and sources, and the R code behind each figure is one click away, in a dropdown under it. The code is there to be used: once you’ve seen a visualization, the quickest way to understand it is to try it on your own data.
+
+The title is *The Missing Maps*. They weren't lost maps; they were maps that weren't made. The tile map is the clearest case. Others were too difficult to make, because of the computing they needed or because the data, especially large amounts of data, were hard to get. Both barriers have fallen, and this document makes some of those maps.
+
+## A trilogy
+
+This document and two companion documents, *Measurements Require Categories* (MRC) and *Spells, Stretches and Snaps* (S3), were written at the end of my research career. In part, these documents are a retrospective of my past research. You'll find hints in the text of things that grabbed my interest and sometimes the people who were with me on this adventure.
+
+But I intend these documents to do more. I joined with Anthropic's Claude to take on many of the problems that I investigated long ago. The goal is to show how to work in the same area with the help of an AI collaborator. Each of the three documents is a facet of my long-time interests. MRC shows how to interpret measurement data. S3 is, in a way, my prodding ecologists to reclaim a section of the time spectrum. Here, in this document, I'm saying that we should be doing more, and better, mapping.
+
+Alongside the documents is R code, packaged to help in other studies. I consider this an essential pairing; what you can do is matched with how to do it.
+
+The trilogy is dense. The stories are incomplete. Don't expect research results. Look, instead, for suggestions on how you can now think about problems. An AI collaborator was necessary for me to create the demonstrations. The R code may let you proceed on your own. Don't, however, neglect the importance of a digital colleague.
+
+This document was written jointly by me and Claude, an AI model made by Anthropic. Claude helped find and check the data, build the figures and the tilesr package, and draft the text.
+
+## Data and sources {.unnumbered}
+
+- **Interviews.** Phu Tai plant-knowledge interviews (Phutai\_extracted\_data.xlsx; Total = plants named per interview). Village values are means over each village's interviews; the mean over all 53 interviews is 184.
+- **Places.** Village positions from relative coordinates fitted to six villages in OpenStreetMap (residuals about 0.5 km). Subdistricts from GADM 4.1, level 3, with Tambon Kho Khieo split from GADM's Pla Lo to match the district map in PhutaiBotany.ppt (slide 22). Elevation from AWS Terrain Tiles via elevatr.

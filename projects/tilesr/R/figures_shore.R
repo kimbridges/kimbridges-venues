@@ -3,8 +3,8 @@
 ## ratio classes for counts against expectation
 ratio_classes <- function(observed, expected) {
   r <- ifelse(observed < 0.5, NA, observed / expected)
-  k <- cut(r, c(0, 0.5, 2, 5, Inf), labels = c("< 0.5", "0.5–2", "2–5", "> 5"), right = FALSE)
-  factor(ifelse(is.na(k), "None", as.character(k)), levels = c("None", "< 0.5", "0.5–2", "2–5", "> 5"))
+  k <- cut(r, c(0, 0.5, 2, 5, Inf), labels = c("< 0.5", "0.5\u20132", "2\u20135", "> 5"), right = FALSE)
+  factor(ifelse(is.na(k), "None", as.character(k)), levels = c("None", "< 0.5", "0.5\u20132", "2\u20135", "> 5"))
 }
 
 #' Figure: tiles along a line, colored by count against expectation
@@ -27,12 +27,12 @@ ratio_classes <- function(observed, expected) {
 #' @export
 fig_line_tiles <- function(tiles, observed, size = tiles$places_kept$line_km, context = NULL, n_labels = 9,
                            label_nudge = -230000, xlim = NULL, ylim = NULL, legend = TRUE,
-                           legend_title = "Count ÷ expected\n(line length)", title = NULL) {
+                           legend_title = "Count \u00f7 expected\n(line length)", title = NULL) {
   crs <- tiles$network$crs
   ex <- size / sum(size) * sum(observed)
   s <- tiles$segments
   s$cls <- ratio_classes(observed, ex)[s$owner]
-  pal <- c("None" = "grey80", "< 0.5" = "#92c5de", "0.5–2" = "#fddbc7", "2–5" = "#ef8a62", "> 5" = "#b2182b")
+  pal <- c("None" = "grey80", "< 0.5" = "#92c5de", "0.5\u20132" = "#fddbc7", "2\u20135" = "#ef8a62", "> 5" = "#b2182b")
   pk <- tiles$places_kept
   L <- data.frame(name = pk$tile_name, obs = observed, x = tiles$network$nodes$x[pk$node], y = tiles$network$nodes$y[pk$node])
   L <- L[order(L$obs, decreasing = TRUE), ][seq_len(min(n_labels, nrow(L))), ]

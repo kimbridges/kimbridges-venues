@@ -64,3 +64,48 @@
 #' names(seagrass_vocabulary)
 #' seagrass_vocabulary$Condition
 "seagrass_vocabulary"
+
+#' Lichen records of the Hawaiian Islands
+#'
+#' Hawaiʻi lichen occurrence records from GBIF, in two layers. `"coordinates"`:
+#' the records published with coordinates, each with a radius (its stated
+#' uncertainty, or else the median stated radius for its kind of locality
+#' description; `Inf` where the description names no place, only the state or
+#' only an island). `"georeferenced"`: records published without coordinates
+#' that were placed from their locality text for the lichen report, each with
+#' a calibrated radius. Used in chapter 4 of *The Missing Maps* to count
+#' collecting sites in tiles.
+#'
+#' @format A data frame with 12,189 rows and 15 columns:
+#' \describe{
+#'   \item{key}{GBIF occurrence key.}
+#'   \item{layer}{`"coordinates"` or `"georeferenced"`.}
+#'   \item{lon, lat}{Position, decimal degrees (WGS 84).}
+#'   \item{radius_m}{Uncertainty radius, meters.}
+#'   \item{radius_stated}{Was the radius stated with the record (or by the georeferencing)?}
+#'   \item{precision_class}{Kind of locality description, 0 (none) to 6 (most specific), for the coordinates layer.}
+#'   \item{year}{Year of collection or observation.}
+#'   \item{scientificName, basisOfRecord, institutionCode, datasetKey, recordedBy}{As in GBIF.}
+#'   \item{locality}{Locality text (GBIF `locality`, else `verbatimLocality`).}
+#'   \item{island}{Island.}
+#' }
+#'   The median radius per precision class is in `attr(, "class_median_radius_m")`.
+#' @source GBIF.org occurrence records, downloaded for the lichen report of
+#'   Kim Bridges (working table of 2026-12-05); georeferencing of 2026-12-08.
+#'   Each record keeps the license of its dataset (see `datasetKey` on GBIF);
+#'   cite GBIF and the datasets when reusing the records.
+#' @examples
+#' table(hawaii_lichens$layer)
+"hawaii_lichens"
+
+#' Populated places of the Hawaiian Islands
+#'
+#' Towns and villages of Hawaiʻi from the US Geological Survey's Geographic
+#' Names Information System (GNIS), feature class "Populated Place". Used in
+#' chapter 4 of *The Missing Maps* to draw tiles around towns.
+#'
+#' @format A data frame with 563 rows: `feature_id`, `name`, `county`, `lon`, `lat`.
+#' @source USGS GNIS Domestic Names, Hawaii (file of 2026-11-02). Public domain.
+#' @examples
+#' head(hawaii_places)
+"hawaii_places"

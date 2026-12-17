@@ -1,0 +1,23 @@
+# Prologue: The Pacific, twice {.unnumbered}
+
+## A map without lines
+
+There was a period when I had considerable responsibility that required a knowledge of all the major groups of islands in the Pacific. Questions about where a Pacific nation was located were a common occurrence. I got to travel to many of the countries, either for studies in biogeography or while assembling support for inter-country collaboration on research and education.
+
+At the start I was overwhelmed. I knew there were a lot of Pacific islands. Where do you even start? Then, in 1978, I happened onto a map: the small version of one first made in 1977. It was centered on the Pacific, and it showed how the region was generally divided up. This made sense, and it was but a small task to memorize. From then on I could sketch the relationships of the countries whenever they came up in discussion. To put that in perspective, it would have been hard for me, in those days, to create this map myself. I was lucky to find one.
+
+In the version I used, there were no borders. The country names functioned like data points: they gave me locations, not extents. To visualize the political landscape, I needed boundary lines. I slowly developed my own sense of the functional boundaries as I traveled among the island nations, each country dividing up the Pacific region, just like tiles. Jane Wingert's 2010 version, with the lines drawn in, makes it much easier to understand.
+
+![Political Entities of the Pacific Islands, 2010 version: Pacific-centered, with lines separating the island groups by jurisdiction. Center for Pacific Islands Studies, UH Mānoa; cartography by Manoa Mapworks, Inc.](photos/spc_pacific_2010.png){#fig-pacific-entities width=100% fig-align="center" .column-body-outset}
+
+## From points to tiles
+
+The two versions of the map are this document in miniature. The names on the first are a point map: each says where a country is, not how far it reaches. The boundaries I built in my head extended the points into areas, a tile map. Jane's lines are tiles drawn by judgment, and the map says so: "The solid lines surrounding island groups do not represent territorial boundaries. Their sole purpose is to separate islands by jurisdiction."
+
+## Seeing, then trying
+
+This document shows visualizations that might not be familiar. That's the intent. Once seen, they may stimulate you to try the visualization with your own data. One of the important, and somewhat understated, attributes of this document is that the computer code, in the R language, is available. This simplifies trying a new visualization.
+
+## Sources {.unnumbered}
+
+- **The map.** *Political Entities of the Pacific Islands*, © 2010 Center for Pacific Islands Studies, University of Hawaiʻi at Mānoa, all rights reserved; cartography by Manoa Mapworks, Inc. (Jane Wingert). The original, larger version dates from 1977; Kim used the small version from 1978. Permission to reproduce is to be checked before publication.

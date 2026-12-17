@@ -1,0 +1,57 @@
+project:
+  type: book
+  output-dir: _output
+  resources:
+    - "figures/**/*.mp4"
+
+book:
+  title: "The Missing Maps"
+  subtitle: "Boundaries in space"
+  author:
+    - "K. W. Bridges"
+    - "Claude (Anthropic)"
+  date: today
+  cover-image: MWT_cover_art.png
+  chapters:
+    - index.qmd
+    - prologue.qmd
+    - few_kinds.qmd
+    - part: "What a Map Does with Points"
+      chapters:
+        - point_maps.qmd
+        - seagrass_tiles.qmd
+        - containers.qmd
+        - denominator.qmd
+        - isopleths.qmd
+    - part: "The Surface Under the Map"
+      chapters:
+        - relief.qmd
+        - deceive.qmd
+    - part: "Using and Judging Maps"
+      chapters:
+        - choosing.qmd
+        - overlay.qmd
+        - inverse.qmd
+    - closing.qmd
+  appendices:
+    - appendix.qmd
+    - moving_pictures.qmd
+  navbar:
+    logo: MWT_logo_crop.png
+
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code"
+    embed-resources: false
+
+editor: visual
+
+toc: true
+number-sections: true
+number-depth: 2
+
+execute:
+  warning: false
+  error: false
+  message: false

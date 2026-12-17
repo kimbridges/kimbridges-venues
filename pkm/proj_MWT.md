@@ -1,5 +1,5 @@
 # PROJECT: MWT -- Maps with Tiles (title: *The Missing Maps: Boundaries in space*)
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-16_
 _Status: Active_
 _Focus readiness: Ready_
 
@@ -10,7 +10,7 @@ Content project, data-driven: Quarto multi-chapter document (R + Quarto), with w
 *Maps with Tiles* (working subtitle *Boundaries in space*) is the second document of Kim's trilogy: MRC = value, MWT = space, S3 = time. Its argument: there are only a few kinds of maps, sorted by what happens to the points -- POINT (no interpolation, no fill), ISOPLETH (points interpolated to a surface), TILE (points extended into areas) and CHOROPLETH (points fill fixed areas). Tile maps are the neglected type, unfamiliar because they were hard to draw by hand; the document shows visualizations that were difficult in the past and are now practical and useful (Kim, 2026-12-02). Threads: friction (mapping was hard, now it is not); the inverse; 'maps are meant to deceive' (choosing a projection's properties); Kim's personal stories. Clear exposition, common-sense examples, real data.
 
 ## Current Status
-Formal intake 2026-12-11 (Mechanism 1), after round three of idea capture adopted an 11-chapter outline in three parts (Kim's rulings 2026-12-11 11:33): Prologue, The Pacific, twice. I What a map does with points: 1 Only a few kinds of maps; 2 Point maps; 3 Tile maps (the missing map); 4 Tiles as containers; 5 Choropleth maps and the denominator; 6 Isopleth maps. II The surface under the map: 7 Relief; 8 Maps are meant to deceive (projections, from one cut to many; the Fuller sequence anchored by the rocket line on three projections). III Using and judging maps: 9 Choosing a map (decision tree); 10 The overlay (Kipuka Puaulu); 11 The inverse (the continuum). Figures now exist for chapters 1-11 (ch.1 four-type grid accepted 2026-12-11 as the reference diagram; Part III built 2026-12-11); only the Prologue lacks one, its content not yet ruled. DRAFTING began 2026-12-14; FULL DRAFT 2026-12-15: the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu holds Preface, Prologue and ch.1-11, one tab each. Title ruled 2026-12-15: *The Missing Maps* (maps not made), subtitle 'Boundaries in space'; third of the trilogy (MRC, S3). Trilogy fit ruled 2026-12-15: essential code into the companion package **tilesr** (`Projects\tilesr`), functions general and documented; then a Quarto book like S3 for kimbridges-documents. tilesr v0.0.1 covers chapters 1-4 (plan `MWT\tilesr_plan_20261215.md`; reader scripts `R\*_tilesr_20261215.R`). Closing chapter open; cover and logo Kim.
+Formal intake 2026-12-11 (Mechanism 1), after round three of idea capture adopted an 11-chapter outline in three parts (Kim's rulings 2026-12-11 11:33): Prologue, The Pacific, twice. I What a map does with points: 1 Only a few kinds of maps; 2 Point maps; 3 Tile maps (the missing map); 4 Tiles as containers; 5 Choropleth maps and the denominator; 6 Isopleth maps. II The surface under the map: 7 Relief; 8 Maps are meant to deceive (projections, from one cut to many; the Fuller sequence anchored by the rocket line on three projections). III Using and judging maps: 9 Choosing a map (decision tree); 10 The overlay (Kipuka Puaulu); 11 The inverse (the continuum). Figures now exist for chapters 1-11 (ch.1 four-type grid accepted 2026-12-11 as the reference diagram; Part III built 2026-12-11); only the Prologue lacks one, its content not yet ruled. DRAFTING began 2026-12-14; FULL DRAFT 2026-12-15: the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu holds Preface, Prologue and ch.1-11, one tab each. Title ruled 2026-12-15: *The Missing Maps* (maps not made), subtitle 'Boundaries in space'; third of the trilogy (MRC, S3). Trilogy fit ruled 2026-12-15: essential code into the companion package **tilesr** (`Projects\tilesr`), functions general and documented; then a Quarto book like S3 for kimbridges-documents. tilesr v0.0.1 covers chapters 1-4 (plan `MWT\tilesr_plan_20261215.md`; reader scripts `R\*_tilesr_20261215.R`). Closing chapter open; cover and logo Kim. 2026-12-16: tilesr covers every chapter (27 tests, R CMD check clean); the Quarto book is built in `Projects\MWT` (like S3: Preface, Prologue, ch.1, Parts I-III, Closing placeholder, Appendix A The Catalog, Appendix B Moving Pictures) and rendered to `_output`; cover and logo (Kim's art) in; Preface has Kim's trilogy paragraph and the joint-authorship line. Later edits go into the book files; the Claude Doc is not updated (master question NOT ruled).
 
 ## Locations
 - Code: G:\My Drive\Projects\MWT\R
@@ -18,6 +18,7 @@ Formal intake 2026-12-11 (Mechanism 1), after round three of idea capture adopte
 - Data: G:\My Drive\Projects\MWT\data (subfolders seagrass, gardens, tsunami, hillshade, phutai, hawaii_pop)
 - Ideas (source of record for the argument, every Kim message verbatim): Projects_Index/ideas_MWT.md
 - Draft text: Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu
+- Book (Quarto): G:\My Drive\Projects\MWT (_quarto.yml, *.qmd; rendered to _output); companion package G:\My Drive\Projects\tilesr
 - Docs/output: kimbridges-documents (planned)
 - GitHub: not yet
 
@@ -41,13 +42,12 @@ R on Kim's machine (ClaudeR bridge): companion package tilesr (imports tessellr)
 - proj_Koch_voronoi.md: the counting frame (credit the collaboration)
 
 ## Next Steps
-1. tilesr, from ch.4: lichen counting-frame figures (decide bundled vs read from Hawaii_lichens), Z. marina drift, seagrass schematic and depth profiles; then ch.5-11 in book order.
-2. Animations: own appendix (as S3's Appendix B), linked from their chapters.
-3. Quarto book like S3 (`_quarto.yml`: index = Preface, Prologue, Parts I-III, appendices: figure catalog, moving pictures); chapter text from the Claude Doc; code chunks as short tilesr calls.
-4. Preface: name the trilogy; joint-authorship paragraph. Closing chapter (Kim, open). Cover and logo (Kim).
-5. Permissions: Zimmerman 1948 Fig. 5; SPC 2010 map (CPIS, all rights reserved). Confirm the Phu Tai village data may be public in tilesr.
-6. Kim to check first-person passages drafted from his accounts. Ch.4 split-half number to follow the code (0.63 vs 0.61).
-7. Open (NOT ruled): data layers on hill shading.
+1. Kim reads every chapter of the rendered book; his edits go into the qmd files.
+2. Decide whether a Closing (Conclusions) chapter is needed (Kim); a placeholder `closing.qmd` is in the book.
+3. Publish on kimbridges-documents.
+4. Permissions: Zimmerman 1948 Fig. 5; SPC 2010 map (CPIS, all rights reserved). Confirm the Phu Tai village data may be public in tilesr. Rainfall Atlas and GBIF licensing before tilesr goes public.
+5. Dropdown code that reads local data (data\, ..\Voronoi): release the data or fetch it.
+6. Open (NOT ruled): book files vs the Claude Doc as master; Rongelap story placement; ch.4 split-half number (0.63 vs 0.61); data layers on hill shading.
 
 ## Collaborators / Dependencies
 Will McClatchey (Phu Tai data collection); Cliff Smith (lichens); Tom Koch (counting frame, credited).
@@ -57,6 +57,9 @@ None.
 
 ---
 ## Log
+### 2026-12-16
+tilesr finished for every chapter (ch.4 lichens with bundled data; ch.5-11 recast; results reproduced) and a new ch.1 figure, 'How a tile map is built' (`fig_tile_basics()`). Quarto book built and rendered (34 figures with code dropdowns; animations in Appendix B). Rulings: Fuller functions to a future separate package; ch.8 Fuller order; contractions; cover and logo; Preface flow, trilogy paragraph, joint authorship; intent sentences and script references removed.
+
 ### 2026-12-15
 Every part drafted: ch.4 reorganized (seagrass location to ch.3), ch.7, 10, 11, Prologue, Preface (Phu Tai four ways with a tambon choropleth; five tambons per Kim's slide 22). Title *The Missing Maps: Boundaries in space*. Trilogy fit: companion package tilesr begun; ch.1-4 functions written and every original figure reproduced (TwoRed, seagrass shore 1,523 / 1,757 sites, Yap 310 h, Snow 359 / 381, habitat 719 texts). New figures: `phutai_four_maps_20261215.png`, `*_tilesr_20261215.png`.
 

@@ -1,0 +1,104 @@
+# Isopleth maps
+
+```{r}
+#| label: setup-isopleths
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## The P-wave
+
+Doak Cox was for some years the tsunami reporter for Hawaiʻi, and I worked with him on a research project. Once, as we sat in a conference room, a large earthquake shook the building. After the first shock, Doak calmly called out the P-wave as it arrived. He was analyzing the pattern of the waves in real time. This shouldn’t have been a surprise.
+
+Earthquakes and tsunamis are closely linked: most of the Pacific's great tsunamis begin with an earthquake under the sea. Doak's 1967 *Preliminary Catalog of Tsunamis Occurring in the Pacific Ocean* recorded them event by event. I typed its paper entries into a structured digital file for Doak. It was a big job but one we felt would add value to the data. A catalog like that is a list of points: where a tsunami began, and where it was seen. This chapter turns such points into surfaces.
+
+## Isopleths come two ways
+
+An isopleth map draws lines of equal value: equal height, equal temperature, equal travel time. Between the lines lies a surface that gives a value everywhere, and the surface comes two ways.
+
+- **Computed by a model.** Physics or a rule gives the value at every place from something already known everywhere, such as the depth of the ocean.
+- **Interpolated from points.** Values measured at a few places are spread to the places in between, by a rule about how values change with distance.
+
+The lines look the same either way. What they rest on is different: a model is as good as its physics and its inputs; an interpolated surface is as good as its points and its rule.
+
+## A surface from a model: tsunami arrival
+
+A tsunami's speed depends only on the depth of the ocean: the square root of gravity times depth. Over 4,000 m of water that’s about 200 m a second, roughly 700 km an hour. With a map of the seafloor, a computer finds the fastest path from a source to every other place, and the arrival times become a surface. Land blocks the waves, so the paths bend around islands and coasts, just as Snow's walkers followed the streets (chapter 4).
+
+The figure draws three surfaces, with lines every hour or two:
+
+- **1946, Aleutian Islands.** The model brings the wave to Hilo in 4.9 hours; it was recorded slightly less than 5 hours after the earthquake.
+- **1960, Chile.** The model gives 15.4 hours; the recorded arrival was about 15 hours.
+- **Hours of warning at Hilo.** Travel time is the same in both directions, so one surface computed outward from Hilo gives the warning for a tsunami starting anywhere. The rim of the Pacific is 5 to 15 hours away; Hawaiʻi's own coasts are minutes away.
+
+![Tsunami arrival isochrones across the Pacific: the 1946 Aleutian and 1960 Chile tsunamis, and hours of warning at Hilo for a source anywhere](figures/tsunami_isochrones_tilesr_20261216.png){#fig-tsunami width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-tsunami
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+library(patchwork)
+## Pacific depths, NOAA ETOPO at 6 arc-minutes (fetched 2026-12-09); or afresh: get_bathymetry(c(120, 292), c(-62, 62), 6)
+b <- readRDS("data/tsunami/pacific_bathy_6min.rds")
+depth <- terra::rast(marmap::as.raster(b))
+## two earthquakes, at their epicenters, and Hilo
+ev <- data.frame(event = c("1946 Aleutian (Unimak)", "1960 Chile (Valdivia)"), lon = c(360 - 163.0, 360 - 73.4), lat = c(53.3, -38.2),
+                 recorded = c("slightly less than 5 h", "about 15 h"))
+hilo <- c(360 - 155.06, 19.73)
+tt <- lapply(seq_len(nrow(ev)), function(i) travel_time(depth, c(ev$lon[i], ev$lat[i])))
+ev$hilo_h <- vapply(tt, function(t) terra::extract(t, matrix(hilo, ncol = 2))[1, 1], numeric(1))
+ev[, c("event", "hilo_h", "recorded")]
+warn <- travel_time(depth, hilo)              # hours of warning at Hilo, for a wave starting anywhere
+hp <- data.frame(lon = hilo[1], lat = hilo[2], what = "Hilo")
+ps <- lapply(1:2, function(i) fig_isochrones(tt[[i]], depth, rbind(data.frame(lon = ev$lon[i], lat = ev$lat[i], what = "Source"), hp),
+  title = sprintf("%s: lines every hour", ev$event[i]),
+  subtitle = sprintf("Model arrival at Hilo %.1f h; recorded %s", ev$hilo_h[i], ev$recorded[i])) + ggplot2::labs(tag = letters[i]))
+pc <- fig_isochrones(warn, depth, hp, every = 2, title = "Hours of warning at Hilo for a tsunami starting anywhere in the Pacific",
+  subtitle = "Lines every 2 hours; the rim of the Pacific is 5 to 15 hours away, Hawai'i's own coasts minutes") + ggplot2::labs(tag = "c")
+p <- (ps[[1]] / ps[[2]] / pc) + plot_annotation(title = "Isopleths of arrival time: a tsunami's speed depends only on the depth of the ocean",
+  caption = "Model: long-wave speed = square root of (g x depth); shortest travel time across a 6 arc-minute grid (8 neighbours); depths under 20 m set to 20 m;\nland blocks the waves. Bathymetry: NOAA ETOPO via the R package marmap. Recorded times: USGS Hawaiian Volcano Observatory.\nSources placed at the epicenters; the 1960 rupture ran 1,000 km along the coast. Made with the R package tilesr.",
+  theme = ggplot2::theme(plot.title = ggplot2::element_text(size = 9, face = "bold"), plot.caption = ggplot2::element_text(size = 6, hjust = 0, colour = "grey35")))
+ggplot2::ggsave("figures/tsunami_isochrones_tilesr_20261216.png", p, width = 7.2, height = 10.2, dpi = 300, bg = "white")
+```
+
+The last map is the practical one. The more a person understands about the fundamental dynamics, the safer they are.
+
+## A surface from points: Phu Tai plant knowledge
+
+In 53 interviews across 22 Phu Tai villages of Waritchaphum District, in northeastern Thailand, people named the plants they knew. Will McClatchey supervised the data collection, and many university students did the interviews: a huge undertaking. I first made a map of the counts on a laptop while in Thailand, a surface of plant knowledge across the district.
+
+The figure remakes that surface by inverse-distance weighting: each place takes a weighted average of the villages, the nearest counting most. Lines run every 50 plants. The map is easy to read and pleasing on the relief. It also shows the method's habit: bull's-eyes, rings drawn tight around a single village that differs from its neighbors.
+
+![Phu Tai plant knowledge as an interpolated surface: inverse-distance weighting between 22 villages on hill-shaded relief, lines every 50 plants](figures/phutai_isopleth_tilesr_20261216.png){#fig-phutai-isopleth width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-phutai-isopleth
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+library(ggplot2)
+v <- sf::st_as_sf(phutai_villages, coords = c("lon", "lat"), crs = 4326)
+v <- sf::st_transform(v, utm_crs(v))
+dem <- get_dem(sf::st_buffer(study_hull(v, 2500), 2500), zoom = 12)
+p <- fig_isopleth(v, "plants", breaks = c(100, 150, 200, 300), limits = c(0, 500), contour_every = 50, dem = dem,
+                  value_title = "Plants named",
+                  title = "Isopleth: a surface interpolated between villages",
+                  subtitle = "Inverse distance (power 2), lines every 50 plants;\nnote the bull's-eyes around single villages") +
+  labs(caption = paste0("Plants named by interview: 53 interviews in 22 Phu Tai villages, Waritchaphum District, Sakon Nakhon, Thailand.\n",
+                        "Data collection supervised by Will McClatchey; interviews by university students.\n",
+                        "Village positions fitted from relative coordinates (about 0.5 km). Hill shading: AWS Terrain Tiles. Made with the R package tilesr.")) +
+  theme(plot.caption = element_text(size = 6, hjust = 0, colour = "grey35"))
+s <- attr(p, "surface"); print(round(terra::global(s, range, na.rm = TRUE), 1))
+ggsave("figures/phutai_isopleth_tilesr_20261216.png", p, width = 5.2, height = 5.0, dpi = 300, bg = "white")
+```
+
+The bull's-eyes raise the real question. The surface gives a value to every field and forest between the villages, where no one was interviewed and knowledge isn’t a property of the ground. Is a surface the best way to show these data? I find tiles work better, each village holding its own area.
+
+## Data and sources {.unnumbered}
+
+- **Tsunami model.** Bathymetry: NOAA ETOPO at 6 arc-minutes, through the R package `marmap`. Shortest travel time on a grid of 8 neighbors, depths under 20 m set to 20 m, land impassable; sources placed at the epicenters (the 1960 rupture ran about 1,000 km along the coast). Recorded arrival times: USGS Hawaiian Volcano Observatory.
+- **Phu Tai.** Counts from `data/phutai/Phutai_extracted_data.xlsx` (the Total column); village positions fitted from relative coordinates to six villages located in OpenStreetMap (about 0.5 km). Hill shading from AWS Terrain Tiles.

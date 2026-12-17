@@ -194,15 +194,18 @@ expected_from_covariates <- function(cells, sites, terms, tiles, total) {
 #' @param min_area_km2 Parts smaller than this are dropped.
 #' @param snap Points within this many meters of a part (offshore landmarks,
 #'   coastal points) are counted in it.
+#' @param merge_within Points whose coordinates round to the same multiple of
+#'   this many meters are treated as one (the first is kept); 0 for none.
 #' @return An `sf` object of tiles with the points' attributes, `part` and `area_km2`.
 #' @export
-tile_points_by_part <- function(points, frame, min_area_km2 = 40, snap = 500) {
+tile_points_by_part <- function(points, frame, min_area_km2 = 40, snap = 500, merge_within = 0) {
   check_projected(points)
   parts <- sf::st_cast(sf::st_union(sf::st_geometry(frame)), "POLYGON")
   parts <- sf::st_sf(part = seq_along(parts), km2 = as.numeric(sf::st_area(parts)) / 1e6, geometry = parts)
   parts <- parts[parts$km2 >= min_area_km2, ]
   points$part <- vapply(sf::st_intersects(sf::st_buffer(points, snap), parts), function(i) if (length(i)) parts$part[i[1]] else NA_integer_, integer(1))
   points <- points[!is.na(points$part), ]
+  if (merge_within > 0) points <- points[!duplicated(round(sf::st_coordinates(points) / merge_within)), ]
   out <- do.call(rbind, lapply(split(points, points$part), function(p) {
     fr <- parts[parts$part == p$part[1], ]
     if (nrow(p) == 1) return(sf::st_sf(sf::st_drop_geometry(p), geometry = sf::st_geometry(fr)))
@@ -256,17 +259,22 @@ dissimilarity_null <- function(observed, size, reps = 500, seed = 7) {
 #' @param legend_title Legend title.
 #' @param legend_position Legend position inside the panel.
 #' @param title Panel title.
+#' @param none_label Legend label for tiles with nothing in them.
+#' @param points Optional `sf` points to draw (small, grey), e.g. the tiles' sources.
 #' @return A ggplot object.
 #' @export
 fig_tile_ratio <- function(tiles, observed, expected, verdict = NULL, labels = NULL, pad = c(0, 0, 0, 0),
-                           legend_title = "Count ÷ expected", legend_position = c(0.1, 0.22), title = NULL) {
+                           legend_title = "Count \u00f7 expected", legend_position = c(0.1, 0.22), title = NULL,
+                           none_label = "None", points = NULL) {
   tiles$cls <- ratio_classes(observed, expected)
-  pal <- c("None" = "grey92", "< 0.5" = "#d1e5f0", "0.5–2" = "#fddbc7", "2–5" = "#ef8a62", "> 5" = "#b2182b")
+  levels(tiles$cls)[1] <- none_label
+  pal <- c("None" = "grey92", "< 0.5" = "#d1e5f0", "0.5\u20132" = "#fddbc7", "2\u20135" = "#ef8a62", "> 5" = "#b2182b")
   g <- ggplot() + geom_sf(data = tiles, aes(fill = .data$cls), colour = "white", linewidth = 0.08)
   if (!is.null(verdict)) {
     g <- g + geom_sf(data = tiles[verdict %in% c("more", "elevated"), ], fill = NA, colour = "black", linewidth = 0.35) +
       geom_sf(data = tiles[verdict %in% c("fewer", "depleted"), ], fill = NA, colour = "#2166ac", linewidth = 0.4)
   }
+  if (!is.null(points)) g <- g + geom_sf(data = points, size = 0.15, colour = "grey35")
   if (!is.null(labels)) {
     tr <- function(x, y) sf::st_coordinates(sf::st_transform(sf::st_as_sf(data.frame(x = x, y = y), coords = c("x", "y"), crs = 4326), sf::st_crs(tiles)))
     a <- tr(labels$lon, labels$lat); b <- tr(labels$nx, labels$ny)
@@ -274,6 +282,7 @@ fig_tile_ratio <- function(tiles, observed, expected, verdict = NULL, labels = N
     g <- g + geom_segment(data = L, aes(x = .data$NX, y = .data$NY, xend = .data$X, yend = .data$Y), linewidth = 0.25, colour = "grey30") +
       geom_label(data = L, aes(x = .data$NX, y = .data$NY, label = .data$name), size = 2.4, linewidth = 0, fill = "white", lineheight = 0.9)
   }
+  names(pal)[1] <- none_label
   bb <- as.numeric(sf::st_bbox(tiles))
   g + scale_fill_manual(values = pal, name = legend_title, drop = FALSE) +
     coord_sf(crs = sf::st_crs(tiles), datum = NA, expand = FALSE, xlim = bb[c(1, 3)] + pad[1:2] * c(-1, 1),

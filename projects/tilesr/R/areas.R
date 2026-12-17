@@ -17,8 +17,19 @@
 #'   as `points` (or one it can be transformed to).
 #' @param value Name of a numeric column of `points` to summarize, or `NULL` to count.
 #' @param fun Summary function for `value` (default `mean`).
-#' @param denominator `NULL`, `"area_km2"`, or the name of a numeric column of `areas`.
+#' @param denominator `NULL`, `"area_km2"`, or the name of a numeric column of
+#'   `areas`. `"area_km2"` uses a column of that name if `areas` has one (an area
+#'   measured from better data), otherwise the area of the polygons.
 #' @param per Multiplier for the rate (e.g. 1000 for "per 1,000 people").
+#' @param by Optional name of a column of `areas` whose rows are parts of one
+#'   area (an island, a climate zone in many pieces). Each part then carries
+#'   the whole area's `n`, `stat`, `denom` and `rate`, so the parts can be
+#'   mapped without first merging them (which can fail on large, simplified
+#'   polygons). A denominator column must hold the whole area's value in every part.
+#' @param point_key Optional name of a column of `points` that already names
+#'   each point's area (a county written on a record, or an area assigned
+#'   from finer boundaries than the ones drawn). Points are then matched to
+#'   areas by this value against the column `by`, not by location.
 #' @return `areas` with added columns `n` (points inside), `stat` (the count
 #'   or summary), and, with a denominator, `denom` and `rate` (`stat / denom * per`).
 #' @examples
@@ -28,26 +39,35 @@
 #' summarise_in_areas(v, grid, "plants")
 #' summarise_in_areas(v, grid, denominator = "area_km2")
 #' @export
-summarise_in_areas <- function(points, areas, value = NULL, fun = mean, denominator = NULL, per = 1) {
-  points <- sf::st_transform(points, sf::st_crs(areas))
-  hit <- sf::st_intersects(points, areas)
-  idx <- vapply(hit, function(i) if (length(i)) i[1] else NA_integer_, integer(1))
-  keep <- !is.na(idx)
-  areas$n <- tabulate(idx[keep], nbins = nrow(areas))
+summarise_in_areas <- function(points, areas, value = NULL, fun = mean, denominator = NULL, per = 1, by = NULL, point_key = NULL) {
+  grp <- if (is.null(by)) seq_len(nrow(areas)) else match(areas[[by]], unique(areas[[by]]))
+  ng <- max(grp)
+  if (!is.null(point_key)) {
+    if (is.null(by)) stop("`point_key` needs `by`, the column of `areas` it matches.", call. = FALSE)
+    gi <- match(sf::st_drop_geometry(points)[[point_key]], unique(areas[[by]]))
+  } else {
+    points <- sf::st_transform(points, sf::st_crs(areas))
+    hit <- sf::st_intersects(points, areas)
+    idx <- vapply(hit, function(i) if (length(i)) i[1] else NA_integer_, integer(1))
+    gi <- grp[idx]
+  }
+  keep <- !is.na(gi)
+  n <- tabulate(gi[keep], nbins = ng)
   if (is.null(value)) {
-    areas$stat <- areas$n
+    st <- n
   } else {
     if (!value %in% names(points)) stop("No column '", value, "' in `points`.", call. = FALSE)
     v <- sf::st_drop_geometry(points)[[value]][keep]
-    s <- tapply(v, factor(idx[keep], levels = seq_len(nrow(areas))), function(z) fun(z[!is.na(z)]))
-    areas$stat <- as.numeric(s)
+    st <- as.numeric(tapply(v, factor(gi[keep], levels = seq_len(ng)), function(z) fun(z[!is.na(z)])))
   }
+  areas$n <- n[grp]; areas$stat <- st[grp]
   if (!is.null(denominator)) {
-    areas$denom <- if (identical(denominator, "area_km2")) {
-      as.numeric(sf::st_area(areas)) / 1e6
+    if (identical(denominator, "area_km2") && !"area_km2" %in% names(areas)) {
+      a <- tapply(as.numeric(sf::st_area(areas)) / 1e6, grp, sum)
+      areas$denom <- as.numeric(a)[grp]
     } else {
       if (!denominator %in% names(areas)) stop("No column '", denominator, "' in `areas`.", call. = FALSE)
-      areas[[denominator]]
+      areas$denom <- areas[[denominator]]
     }
     areas$rate <- areas$stat / areas$denom * per
   }
@@ -117,7 +137,7 @@ value_classes <- function(x, breaks = NULL) {
   }
   fmt <- function(z) format(z, big.mark = ",", trim = TRUE, scientific = FALSE)
   labs <- c(paste("<", fmt(breaks[1])),
-            if (length(breaks) > 1) paste0(fmt(utils::head(breaks, -1)), "–", fmt(breaks[-1])),
+            if (length(breaks) > 1) paste0(fmt(utils::head(breaks, -1)), "\u2013", fmt(breaks[-1])),
             paste(">", fmt(breaks[length(breaks)])))
   out <- cut(x, c(-Inf, breaks, Inf), labels = labs, right = FALSE)
   attr(out, "breaks") <- breaks

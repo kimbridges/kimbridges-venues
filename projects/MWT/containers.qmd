@@ -1,0 +1,406 @@
+# Tiles as containers
+
+```{r}
+#| label: setup-containers
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## Counting in tiles
+
+Counting points in tiles, then comparing each count with what the tile should hold, turns a dot map into a test. We call this the counting frame, or the Koch method, after Tom Koch's epidemiological mapping.
+
+The frame has four parts:
+
+1. **Tiles.** Either drawn around sources (Voronoi tiles, one per pump or town) or laid down as a neutral grid (hexagons).
+2. **Counts.** The records that fall in each tile. A record with a stated uncertainty is shared among the tiles its circle touches.
+3. **An expectation.** What each tile should hold if only area mattered, or only climate, or climate plus access.
+4. **A test.** A Poisson test of each tile's count against its expectation, with the Holm adjustment for testing many tiles at once.
+
+The three examples ask different questions of the same frame. Snow's cholera deaths of 1854 are a case where the tiles find a **source**. The lichen collections of Hawaiʻi are a case where the tiles find the **recorders**: where people went, not only where lichens grow. The seagrass records of the west coast are a case where the tiles collect the **habitat**.
+
+## Example 1: Snow's cholera deaths, 1854
+
+Measured along the streets, 381 of the 578 deaths (66%) lie nearest the Broad Street pump, 7.5 times what its share of the streets predicts. The data are Snow's own map of deaths and pumps in Soho, digitized in the R package HistData: 578 deaths, 13 pumps and the street network.
+
+![Soho cholera, 1854: straight-line tiles around the 13 pumps (a) and the streets nearest each pump by walking distance (b)](figures/snow_tiles_line_vs_walk_tilesr_20261215.png){#fig-snow width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-snow
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## Snow (1855), digitized in the R package HistData
+pumps  <- sf::st_as_sf(HistData::Snow.pumps, coords = c("x", "y"))
+deaths <- sf::st_as_sf(HistData::Snow.deaths, coords = c("x", "y"))
+st <- HistData::Snow.streets
+streets <- sf::st_sf(geometry = do.call(c, lapply(split(st, st$street), function(z) sf::st_sfc(sf::st_linestring(as.matrix(z[, c("x", "y")]))))))
+net <- street_network(streets, max_segment = 0.1)
+p <- fig_line_vs_network(pumps, deaths, net, focus = 7, lines = streets, noun = "deaths",
+  title = "Pump tiles by straight line and by walking distance",
+  subtitle = "Soho cholera, 1854: 578 deaths (dots) and 13 pumps (triangles). Blue: the Broad Street pump and the area or streets nearest it.\nOrange dots: the deaths whose nearest pump changes when distance is measured along the streets.",
+  caption = "Data: Snow (1855), digitized in the R package HistData (Snow.deaths, Snow.pumps, Snow.streets). \nTiles clipped to the extent of the street map. Made with the R package tilesr.")
+k <- attr(p, "counts")
+## expected deaths from each pump's share of the streets, and the test
+k$expected <- k$network_length / sum(k$network_length) * sum(k$by_network)
+compare_to_expected(k$by_network, k$network_length)[7, ]
+ggplot2::ggsave("figures/snow_tiles_line_vs_walk_tilesr_20261215.png", p, width = 7.2, height = 4.4, dpi = 300, bg = "white")
+```
+
+Two ways of drawing the tiles give two answers:
+
+- **Straight-line tiles** (Voronoi tiles, panel a): 359 deaths fall in the Broad Street tile.
+- **Walking distance along the streets** (panel b): 381 deaths are nearest Broad Street. 93 deaths change pump: 36 move to Broad Street and 14 move away from it.
+
+The expected count comes from the share of the street network nearest each pump. Broad Street's walking territory should hold 50.7 deaths; it holds 381. In Soho, area and street length give nearly the same expectation, because the streets are evenly dense.
+
+The frame has a limit here. Its expectation assumes deaths spread evenly over area or street length. Where people are unevenly spread, a population count per tile is the right denominator.
+
+## Example 2: Hawaiʻi lichen collecting
+
+The 4,251 Hawaiʻi lichen records with coordinates in GBIF come from 1,439 distinct collecting sites; 1,170 of them (81%) are precise enough to count. A site is a location distinct at about 100 m; many specimens and observations can share one.
+
+Three choices set up the frame:
+
+- **Tiles.** Hexagons about 8 km across (55 km²), cut to the coastline: 417 tiles covering 16,862 km². A neutral grid suits a question about where people went, since no source is known in advance.
+- **Precision.** Each site gets a radius: its stated uncertainty, or else the median for its kind of locality description. Sites with a radius over 5 km are left out. The rest are shared among the tiles their circles touch, in proportion to the overlap (`tessellr::count_in_tiles`).
+- **Sites, not records.** Counting sites rather than specimens keeps one prolific visit from swamping a tile.
+
+Collecting is concentrated: 20 of the 417 tiles hold half the sites.
+
+## Three expectations, and what remains
+
+Climate and roads shrink the excess in the hot tiles but don’t remove it: 16 tiles still hold more sites than climate and road access predict. Each expectation adds one explanation:
+
+| Expected from | What it assumes | Tiles with more sites than expected | Dissimilarity (0–1) |
+| --- | --- | --- | --- |
+| Area | Sites spread evenly over land | 18 | 0.59 |
+| Climate | Sites follow elevation and rainfall | 15 | 0.54 |
+| Climate + roads | Sites also follow distance to a road | 16 | 0.54 |
+
+The climate expectations come from quasi-Poisson models of site counts by elevation band and rainfall band, then distance to a road (TIGER 2023), fitted cell by cell over the islands. Dissimilarity is the share of sites that would have to move for the counts to match the expectation. No tile tests as having fewer sites than expected: with 1,170 sites over 417 tiles, expected counts are too small for a deficit to show.
+
+![Collecting sites per tile against three expectations: map of sites ÷ expected under climate + roads (a), and the leading tiles under each expectation (b)](figures/lichen_tiles_three_expectations_tilesr_20261216.png){#fig-lichen-expect width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-lichen-expect
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+suppressPackageStartupMessages({library(tilesr); library(sf); library(terra); library(ggplot2); library(patchwork)})
+sf_use_s2(FALSE)
+mw <- "."   # this document's folder; AEA <- "ESRI:102007"; RMAX <- 5000
+rf  <- hawaii_rainfall()
+dem <- get_dem(st_bbox(c(xmin = -160.2481, ymin = 18.90678, xmax = -154.8136, ymax = 22.23537), crs = 4326), zoom = 9, crs = st_crs(4326))
+
+## ---- sites: records with coordinates, collapsed to ~100 m sites ----
+rec <- hawaii_lichens[hawaii_lichens$layer == "coordinates", ]
+xy  <- cbind(rec$lon, rec$lat)
+rec$rain <- extract(rf, xy)[, 1]; rec$elev <- pmax(extract(dem, xy)[, 1], 0)
+rec <- rec[!is.na(rec$rain) & !is.na(rec$elev), ]
+s_all <- records_to_sites(rec)                                       # every site
+s     <- records_to_sites(rec, max_radius = RMAX)                    # sites precise enough to count
+s$rain <- extract(rf, cbind(s$lon, s$lat))[, 1]; s$elev <- pmax(extract(dem, cbind(s$lon, s$lat))[, 1], 0)
+cat(sprintf("records %d, sites %d, counted %d\n", nrow(rec), nrow(s_all), nrow(s)))
+
+## ---- hexagon tiles over the land of the rainfall grid ----
+land  <- raster_land(rf, AEA)
+tiles <- hex_tiles(land, 8000)
+sp    <- st_transform(st_as_sf(s, coords = c("lon", "lat"), crs = 4326), AEA)
+obs   <- tessellr::count_in_tiles(tiles[, "tile"], sp, uncertainty = "radius_m", allocation = "proportional", test = FALSE)$records
+cat(sprintf("tiles %d over %.0f km2; top 20 tiles hold %.0f%% of the sites\n", nrow(tiles), sum(tiles$area_km2), 100 * sum(sort(obs, decreasing = TRUE)[1:20]) / sum(obs)))
+
+## ---- expectations: area; elevation + rainfall; + distance to a road ----
+roads <- get_roads("HI", 2023)
+dist_km <- distance_raster(roads, land, 250)
+ebr <- seq(0, 4250, 250); rbr <- c(0, 500, 750, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 11000); dbr <- c(0, 0.25, 0.5, 1, 2, 5, Inf)
+cells <- raster_cells(rf, list(rain = rf, elev = resample(dem, rf, method = "average"), dkm = dist_km), tiles)
+cells <- cells[!is.na(cells$elev), ]; cells$elev <- pmax(cells$elev, 0)
+band <- function(d) { d$eb <- cut(d$elev, ebr, right = FALSE, include.lowest = TRUE); d$rb <- cut(d$rain, rbr, right = FALSE); d$db <- cut(d$dkm, dbr, right = FALSE); d }
+s$dkm <- extract(dist_km, vect(sp))[, 2]
+cells <- band(cells); s <- band(s)
+E <- list(Area = tiles$area_km2 / sum(tiles$area_km2) * sum(obs),
+          Climate = expected_from_covariates(cells, s, c("eb", "rb"), tiles$tile, sum(obs)),
+          `Climate + roads` = expected_from_covariates(cells, s, c("eb", "rb", "db"), tiles$tile, sum(obs)))
+cmp <- lapply(E, function(e) compare_to_expected(obs, e))
+print(t(sapply(cmp, function(x) c(more = sum(x$verdict == "more"), fewer = sum(x$verdict == "fewer"), dissimilarity = round(attr(x, "dissimilarity"), 2)))))
+land_share <- tapply(cells$area_km2, cells$db, sum); site_share <- table(s$db)
+print(round(100 * cbind(land = land_share / sum(land_share), sites = site_share / sum(site_share)), 1))
+
+## ---- figure 1: the hexagon frame against climate + roads, and the leading tiles ----
+tile_names <- c("77" = "Mānoa (Lyon Arboretum)", "10" = "Kōkeʻe: Alakaʻi trail", "75" = "Hoʻomaluhia, Kāneʻohe", "82" = "Kuliʻouʻou ridges",
+                "362" = "Kīlauea summit", "7" = "Kōkeʻe: Kalalau rim", "47" = "Mt. Kaʻala", "13" = "Kōkeʻe: Kaholuamanoa", "350" = "Saddle Road",
+                "80" = "Olomana–Waimānalo", "22" = "Lāwaʻi Valley, Kauaʻi", "176" = "Waikamoi, Maui")
+nm <- ifelse(as.character(tiles$tile) %in% names(tile_names), tile_names[as.character(tiles$tile)], paste("Tile", tiles$tile))
+lab <- data.frame(name = c("Kōkeʻe", "Honolulu ridges\nand valleys", "Kīlauea summit", "Waikamoi–Olinda", "Mt. Kaʻala"),
+                  lon = c(-159.64, -157.79, -155.28, -156.19, -158.14), lat = c(22.12, 21.33, 19.41, 20.73, 21.49),
+                  nx = c(-159.65, -157.45, -154.45, -155.85, -158.6), ny = c(22.5, 21.72, 19.2, 21.12, 21.15))
+lt <- "Sites \u00f7 expected\n(climate + roads)"
+pa <- fig_tile_ratio(tiles, obs, E[[3]], cmp[[3]]$verdict, lab, pad = c(20e3, 110e3, 15e3, 40e3), legend_title = lt, none_label = "No sites") + labs(tag = "a")
+pb <- fig_expectation_ladder(nm, obs, E, x_label = "Collecting sites \u00f7 expected (log scale)") + labs(tag = "b")
+f1 <- wrap_plots(pa, pb, ncol = 1, heights = c(1.45, 1)) +
+  plot_annotation(title = sprintf("Half the collecting sites lie in 20 of %d tiles; climate and roads shrink the excess but do not remove it", nrow(tiles)),
+                  theme = theme(plot.title = element_text(size = 9.5)))
+ggsave(file.path(mw, "figures/lichen_tiles_three_expectations_tilesr_20261216.png"), f1, width = 7.2, height = 7.4, dpi = 300, bg = "white")
+```
+
+The tiles respond differently to the explanations:
+
+- **Roads matter.** 41% of sites lie within 250 m of a road, against 22% of the land; 0.8% lie beyond 5 km, against 3.6% of the land.
+- **Kīlauea summit** falls from 14 times the area expectation to 3 times once climate and roads are counted: a road-served place.
+- **Mānoa (Lyon Arboretum)** stays at 14 times even under climate + roads (88 sites). Institutions draw collectors: the arboretum, and gardens such as Hoʻomaluhia and Lāwaʻi.
+- **Kōkeʻe** holds 4 of the 14 leading tiles.
+
+Places, not people, make the hot tiles. Each had 13 to 80 collectors, and no single collector made more than 35% of a tile's sites. This is Cliff Smith's observation in numbers: collectors went where it was interesting to go.
+
+Two cautions apply. The roads are today's, not those of each collection's day. And whoever later georeferences a vague label tends to anchor it on a road or trailhead, which inflates the roads effect.
+
+## Eras and town tiles
+
+Kōkeʻe and Kīlauea summit held 6% of the collecting sites before 1950 and 16% after (5 of 83 sites, against 173 of 1,062; Fisher's exact test p = 0.011). The two places were harder to reach before 1950; the dates of their roads remain to be checked.
+
+![Tiles around 559 towns and villages (a), and the share of each era's sites at Kōkeʻe, Kīlauea summit and Mānoa (b)](figures/lichen_voronoi_towns_and_eras_tilesr_20261216.png){#fig-lichen-towns width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-lichen-towns
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## continues from the code for the first lichen figure
+## ---- eras on the hexagon frame ----
+rec$site <- paste(round(rec$lon, 3), round(rec$lat, 3))
+rec$era <- cut(rec$year, c(-Inf, 1949, 1999, Inf), labels = c("Before 1950", "1950\u20131999", "2000 on"))
+hot <- list("Kōkeʻe" = c(10, 7, 13, 9), "Kīlauea summit" = 362, "Mānoa" = 77)
+site_xy <- s_all                                                     # one position per site, whatever the era
+era_counts <- function(r, xy = site_xy) lapply(levels(r$era), function(e) {
+  es <- records_to_sites(r[r$era %in% e, ], max_radius = RMAX)
+  i <- match(es$site, xy$site); es$lon <- xy$lon[i]; es$lat <- xy$lat[i]
+  p <- st_transform(st_as_sf(es, coords = c("lon", "lat"), crs = 4326), AEA)
+  tessellr::count_in_tiles(tiles[, "tile"], p, uncertainty = "radius_m", allocation = "proportional", test = FALSE)$records })
+eo <- era_counts(rec); names(eo) <- levels(rec$era)
+shares <- do.call(rbind, lapply(names(eo), function(e) data.frame(group = sprintf("%s\n(%d sites)", e, round(sum(eo[[e]]))), place = names(hot),
+                                                               pct = sapply(hot, function(t) 100 * sum(eo[[e]][tiles$tile %in% t]) / sum(eo[[e]])))))
+print(shares)
+print(t(sapply(eo, function(o) dissimilarity_null(o, tiles$area_km2))))
+
+## ---- tiles around towns and villages (each island tiled separately) ----
+pp <- st_transform(st_as_sf(hawaii_places, coords = c("lon", "lat"), crs = 4326), AEA)
+vt <- tile_points_by_part(pp, land, min_area_km2 = 40, snap = 500, merge_within = 100)
+vt$vtile <- seq_len(nrow(vt))
+vobs <- tessellr::count_in_tiles(vt[, "vtile"], sp, uncertainty = "radius_m", allocation = "proportional", test = FALSE)$records
+vt2 <- vt[, "vtile"]; vt2$tile <- vt2$vtile
+vcells <- raster_cells(rf, list(rain = rf, elev = resample(dem, rf, method = "average"), dkm = dist_km), vt2)
+vcells <- vcells[!is.na(vcells$elev), ]; vcells$elev <- pmax(vcells$elev, 0); vcells <- band(vcells)
+vE <- expected_from_covariates(vcells, s, c("eb", "rb", "db"), vt$vtile, sum(vobs))
+vcmp <- compare_to_expected(vobs, vE)
+cat(sprintf("town tiles %d: %d more, %d fewer\n", nrow(vt), sum(vcmp$verdict == "more"), sum(vcmp$verdict == "fewer")))
+
+## ---- figure 2: town tiles, and each era's share in three places ----
+lab2 <- data.frame(name = c("Hāʻena\u2019s tile holds\nKōkeʻe (no road between)", "Woodlawn tile\n(Mānoa)", "Volcano tile\n(Kīlauea)", "Olinda", "Kaʻū: fewer\nthan expected"),
+                   lon = c(-159.63, -157.80, -155.28, -156.15, -155.6), lat = c(22.13, 21.31, 19.41, 20.75, 19.25),
+                   nx = c(-158.75, -157.4, -154.45, -155.85, -156.35), ny = c(22.38, 21.75, 19.65, 21.1, 18.95))
+qa <- fig_tile_ratio(vt, vobs, vE, vcmp$verdict, lab2, pad = c(20e3, 120e3, 25e3, 45e3), legend_title = lt, none_label = "No sites", points = pp,
+                     title = sprintf("Tiles around %d towns and villages: black outline = more sites than expected, blue = fewer", nrow(vt))) + labs(tag = "a")
+qb <- fig_group_shares(shares, y_label = "Share of the era\u2019s sites (%)",
+                       title = "Kōkeʻe and Kīlauea gained after 1950; Mānoa since 2000, with iNaturalist") + labs(tag = "b")
+f2 <- wrap_plots(qa, qb, ncol = 1, heights = c(1.6, 1))
+ggsave(file.path(mw, "figures/lichen_voronoi_towns_and_eras_tilesr_20261216.png"), f2, width = 7.2, height = 7.4, dpi = 300, bg = "white")
+```
+
+Splitting the records by era shows when each place drew its collectors:
+
+| Era | Sites counted | Kōkeʻe | Kīlauea summit | Mānoa |
+| --- | --- | --- | --- | --- |
+| Before 1950 | 83 | 5% | 1% | 2% |
+| 1950–1999 | 497 | 11% | 4% | 3% |
+| 2000 on | 566 | 12% | 5% | 13% |
+
+- **Each era is concentrated beyond chance.** Against a random scatter of the same number of sites, the dissimilarity is 0.82 against 0.78 before 1950, 0.58 against 0.35 for 1950–1999, and 0.73 against 0.32 since 2000.
+- **Mānoa's rise since 2000 is iNaturalist.** Of the 839 records since 2000, 631 (75%) are iNaturalist observations. Honolulu tiles such as ʻAina Haina, Kuliʻouʻou and Pālolo had no sites before 2000.
+- **The roads test cannot see history.** Sites before 1950 lie as close to today's roads as later ones (47% within 250 m), because retrospective georeferences anchor on roads and towns.
+
+Tiles drawn around the 559 towns and villages (panel a) are larger than the hexagons, which makes deficits testable: 18 town tiles hold more sites than expected and 5 hold fewer, among them Kaʻū. They also repeat Snow's lesson. By straight line, Kōkeʻe and the Alakaʻi fall in Hāʻena's tile, though no road joins them; by road, Kōkeʻe is reached from the Waimea side.
+
+## Adding the georeferenced records
+
+Adding 562 georeferenced sites, which doubles the sites before 1950 from 83 to 163, leaves every result standing. These sites come from records that had a locality description but no coordinates; we placed them and gave each a calibrated uncertainty radius (the lichen report's georeferencing section). Only sites with a radius of 5 km or less, and not already among the 1,170, were added.
+
+![Sites per tile with the georeferenced sites added, against climate + roads (a), and the era shares with and without them (b)](figures/lichen_tiles_georef_tilesr_20261216.png){#fig-lichen-georef width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-lichen-georef
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## continues from the code for the two lichen figures above
+## ---- adding the georeferenced records ----
+geo <- hawaii_lichens[hawaii_lichens$layer == "georeferenced" & hawaii_lichens$radius_m <= RMAX, ]
+gs <- records_to_sites(geo); gs <- gs[!gs$site %in% s$site, ]
+gs$rain <- extract(rf, cbind(gs$lon, gs$lat))[, 1]; gs$elev <- pmax(extract(dem, cbind(gs$lon, gs$lat))[, 1], 0)
+gs <- gs[!is.na(gs$rain) & !is.na(gs$elev), ]
+gp <- st_transform(st_as_sf(gs, coords = c("lon", "lat"), crs = 4326), AEA); gs$dkm <- extract(dist_km, vect(gp))[, 2]; gs <- band(gs)
+S1 <- rbind(s[, names(gs)], gs)
+sp1 <- st_transform(st_as_sf(S1, coords = c("lon", "lat"), crs = 4326), AEA)
+obs1 <- tessellr::count_in_tiles(tiles[, "tile"], sp1, uncertainty = "radius_m", allocation = "proportional", test = FALSE)$records
+E1 <- expected_from_covariates(cells, S1, c("eb", "rb", "db"), tiles$tile, sum(obs1))
+cmp1 <- compare_to_expected(obs1, E1)
+cat(sprintf("with georeferenced: %d sites added, %d in all; top 20 %.0f%%; dissimilarity %.2f; %d more, %d fewer; within 250 m of a road %.0f%%\n",
+            nrow(gs), nrow(S1), 100 * sum(sort(obs1, decreasing = TRUE)[1:20]) / sum(obs1), attr(cmp1, "dissimilarity"),
+            sum(cmp1$verdict == "more"), sum(cmp1$verdict == "fewer"), 100 * mean(S1$dkm < 0.25, na.rm = TRUE)))
+## eras with both layers: a site's radius within an era is the smallest among that era's records
+geo$site <- paste(round(geo$lon, 3), round(geo$lat, 3))
+geo$era <- cut(geo$year, c(-Inf, 1949, 1999, Inf), labels = levels(rec$era))
+both <- rbind(rec[rec$site %in% S1$site, c("lon", "lat", "radius_m", "year", "site", "era")], geo[geo$site %in% S1$site, c("lon", "lat", "radius_m", "year", "site", "era")])
+eo1 <- era_counts(both, rbind(s_all[, c("site", "lon", "lat")], gs[, c("site", "lon", "lat")])); names(eo1) <- levels(rec$era)
+fish <- function(eo) { k <- unlist(hot[1:2]); a <- round(sum(eo[[1]][tiles$tile %in% k])); A <- round(sum(eo[[1]])); b <- round(sum(sapply(eo[2:3], function(o) sum(o[tiles$tile %in% k])))); B <- round(sum(sapply(eo[2:3], sum)))
+  c(pre = a / A, post = b / B, p = fisher.test(matrix(c(a, A - a, b, B - b), 2))$p.value) }
+print(rbind(coordinates = fish(eo), with_georef = fish(eo1)))
+print(t(sapply(eo1, function(o) dissimilarity_null(o, tiles$area_km2))))
+
+## ---- figure 3: frame with the georeferenced sites, and era shares with and without them ----
+ra <- fig_tile_ratio(tiles, obs1, E1, cmp1$verdict, lab, pad = c(20e3, 110e3, 15e3, 40e3), legend_title = lt, none_label = "No sites",
+                     title = sprintf("Collecting sites with coordinates plus georeferenced sites (%s), against climate + roads", format(nrow(S1), big.mark = ","))) + labs(tag = "a")
+pick <- function(eo, what) do.call(rbind, lapply(names(eo), function(e) data.frame(era = e, place = names(hot), data = what, counted = sum(eo[[e]]),
+  pct = sapply(hot, function(t) 100 * sum(eo[[e]][tiles$tile %in% t]) / sum(eo[[e]])))))
+bd <- rbind(pick(eo, "Coordinates only"), pick(eo1, "With georeferenced records"))
+xl <- sprintf("%s\n(%d \u2192 %d sites)", names(eo), round(sapply(eo, sum)), round(sapply(eo1, sum)))
+bd$era <- factor(bd$era, levels = names(eo), labels = xl); bd$place <- factor(bd$place, levels = names(hot))
+fp <- fish(eo1)
+rb <- ggplot(bd, aes(era, pct, colour = place, group = interaction(place, data))) + geom_line(aes(linetype = data), linewidth = 0.5) +
+  geom_point(aes(shape = data), size = 2, fill = "white") +
+  scale_shape_manual(values = c(21, 16), name = NULL) + scale_linetype_manual(values = c("22", "solid"), name = NULL) +
+  scale_colour_manual(values = c("#1b7837", "#b2182b", "#5e3c99"), name = NULL) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
+  labs(x = NULL, y = "Share of the era\u2019s sites (%)", tag = "b",
+       title = sprintf("Doubling the early sites keeps the pattern: Kōkeʻe + Kīlauea %.0f%% before 1950, %.0f%% after (p = %.2f)", 100 * fp["pre"], 100 * fp["post"], fp["p"])) +
+  theme_minimal(base_size = 8) + theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), legend.position = "top", legend.justification = "left",
+                                       legend.box = "vertical", legend.spacing.y = unit(0, "mm"), axis.text = element_text(size = 7), legend.text = element_text(size = 7),
+                                       plot.title = element_text(size = 8), plot.tag = element_text(face = "bold", size = 9))
+f3 <- wrap_plots(ra, rb, ncol = 1, heights = c(1.45, 1))
+ggsave(file.path(mw, "figures/lichen_tiles_georef_tilesr_20261216.png"), f3, width = 7.2, height = 7.6, dpi = 300, bg = "white")
+```
+
+| Measure | Coordinates only | With georeferenced sites |
+| --- | --- | --- |
+| Sites | 1,170 | 1,732 |
+| Share of sites in the top 20 tiles | 50% | 51% |
+| Dissimilarity from climate + roads | 0.54 | 0.55 |
+| Tiles with more sites than expected (climate + roads) | 16 | 19 |
+| Tiles with fewer sites than expected | 0 | 7 |
+| Sites within 250 m of a road | 41% | 41% |
+| Kōkeʻe + Kīlauea, before 1950 → after | 6% → 16% (p = 0.011) | 10% → 16% (p = 0.031) |
+
+- **The pattern holds.** The same places lead, and concentration barely moves.
+- **More sites make deficits testable.** Seven tiles now hold significantly fewer sites than expected; with 1,170 sites, none could.
+- **The era result holds with twice the early evidence.** Concentration before 1950 is now clearly beyond chance: dissimilarity 0.73 against 0.62 for a random scatter (99th percentile 0.65).
+
+A second round of refinements on 2026-12-08 (herbarium points borrowed for duplicate specimens, bog anchors on Haleakalā, a corrected point for Kīpuka Kī) changed the site count by 1% and none of the conclusions. The answer doesn’t depend on fine details of the georeferencing.
+
+## Example 3: Seagrass habitat notes
+
+Chapter 3 placed the west coast's seagrass records along the shore, many of them from beach drift, in tiles bounded by named coastal features. Here those tiles become containers, and what they collect is the description of the habitat.
+
+Here the tiles work the opposite way from the lichens. The lichens used elevation to sharpen each location; the seagrasses use pooled locations to sharpen the habitat. On the west coast only 14% of *Zostera* and *Phyllospadix* records carry a habitat note, and one note describes 1.7 of five facets of the site (setting, substrate, zone, drift or attached, associated algae). Pooled, a tile with ten or more notes describes 4.4, and two halves of a tile's notes agree far better (median r = 0.61) than one note agrees with the rest of its tile (0.35).
+
+![Pooled habitat notes characterize each stretch of shore: habitat facets per west-coast tile (a), split-half agreement of tile profiles (b), facets described by one note vs one tile (c)](figures/seagrass_habitat_profiles_tilesr_20261215.png){#fig-habitat-profiles width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-habitat-profiles
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## run after the code for the shore tiles in chapter 3 (uses `tiles` and `G`)
+library(ggplot2)
+library(patchwork)
+dd <- "data/seagrass"
+## habitat text of the same GBIF records (fetched 2026-12-09)
+TX <- readRDS(file.path(dd, "seagrass_westcoast_gbif_text_20261209.rds"))
+nd <- tiles$network$nodes
+gp <- sf::st_transform(G, tiles$network$crs)
+nn <- sf::st_nearest_feature(gp, sf::st_as_sf(nd, coords = c("x", "y"), crs = tiles$network$crs))
+off <- sqrt(rowSums((sf::st_coordinates(gp) - as.matrix(nd[nn, c("x", "y")]))^2))
+R <- sf::st_drop_geometry(gp)[off <= 3000, ]
+R$tile <- tiles$places_kept$tile_name[nd$owner[nn[off <= 3000]]]
+R <- R[, c("key", "genus", "tile")]   # the text fields come from TX
+R <- merge(R, TX[, c("key", "habitat", "occurrenceRemarks", "eventRemarks", "locationRemarks", "fieldNotes", "associatedTaxa")], by = "key", all.x = TRUE)
+cl <- function(x) ifelse(is.na(x), "", as.character(x))
+R$text <- paste(cl(R$habitat), cl(R$occurrenceRemarks), cl(R$eventRemarks), cl(R$locationRemarks), cl(R$fieldNotes), cl(R$associatedTaxa), sep = " | ")
+R$text <- gsub("voucher [^|]*(sequence|gene)[^|]*", "", R$text, ignore.case = TRUE)          # GenBank boilerplate
+R$text <- gsub("if not reported in the literature[^|]*", "", R$text, ignore.case = TRUE)     # georeferencing boilerplate
+## code the notes with the word list, pool them by tile, and test the pooled profiles
+cd <- code_text(R$text, seagrass_vocabulary)
+tp <- tile_profiles(cd, R$tile, R$text)
+rel <- profile_reliability(tp, min_n = 10)
+## order the tiles south to north
+lat <- tapply(sf::st_coordinates(sf::st_transform(sf::st_as_sf(nd, coords = c("x", "y"), crs = tiles$network$crs), 4326))[, 2],
+              tiles$places_kept$tile_name[nd$owner], mean)
+pk <- tiles$places_kept
+show <- tp$profiles$tile[tp$profiles$n >= 8]
+show <- show[order(lat[show])]
+st <- pk$STUSPS[match(show, pk$tile_name)]
+pa <- fig_profile_grid(tp, order = show, labels = sprintf("%s, %s (%d)", show, st, tp$profiles$n[match(show, tp$profiles$tile)]),
+                       title = "Pooled habitat notes characterize each stretch of shore (tiles with 8 or more distinct texts, south at the bottom)") + labs(tag = "a")
+zs <- tapply(R$genus == "Zostera", R$tile, mean)
+pz <- ggplot(data.frame(lab = factor(levels(pa$data$lab), levels = levels(pa$data$lab)), z = 100 * zs[show]), aes(z, lab)) +
+  geom_col(fill = "#1b7837", width = 0.7) + scale_x_continuous(breaks = c(0, 50, 100), limits = c(0, 100), expand = c(0, 0)) +
+  labs(x = "Eelgrass\n% of records", y = NULL) + theme_minimal(base_size = 8) +
+  theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+        axis.text.x = element_text(size = 6), axis.title.x = element_text(size = 6.5))
+B <- rbind(data.frame(tile = rel$tile, r = rel$split_half, what = "Half of the tile's texts\nvs the other half"),
+           data.frame(tile = rel$tile, r = rel$single, what = "One text\nvs the rest of its tile"))
+B$what <- factor(B$what, levels = unique(B$what)); md <- tapply(B$r, B$what, median)
+pb <- ggplot(B, aes(what, r)) + geom_line(aes(group = tile), colour = "grey75", linewidth = 0.3) + geom_point(aes(colour = what), size = 1.6) +
+  annotate("segment", x = 1:2 - 0.22, xend = 1:2 + 0.22, y = md, yend = md, linewidth = 0.8) +
+  annotate("text", x = c(1.26, 1.74), y = md, label = sprintf("median %.2f", md), hjust = c(0, 1), size = 2.3) +
+  scale_colour_manual(values = c("#08519c", "#d6604d"), guide = "none") + scale_y_continuous(limits = c(0, 1)) +
+  labs(x = NULL, y = "Profile agreement (correlation)", tag = "b", title = sprintf("Pooling makes the profile reproducible (%d tiles with 10+ texts)", nrow(rel))) +
+  theme_minimal(base_size = 8) + theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), plot.title = element_text(size = 8), plot.tag = element_text(face = "bold", size = 9))
+fx <- data.frame(what = c("One text", "One tile\n(10+ texts)"), facets = c(mean(tp$texts$n_facets), mean(tp$profiles$facets[tp$profiles$n >= 10])))
+pc <- ggplot(fx, aes(what, facets)) + geom_col(fill = c("#d6604d", "#08519c"), width = 0.6) + geom_text(aes(label = sprintf("%.1f", facets)), vjust = -0.4, size = 2.5) +
+  scale_y_continuous(limits = c(0, 5), breaks = 0:5, expand = c(0, 0)) +
+  labs(x = NULL, y = "Facets described (of 5)", tag = "c", title = sprintf("A note covers %.1f facets; a tile, %.1f", fx$facets[1], fx$facets[2])) +
+  theme_minimal(base_size = 8) + theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(), plot.title = element_text(size = 8), plot.tag = element_text(face = "bold", size = 9))
+p <- (((pa | pz) + plot_layout(widths = c(1, 0.09))) / ((pb | pc) + plot_layout(widths = c(1.4, 1)))) + plot_layout(heights = c(2.3, 1)) +
+  plot_annotation(caption = sprintf("Data: habitat, occurrence-remarks and related text fields of GBIF Zostera and Phyllospadix records, California\u2013Washington (%s distinct texts with a habitat term, in %d tiles).\nFacets: setting, substrate, zone, condition (drift or attached), associated algae, coded with tilesr::seagrass_vocabulary.\nTiles: along-shore town tiles. Repeated texts within a tile, ignoring serial numbers, count once. Made with the R package tilesr.",
+                                    format(nrow(tp$texts), big.mark = ","), nrow(tp$profiles)),
+                  theme = theme(plot.caption = element_text(size = 6, hjust = 0, colour = "grey35")))
+ggsave("figures/seagrass_habitat_profiles_tilesr_20261215.png", p, width = 7.2, height = 8.2, dpi = 300, bg = "white")
+```
+
+## What the two examples teach together
+
+The same frame finds a source in Soho, the recorders in Hawaiʻi and the habitat along the west coast. What a tile's excess means depends on what the points are.
+
+|  | Snow, 1854 | Hawaiʻi lichens | West-coast seagrasses |
+| --- | --- | --- | --- |
+| Points | Deaths | Collecting sites | Records of Zostera and Phyllospadix, many from beach drift |
+| Tiles | Around the 13 pumps | Hexagons; then around 559 towns | Stretches of shore around 359 coastal places |
+| What the excess finds | A source: the Broad Street pump | The recorders: places that drew collectors | The habitat: bays for eelgrass, tidepool coasts for surfgrass; and the recorders |
+| Distance that matters | Walking, along streets | Driving and hiking, along roads and trails | Along the shore, not across the water |
+| Denominator needed | Population per tile | Collecting effort, or what lichens would show without collectors | Shoreline length; better, shoreline of each habitat type |
+
+- **Line versus network distance.** Straight-line tiles misplace 93 of Snow's deaths, and put Kōkeʻe in Hāʻena's tile. Tiles should follow the distance people actually travel.
+- **The expectation carries the argument.** Each added explanation (area, then climate, then roads) is a claim that can be tested and partly removed. What remains is the finding.
+- **More points sharpen both signal and bias.** Doubling the early lichen sites made deficits testable and confirmed the era shift, but every added record also carries the collector's choice of where to go.
+
+The lichen example adds what Snow's map can’t show: the record of collecting is itself a map of human attention, layered by era, by institution and now by iNaturalist.
+
+## Data and sources {.unnumbered}
+
+**Data**
+
+- Snow, J. (1855). *On the Mode of Communication of Cholera*, 2nd ed. Deaths, pumps and streets as digitized in the R package HistData (version 1.1.1: `Snow.deaths`, `Snow.pumps`, `Snow.streets`).
+- Hawaiʻi lichen occurrences from GBIF: 4,251 records with coordinates, plus 7,811 records georeferenced for this work (see the lichen report).
+- Roads: US Census Bureau TIGER/Line 2023, via the R package tigris.
+- Rainfall: Rainfall Atlas of Hawaiʻi, mean annual rainfall grid.
+- Elevation: a digital elevation model of the islands at about 140 m.
+- Towns and villages: 559 populated places from the USGS Geographic Names Information System.
+
+**Open questions**
+
+- The dates when roads reached Kōkeʻe and Kīlauea summit, to test the access reading of the era shift.
+- Tiles by road distance from towns, as Snow's walking tiles are by street distance.
+- Separating iNaturalist observations from specimens throughout.

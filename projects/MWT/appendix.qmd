@@ -1,0 +1,326 @@
+# The Catalog
+
+This appendix gathers the document's figures in one place, picture first. Each picture opens the figure in its chapter, where the code that drew it waits in a dropdown, and the line beneath it names the tilesr functions that do the work. A few pictures are photographs, scans or figures kept as drawn, and they have no code. The animations are in Appendix B.
+
+```{r}
+#| label: setup-catalog
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## The figures
+
+
+### Preface
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/phutai_four_maps_tilesr_20261215.png)](index.qmd#fig-phutai-four)
+
+@fig-phutai-four · One dataset, four kinds of map\
+`fig_points_four_ways()`
+:::
+
+:::
+
+### Prologue: The Pacific, twice
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](photos/spc_pacific_2010.png)](prologue.qmd#fig-pacific-entities)
+
+@fig-pacific-entities · The Pacific, with lines drawn in\
+*scanned map*
+:::
+
+:::
+
+### 1 · Only a few kinds of maps
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/four_kinds_of_maps_grid_tilesr_20261215.png)](few_kinds.qmd#fig-four-kinds)
+
+@fig-four-kinds · Only a few kinds of maps\
+`fig_four_kinds()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/tile_basics_tilesr_20261216.png)](few_kinds.qmd#fig-tile-basics)
+
+@fig-tile-basics · How a tile map is built\
+`tile_labeled_points()`, `fig_tile_basics()`
+:::
+
+:::
+
+### 2 · Point maps
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/twored_stops_tilesr_20261215.png)](point_maps.qmd#fig-twored)
+
+@fig-twored · TwoRed's fuel stops\
+`fig_point_map()`
+:::
+
+:::
+
+### 3 · Where is a seagrass meadow?
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](photos/kim_seagrass_stcroix_drift.jpg)](seagrass_tiles.qmd#fig-stcroix)
+
+@fig-stcroix · Seagrass drift on St. Croix\
+*photograph*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/seagrass_zmarina_habitat_drift_20261209.png)](seagrass_tiles.qmd#fig-zmarina-drift)
+
+@fig-zmarina-drift · Eelgrass drift and the plant\
+*static figure*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/seagrass_tile_schematic_20261211.png)](seagrass_tiles.qmd#fig-seagrass-schematic)
+
+@fig-seagrass-schematic · One record, four tiles\
+*static figure*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/seagrass_shore_tiles_tilesr_20261215.png)](seagrass_tiles.qmd#fig-shore-tiles)
+
+@fig-shore-tiles · Seagrass sites in shore tiles\
+`tiles_along_line()`, `fig_line_tiles()`, `fig_unrolled()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/seagrass_depth_profiles_20261211.png)](seagrass_tiles.qmd#fig-depth-profiles)
+
+@fig-depth-profiles · Seagrass depth profiles\
+*static figure*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/yap_low_tides_1981_tilesr_20261215.png)](seagrass_tiles.qmd#fig-yap-tides)
+
+@fig-yap-tides · When Yap's lowest water is at midday\
+`low_water_hours()`, `fig_tide_hours()`
+:::
+
+:::
+
+### 4 · Tiles as containers
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/snow_tiles_line_vs_walk_tilesr_20261215.png)](containers.qmd#fig-snow)
+
+@fig-snow · Snow's pumps by line and by walking\
+`fig_line_vs_network()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/lichen_tiles_three_expectations_tilesr_20261216.png)](containers.qmd#fig-lichen-expect)
+
+@fig-lichen-expect · Lichen sites against three expectations\
+`fig_tile_ratio()`, `fig_expectation_ladder()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/lichen_voronoi_towns_and_eras_tilesr_20261216.png)](containers.qmd#fig-lichen-towns)
+
+@fig-lichen-towns · Town tiles and the eras\
+`tile_points_by_part()`, `fig_group_shares()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/lichen_tiles_georef_tilesr_20261216.png)](containers.qmd#fig-lichen-georef)
+
+@fig-lichen-georef · Adding the georeferenced sites\
+`fig_tile_ratio()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/seagrass_habitat_profiles_tilesr_20261215.png)](containers.qmd#fig-habitat-profiles)
+
+@fig-habitat-profiles · Pooled habitat notes per tile\
+`tile_profiles()`, `fig_profile_grid()`
+:::
+
+:::
+
+### 5 · The denominator
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/gardens_per_state_three_ways_tilesr_20261216.png)](denominator.qmd#fig-gardens-three)
+
+@fig-gardens-three · One count, three maps\
+`fig_count_three_ways()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/gardens_by_hardiness_zone_tilesr_20261216.png)](denominator.qmd#fig-hardiness)
+
+@fig-hardiness · Gardens in hardiness zones\
+`summarise_in_areas()`, `fig_choropleth()`, `fig_share_bars()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/hawaii_population_four_boundaries_tilesr_20261216.png)](denominator.qmd#fig-four-boundaries)
+
+@fig-four-boundaries · One count, four boundary sets\
+`sum_into_areas()`, `fig_boundary_sets()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/hawaii_whittaker_reference_20261209.png)](denominator.qmd#fig-whittaker)
+
+@fig-whittaker · The Whittaker biomes of Hawaiʻi\
+*static figure*
+:::
+
+:::
+
+### 6 · Isopleth maps
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/tsunami_isochrones_tilesr_20261216.png)](isopleths.qmd#fig-tsunami)
+
+@fig-tsunami · Tsunami arrival isochrones\
+`travel_time()`, `fig_isochrones()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/phutai_isopleth_tilesr_20261216.png)](isopleths.qmd#fig-phutai-isopleth)
+
+@fig-phutai-isopleth · An interpolated surface\
+`fig_isopleth()`
+:::
+
+:::
+
+### 7 · Relief
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/hvnp_hillshade_tilesr_20261216.png)](relief.qmd#fig-hvnp)
+
+@fig-hvnp · Hill shading, park and caldera\
+`hillshade()`, `fig_relief()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/bigisland_hillshade_ve_tilesr_20261216.png)](relief.qmd#fig-relief-ve)
+
+@fig-relief-ve · True and exaggerated relief\
+`hillshade()`, `fig_relief()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/bigisland_perspective_vs_zimmerman_20261209.png)](relief.qmd#fig-zimmerman)
+
+@fig-zimmerman · Zimmerman's view, computed\
+`perspective_view()`
+:::
+
+:::
+
+### 8 · Maps are meant to deceive
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/proj_pacific_split_vs_centered_tilesr_20261216.png)](deceive.qmd#fig-pacific-split)
+
+@fig-pacific-split · Where to center\
+`fig_world()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/proj_mercator_vs_equalearth_tilesr_20261216.png)](deceive.qmd#fig-mercator)
+
+@fig-mercator · Mercator and Equal Earth\
+`geodesic_circles()`, `fig_world()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/fuller_route_belt_labeled_tilesr_20261216.png)](deceive.qmd#fig-fuller-answer)
+
+@fig-fuller-answer · Bucky's answer on his own kind of map\
+`ico_fit_circle()`, `fig_ico_map()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/rocket_line_three_projections_tilesr_20261216.png)](deceive.qmd#fig-rocket-three)
+
+@fig-rocket-three · The rocket line on three maps\
+`great_circle()`, `fig_world_route()`, `fig_ico_map()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/fuller_three_arrangements_tilesr_20261216.png)](deceive.qmd#fig-arrangements)
+
+@fig-arrangements · One set of faces, three arrangements\
+`ico_tree()`, `ico_unfold()`, `fig_ico_map()`
+:::
+
+:::
+
+### 9 · Choosing a map
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/choosing_a_map_decision_tree_tilesr_20261215.png)](choosing.qmd#fig-decision-tree)
+
+@fig-decision-tree · Choosing a map\
+`fig_decision_tree()`
+:::
+
+:::
+
+### 10 · The overlay
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/overlay_kipuka_puaulu_tilesr_20261216.png)](overlay.qmd#fig-overlay)
+
+@fig-overlay · The overlay at Kīpuka Puaulu\
+`fig_overlay()`, `fig_sample_curve()`
+:::
+
+:::
+
+### 11 · The inverse
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+[![](figures/inverse_ibp_transect_tilesr_20261216.png)](inverse.qmd#fig-transect)
+
+@fig-transect · Species along the Mauna Loa transect\
+`zone_spill()`, `fig_gradient_profiles()`, `fig_zone_spill()`
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](figures/ibp_crosscheck_table_vs_figure_tilesr_20261216.png)](inverse.qmd#fig-crosscheck)
+
+@fig-crosscheck · The table against the figure\
+`fig_profile_crosscheck()`
+:::
+
+:::
+
+## The tools
+
+tilesr is the companion R package. Its functions are grouped by chapter in the package help (`?tilesr`), and every figure above names the ones it uses. Two datasets ship with the package for chapter 4: `hawaii_lichens` (12,189 GBIF lichen records with coordinates or georeferenced for the lichen report) and `hawaii_places` (563 populated places from the GNIS), with `hawaii_rainfall()` for the Rainfall Atlas of Hawaiʻi grid. The other data are fetched when a figure is drawn, or read from the document's `data` folder, as each chapter's notes say.
+
+## The cover and logo
+
+The cover and logo art are Kim's: a hand shading Hawaiʻi Island in pencil.

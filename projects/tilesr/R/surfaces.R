@@ -19,14 +19,18 @@
 #' @param exaggeration Vertical exaggeration applied before shading.
 #' @param stretch Lower and upper quantiles mapped to black and white, for contrast.
 #' @param gamma Power applied after stretching; above 1 darkens the mid-tones.
-#' @return A `terra::SpatRaster` with values from 0 (dark) to 1 (light).
+#' @param limits Optional raw shade values mapped to black and white, in place
+#'   of `stretch`: pass `attr(other, "limits")` to give two shadings the same
+#'   contrast, so they compare fairly.
+#' @return A `terra::SpatRaster` with values from 0 (dark) to 1 (light); the
+#'   raw values mapped to black and white are in `attr(, "limits")`.
 #' @examples
 #' dem <- terra::rast(volcano, extent = terra::ext(0, 610, 0, 870), crs = "EPSG:32605")
 #' hs <- hillshade(dem, exaggeration = 2)
 #' terra::plot(hs, col = grey.colors(100), legend = FALSE)
 #' @export
 hillshade <- function(dem, azimuths = c(225, 270, 315, 360), weights = c(0.15, 0.25, 0.45, 0.15),
-                      altitude = 45, exaggeration = 1, stretch = c(0.01, 0.995), gamma = 1) {
+                      altitude = 45, exaggeration = 1, stretch = c(0.01, 0.995), gamma = 1, limits = NULL) {
   if (length(azimuths) != length(weights)) stop("`azimuths` and `weights` must have the same length.", call. = FALSE)
   if (terra::is.lonlat(dem)) stop("`dem` uses longitude and latitude; project it first.", call. = FALSE)
   weights <- weights / sum(weights)
@@ -34,10 +38,14 @@ hillshade <- function(dem, azimuths = c(225, 270, 315, 360), weights = c(0.15, 0
   sl <- terra::terrain(z, "slope", unit = "radians")
   as <- terra::terrain(z, "aspect", unit = "radians")
   hs <- Reduce(`+`, Map(function(a, w) w * terra::shade(sl, as, angle = altitude, direction = a), azimuths, weights))
-  q <- terra::global(hs, stats::quantile, probs = stretch, na.rm = TRUE)
-  hs <- terra::clamp((hs - q[[1]]) / (q[[2]] - q[[1]]), 0, 1)
+  if (is.null(limits)) {
+    q <- terra::global(hs, stats::quantile, probs = stretch, na.rm = TRUE)
+    limits <- c(q[[1]], q[[2]])
+  }
+  hs <- terra::clamp((hs - limits[1]) / (limits[2] - limits[1]), 0, 1)
   if (gamma != 1) hs <- hs^gamma
   names(hs) <- "shade"
+  attr(hs, "limits") <- limits
   hs
 }
 

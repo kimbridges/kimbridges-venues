@@ -1,0 +1,49 @@
+# Choosing a map
+
+```{r}
+#| label: setup-choosing
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## A checklist, a key
+
+A decision tree is like a pilot's checklist or a taxonomist's identification key. These tools take you step by step, keep you moving, and at each step focus on what’s important. They remove "where do I start?" and "what's next?".
+
+The tree for maps is the statistician's advice from chapter 1 put into practice: a few tools, and a way to know which one to grab.
+
+## The questions in order
+
+Start with what you have: points, each with a value or a category. Then answer the questions in order, and stop at the first yes.
+
+1. **Show only where things are?** No filling between the points: a **point map** (chapter 2).
+2. **Areas that already matter?** Counties, zones, census tracts or a grid: a **choropleth** that fills areas drawn first, with a denominator chosen (chapter 5).
+3. **Smooth across the gaps?** Temperature, travel time: an **isopleth** map, the values spread to a surface, with relief added (chapters 6 and 7).
+4. If every answer is no, the points must make their own areas: a **tile map**, each point claiming the area nearest to it (chapter 3).
+
+One more question follows a tile map: **count other things inside?** If the items are located independently of the points, the tiles become **containers** (chapter 4).
+
+The small maps beside the answers are a key in the taxonomist's sense: the same 16 points drawn each way, so a reader learns each kind by how it looks.
+
+![Choosing a map: a decision tree from points through four questions to the point map, choropleth, isopleth, tile map and tiles as containers, with bands for the projection and the cautions](figures/choosing_a_map_decision_tree_tilesr_20261215.png){#fig-decision-tree width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-decision-tree
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+ggplot2::ggsave("figures/choosing_a_map_decision_tree_tilesr_20261215.png",
+                fig_decision_tree(), width = 6.4, height = 8.9, dpi = 300, bg = "white")
+```
+
+## Why this order
+
+Each question rules out one kind, beginning with the simplest map. A point map draws no areas at all; a choropleth borrows areas someone else drew; an isopleth needs a value that changes smoothly. The tile map is what remains when the points themselves must make the areas. In the key, the missing map isn’t an exception but the last answer standing.
+
+Two bands sit under the tree, because their questions apply to any of the four kinds:
+
+- **The projection (chapter 8).** Mapping a large part of the globe? Every flat map gives something up; keep true what matters: area, shape, distance or a route.
+- **The cautions (Part III).** Is there an expert map to check against (chapter 10)? Does a category change gradually rather than at a line (chapter 11)?

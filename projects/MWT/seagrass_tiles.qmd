@@ -1,0 +1,174 @@
+# Where is a seagrass meadow?
+
+```{r}
+#| label: setup-seagrass-tiles
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## On the beach
+
+Walk along a California beach and you may see a green strand among the drying brown algae. Green is unexpected, especially as it looks more like a leaf from a land plant than something growing in the ocean. Seagrasses are flowering plants, and they look very like their terrestrial counterparts. Rhizomes anchor the plants in the soft substrate, and they flower underwater, too.
+
+Mapping their distribution is a challenge. Recording the area the plants cover while swimming means cold water, waves and limited visibility. So many of the locations come from that beach debris, on the assumption that wave action brought the broken pieces onshore, not along the coast. It’s a small assumption, yet one that runs counter to the general practice of vouchered plant collecting. Perhaps that’s why our distributional records are so sparse.
+
+![Kim on a St. Croix beach beside a thick bank of seagrass drift, mask and snorkel in hand](photos/kim_seagrass_stcroix_drift.jpg){#fig-stcroix width=100% fig-align="center" .column-body-outset}
+
+*Beach drift on St. Croix: a bank of turtle grass and manatee grass, mostly. Most beach walkers picture a few scattered blades. The people in the background are seagrass researchers, at the time nearly everyone in the US studying the group.*
+
+The drift assumption can be tested. Along the shore, the 67 *Zostera marina* drift records lie a median 0.2 km from another record of the plant, against 4.7 km for random points on the same shore; 78% lie within 1 km, against 20%. Drift is a strong first anchor: it lies where the plant is otherwise recorded. A drift record shows the plant was near, not exactly where it grew, and that is the scale of a tile.
+
+![Zostera marina: pooled habitat notes per tile (a), and along-shore distance from drift records to the nearest record of the plant, against random shore points (b)](figures/seagrass_zmarina_habitat_drift_20261209.png){#fig-zmarina-drift width=100% fig-align="center" .column-body-outset}
+
+## A meadow has no point
+
+A plant collected for a herbarium has a main stem, and a GPS fixes it within meters. A *Zostera* meadow is a network of intertwined rhizomes whose blades can cover a whole bay: there is no one spot to fix. We don’t know the actual limits of a meadow as it stretches along the coast, so we need to aggregate our records to a location. Fortunately, coastal segments are named for communities, favorite beaches, surfing spots and much else. These are the reference points that are handy, generally at a useful scale, to anchor our species' distributions.
+
+The name is a close enough match to serve as the location along the coast. The plants set the offshore limit themselves: depth for meadows on sediment (*Zostera*), the tidal band for surfgrass on rock (*Phyllospadix*). Fitted this way, a record isn’t a point but a band that runs to the natural limits of the named feature. That is a tile.
+
+The figure draws one record four ways on an invented coast:
+
+- **A.** The record as a database holds it: a point at the bay's middle with a 2 km uncertainty circle. The circle takes in dry land and deep water, where no meadow grows.
+- **B.** Region scale: tiles of uniform width (1 km) along the shore, split halfway between the named features.
+- **C.** Detail scale, *Zostera*: the bay's meadow from the shore to the 6 m depth limit, within the bay's limits. A cove's meadow nests inside it as its own tile.
+- **D.** Detail scale, *Phyllospadix*: a band on the rocks about 30 m wide, between the tide lines, within the point's limits.
+
+![Where is a seagrass meadow? One record drawn four ways on an invented coast: point and circle, region-scale linear tiles, a Zostera meadow bounded by depth, a Phyllospadix tidal band](figures/seagrass_tile_schematic_20261211.png){#fig-seagrass-schematic width=100% fig-align="center" .column-body-outset}
+
+## Scale decides how a tile is bounded
+
+When the exact limits of a feature are unknown, the halfway rule draws them: each place claims the shore up to the midpoint between it and its neighbors. That’s the tool for a state or a region. At detail scale the rule changes. Inside one bay, depth sets the inshore and offshore edges, and the bay's own name sets the ends.
+
+The west-coast pilot is the region-scale case on real data. GBIF records of *Zostera* and *Phyllospadix* from California to Washington, 3,203 distinct sites within 3 km of shore, were assigned to 359 shore tiles. Each tile is the stretch of shore nearest a coastal place, measured along the shore rather than straight across the water.
+
+Counted against shoreline length, eelgrass records gather in bays (Moss Landing 49, Fairhaven 46 and Manila 37 on Humboldt Bay, San Francisco 43). Surfgrass records gather on tidepool coasts (San Diego 126, Pescadero 75, Malibu 68). Half of all sites fall in 35 tiles that hold 27% of the shoreline.
+
+![West-coast shore tiles: Zostera sites per tile (a), Phyllospadix sites per tile (b), and the coast unrolled from Mexico to Canada (c)](figures/seagrass_shore_tiles_tilesr_20261215.png){#fig-shore-tiles width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-shore-tiles
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+library(patchwork)
+library(ggplot2)
+options(tigris_use_cache = TRUE)
+CRS <- 3310   # California Albers (meters)
+
+## 1. the shoreline: Census state outlines, kept near the Pacific coast, minus the land borders
+S  <- sf::st_transform(tigris::states(cb = TRUE, resolution = "500k", year = 2023), CRS)
+W  <- S[S$STUSPS %in% c("CA", "OR", "WA"), ]
+B  <- sf::st_cast(sf::st_cast(sf::st_boundary(sf::st_union(W)), "MULTILINESTRING"), "LINESTRING")
+cl <- tigris::coastline(year = 2023)
+pac <- sf::st_transform(cl[cl$NAME == "Pacific", ], CRS)
+shore <- suppressWarnings(sf::st_intersection(sf::st_sf(geometry = B), sf::st_union(sf::st_buffer(pac, 60000))))
+borders <- sf::st_transform(sf::st_sfc(sf::st_linestring(rbind(c(-117.124, 32.534), c(-116.0, 32.62), c(-114.72, 32.718))),
+                                       sf::st_linestring(rbind(c(-122.757, 49.002), c(-120.0, 49.002))), crs = 4326), CRS)
+shore <- sf::st_difference(shore, sf::st_union(sf::st_buffer(borders, 400)))
+
+## 2. coastal towns (Census places) and their tiles along the shore
+P <- do.call(rbind, lapply(c("CA", "OR", "WA"), function(s) tigris::places(state = s, cb = TRUE, year = 2023)[, c("NAME", "STUSPS")]))
+tiles <- tiles_along_line(shore, P, "NAME", max_dist = 2000, step = 200)
+
+## 3. seagrass records (GBIF, fetched 2026-12-08), shared among the tiles
+G <- readRDS("data/seagrass/seagrass_westcoast_gbif_20261208.rds")$coords
+## or fetch afresh: get_gbif_points("Zostera", c(-125.5, 32.3, -116.5, 49.1)), and the same for "Phyllospadix"
+G <- sf::st_as_sf(G[G$basisOfRecord != "FOSSIL_SPECIMEN", ], coords = c("decimalLongitude", "decimalLatitude"), crs = 4326)
+zos <- share_in_tiles(G[G$genus == "Zostera", ], tiles, radius = "coordinateUncertaintyInMeters")
+phy <- share_in_tiles(G[G$genus == "Phyllospadix", ], tiles, radius = "coordinateUncertaintyInMeters")
+v_zos <- compare_to_expected(zos, tiles$places_kept$line_km)
+table(v_zos$verdict)
+
+## 4. the figure: two maps and the coast unrolled
+ctx <- S[S$STUSPS %in% c("CA", "OR", "WA", "NV", "ID", "AZ"), ]
+bb <- sf::st_bbox(sf::st_transform(sf::st_as_sfc(sf::st_bbox(c(xmin = -125.6, ymin = 32.4, xmax = -116.6, ymax = 49.1), crs = 4326)), CRS))
+lims <- list(xlim = c(bb[[1]] - 330000, bb[[3]]), ylim = bb[c(2, 4)])
+pa <- fig_line_tiles(tiles, zos, context = ctx, xlim = lims$xlim, ylim = lims$ylim, legend = FALSE,
+                     title = sprintf("Zostera (eelgrass): %s sites; bays lead", format(attr(zos, "sites"), big.mark = ","))) + labs(tag = "a")
+pb <- fig_line_tiles(tiles, phy, context = ctx, xlim = lims$xlim, ylim = lims$ylim, legend_title = "Sites \u00f7 expected\n(shoreline length)",
+                     title = sprintf("Phyllospadix (surfgrass): %s sites; tidepool coasts lead", format(attr(phy, "sites"), big.mark = ","))) +
+  labs(tag = "b") + ggplot2::theme(legend.position = c(0.2, 0.12))
+marks <- data.frame(name = c("San Diego", "Pt Conception", "Monterey Bay", "Golden Gate", "Humboldt Bay", "Oregon border", "Columbia R.", "Seattle"),
+                    lon = c(-117.25, -120.47, -121.9, -122.48, -124.2, -124.21, -124.05, -122.4),
+                    lat = c(32.72, 34.45, 36.8, 37.81, 40.75, 42.0, 46.25, 47.6))
+pc <- fig_unrolled(tiles, list(Zostera = zos, Phyllospadix = phy), origin = c(-117.124, 32.534), markers = marks,
+                   x_label = "Distance along the mainland shore from the Mexican border (km; bays and sounds included)",
+                   y_label = "Sites per km of shore",
+                   title = "The coast unrolled: each bar is one town's stretch of shore; eelgrass above, surfgrass below") + labs(tag = "c")
+p <- ((pa | pb) / pc) + plot_layout(heights = c(2.4, 1)) +
+  plot_annotation(caption = sprintf("Data: GBIF occurrences of Zostera and Phyllospadix with coordinates, California\u2013Washington (accessed 2026-12-08); sites = distinct ~100 m locations within 3 km of shore.\nTiles: shoreline nearest each of %d coastal places (Census 2023) by distance along the shore; islands without a place go to the nearest place across the water.\nShoreline: Census 1:500,000 state outlines. Labels: the nine tiles with the most sites, with their counts. Made with the R package tilesr.", nrow(tiles$places_kept)),
+                  theme = ggplot2::theme(plot.caption = ggplot2::element_text(size = 6, hjust = 0, colour = "grey35")))
+ggplot2::ggsave("figures/seagrass_shore_tiles_tilesr_20261215.png", p, width = 7.2, height = 9.4, dpi = 300, bg = "white")
+```
+
+## The offshore edge: each species has its own depth band
+
+Depth bounds a meadow, but not one depth for all species. Each seagrass occupies its own band, and the order of the bands differs by region.
+
+- **Florida and the Caribbean.** Shoal grass (*Halodule wrightii*) is shallowest and turtle grass (*Thalassia testudinum*) next. Manatee grass (*Syringodium filiforme*) replaces turtle grass below about 12 m, and paddle grass and star grass (*Halophila decipiens*, *H. engelmannii*) reach 40 m and more.
+- **Queensland.** Shallow meadows under 10 m are mostly *Halophila ovalis*. In a survey of the Great Barrier Reef lagoon deeper than 15 m, every seagrass found was a *Halophila*, down to 61 m.
+- **Yap.** On the reef flats the whole zonation fits within about 1 m of depth (next section).
+
+*Halophila* at both ends of the profile shows that there’s no universal diagram. The profile is the inverse of the elevation transect in chapter 11. There, the species' elevation ranges were what we set out to find; for seagrasses the depth relations are known, and they set each species' offshore edge.
+
+Panels A and B are generalized and drawn as smooth curves. Panel C is measured, and its dots mark the sampled depth classes: a transect gives samples, not a continuous record.
+
+![Seagrass depth profiles: Florida and the Caribbean (A), Queensland (B), and Yap reef flats measured (C), band thickness = relative density](figures/seagrass_depth_profiles_20261211.png){#fig-depth-profiles width=100% fig-align="center" .column-body-outset}
+
+## Yap, 1981: a prediction taken to the field
+
+In the NSF-funded Seagrass Ecosystem Study, my responsibility was the distributions. Cal McMillan, in his laboratory at the University of Texas at Austin, held living seagrasses at raised temperatures and lowered salinities to measure their tolerances. We used his laboratory results as predictions to test in the field: if tolerance sets the shallow limit, the species that reach the shallowest water should be the ones that best survive heat and fresh water.
+
+The test needed a place and a time when shallow water gets very hot. My reasoning was geographic: near the equator, with low tides at midday, close to the longest days of the year. Hourly tide levels, a trick to compute at the time, showed that Yap's daytime low tides come only in the northern summer; from October to March they fall at night. So we went to Yap in late June 1981.
+
+I was slightly biased in wanting to go to Yap. A classmate in a marine biology course was from Yap, had become a politician, and was then Vice President of the Federated States of Micronesia. I’d told him during our school years that I’d visit someday. This was that time.
+
+The figure redraws my 1986 tide chart from the measured record: all 8,760 hours of 1981 at the Yap tide gauge. The lowest water (310 hours) fell at night from November to April and in daylight only from March to July. Our field week caught the start of the daytime lows: the lowest daylight water of the week came on 29 and 30 June, lowest at noon on the 30th. A week later would have been better. Like arriving in Japan just before the cherry blossoms, the season was right and the date a little early. Reality departs slightly from a generalized model, and field testing keeps you honest.
+
+![Yap low tides, 1981, from the gauge record: every hour by date and hour of day with the lowest water marked (A), and the lowest-water hours by month, daylight vs night (B)](figures/yap_low_tides_1981_tilesr_20261215.png){#fig-yap-tides width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-yap-tides
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## every hour of 1981 at the Yap tide gauge (UHSLC station 008, "Yap B"), Yap local time (GMT+9)
+yap <- get_tide_hourly("h008b", 1981, utc_offset = 9)
+## the lowest water: the level that gives the 1986 paper's 309 hours a year; daylight at 9.52 N, 138.13 E
+low <- low_water_hours(yap, lat = 9.5167, lon = 138.1333, utc_offset = 9, hours = 309)
+attr(low, "threshold")
+p <- fig_tide_hours(low, lat = 9.5167, lon = 138.1333, utc_offset = 9, field = c("1981-06-24", "1981-06-30"),
+  title = "When is Yap's lowest water at midday? The 1986 tide chart, recomputed from the gauge",
+  subtitle = "In 1981 the lowest tides fell near midday in the northern spring and summer and near midnight in the winter.\nHot water on the reef flats needs both: a low tide and a high sun.",
+  caption = paste0("Data: Yap tide gauge, University of Hawaii Sea Level Center station 008 (Yap B), research-quality hourly sea level, 1981 complete (8,760 hours), times GMT+9.\n",
+    "Limitations: the 1986 paper used a tide-prediction model and a 0.2 m level on the prediction datum; the gauge record carries its own station datum. Here the threshold is the level that gives\n",
+    "the paper's 309 hours a year (", sprintf("%.2f", attr(low, "threshold")[2]), " m relative to MLLW, taken as the mean daily lowest level). Measured levels include weather and seasonal sea level, which a prediction omits;\n",
+    "this may be why daylight low water here runs March to July rather than the paper's April to September. The gauge is one fixed station, not on the reef flats,\n",
+    "and its tide staff is recorded as sinking about 3 in. in 1969-73 and 3 in. more in 1973-84. Made with the R package tilesr."))
+ggplot2::ggsave("figures/yap_low_tides_1981_tilesr_20261215.png", p, width = 7.2, height = 7.6, dpi = 300, bg = "white")
+```
+
+The field results matched the prediction. Water on the reef flats reached 39 °C or more, and the three species that extend to the shallowest sites (*Cymodocea rotundata*, *Thalassia hemprichii*, *Enhalus acoroides*) sat in water above 40 °C for over an hour. Heavy midday rain dropped the salinity to 2‰. *Cymodocea serrulata* and *Syringodium isoetifolium*, which fared poorly in the laboratory's heat and low-salinity tests, grew only at the deeper sites. The pictures carried the argument: the tide chart picked the place and the season, and the depth profile showed the outcome.
+
+## Limitations and sources {.unnumbered}
+
+**Limitations**
+
+- **Tide threshold.** The 1986 paper used a tide-prediction model and a 0.2 m level on the prediction datum; the gauge carries its own station datum. Here the threshold is the level that gives the paper's 309 hours a year, 0.12 m below mean lower low water (MLLW, taken as the mean daily lowest level). A level 0.2 m above MLLW would give 1,313 hours.
+- **Measured, not predicted.** Gauge levels include weather and seasonal changes in sea level, which a prediction leaves out. This may explain why daylight low water runs March to July here, against April to September in the paper; it isn’t tested.
+- **One gauge.** The gauge is a single fixed station, not on the reef flats. Its tide staff is recorded as sinking about 3 in. in 1969–73 and 3 in. more in 1973–84.
+- **Yap depth profile.** Digitized from the paper's Fig. 2, the sum of 7 transects with points every 5 m. Depths were corrected with predicted tides to one tidal reference, so transects run at different times could be combined.
+- **Generalized profiles.** In panels A and B the order of species comes from the sources; curve shapes and peak depths are illustrative.
+- **Schematic.** The coast, names and depths are invented; depth and tide limits are illustrative.
+- **West-coast records.** GBIF records gather where people go (tidepool destinations, marine laboratories), and shoreline length knows nothing of habitat: eelgrass needs bays, surfgrass needs rock.
+
+**Sources**
+
+- Bridges, K. W. and C. McMillan. 1986. The distribution of seagrasses of Yap, Micronesia, with relation to low tide conditions. *Aquatic Botany* 24: 403–407. [doi:10.1016/0304-3770(86)90106-3](https://doi.org/10.1016/0304-3770%2886%2990106-3)
+- Coles, R., L. McKenzie, G. De'ath, A. Roelofs and W. Lee Long. 2009. Spatial distribution of deepwater seagrass in the inter-reef lagoon of the Great Barrier Reef World Heritage Area. *Marine Ecology Progress Series* 392: 57–68. [doi:10.3354/meps08197](https://doi.org/10.3354/meps08197)
+- Florida Museum. [Seagrass zonation, South Florida](https://www.floridamuseum.ufl.edu/southflorida/habitats/seagrasses/zonation/).
+- Queensland WetlandInfo. [Shallow subtidal seagrass meadows](https://wetlandinfo.detsi.qld.gov.au/wetlands/ecology/aquatic-ecosystems-natural/estuarine-marine/descriptions/45/); [deep water seagrass meadows](https://wetlandinfo.des.qld.gov.au/wetlands/ecology/aquatic-ecosystems-natural/estuarine-marine/descriptions/50).
+- University of Hawaii Sea Level Center. [Yap (station 008, Yap B), research-quality hourly sea level](https://uhslc.soest.hawaii.edu/data/csv/rqds/pacific/hourly/h008b.csv), downloaded 2026-12-14; station history at [PSMSL station 1251](https://psmsl.org/data/obtaining/stations/1251.php).

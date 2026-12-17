@@ -1,0 +1,102 @@
+# The overlay
+
+```{r}
+#| label: setup-overlay
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## A testing ground
+
+Data mining and meta-analyses have their place, and we use them here. But in the end it’s important to check the results. For that we generally rely on experience, in judging whether a map has value in answering a question.
+
+The place I feel most comfortable making such an evaluation is Hawaiʻi Volcanoes National Park, and most specifically Kīpuka Puaulu. It’s a popular place to hike, with a trail that loops through the forest around the kīpuka. I’ve taken students there many times, and I go there every time I visit the Park. I’ve watched individual trees grow over the years and, in too many cases, seen them die. For me it’s a good testing ground.
+
+It’s not just my observations that count. Other people have made maps of the area, and those maps can be used for validation.
+
+## Two maps of one kīpuka
+
+The window is 3.2 by 2.6 km around Kīpuka Puaulu.
+
+- **The expert map (panel A).** Mueller-Dombois and Fosberg's 1974 vegetation map of the Park, drawn from 1954 air photos, grouped here into five classes: kīpuka forest, koa–ʻōhiʻa forest, ʻōhiʻa forest, ʻōhiʻa scrub, and grass and savanna.
+- **The tile map (panel B).** Tiles drawn from 12 relevés, the white dots, each claiming the area nearest to it.
+
+The expert drew boundaries from air photos, so a fair comparison gives the tiles boundary data too. Here it’s canopy height, from the Meta and World Resources Institute map at 1 m, in four classes (under 2 m, 2–5, 5–10, over 10 m). Each tile is kept within its relevé's canopy class. How the tiles are made is the subject of *The Map That Never Got Drawn*; this chapter uses the result.
+
+![The overlay at Kīpuka Puaulu: the 1974 expert map (A), tiles from 12 relevés within canopy-height classes (B), the overlay with disagreements in orange (C), and agreement against the number of relevés (D)](figures/overlay_kipuka_puaulu_tilesr_20261216.png){#fig-overlay width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-overlay
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+suppressPackageStartupMessages({library(terra); library(sf); library(ggplot2); library(patchwork)})
+vd <- "../Voronoi"; mw <- "."   # the Voronoi project's folder; this document's folder
+chm <- rast(file.path(vd, "data/kipuka_puaulu_canopy_height.tif"))
+mdf <- rast(file.path(vd, "data/mdf1974_classes.tif"))
+cl  <- read.csv(file.path(vd, "data/mdf1974_classes.csv"))
+rel <- read.csv(file.path(vd, "data/kipuka_puaulu_releves.csv"))
+curve <- readRDS(file.path(vd, "expert_map/releve_curve_2026-09-25.rds"))
+
+# canopy-height classes: smoothed over 25 m (5 x 5 cells); open <2, low 2-5, woodland 5-10, forest >10 m; patches < 0.25 ha merged
+st <- classify(focal(chm, w = 5, fun = mean, na.rm = TRUE), rbind(c(-Inf, 2, 1), c(2, 5, 2), c(5, 10, 3), c(10, Inf, 4)))
+st <- sieve(st, threshold = 100, directions = 8)
+
+pts <- data.frame(x = rel$easting, y = rel$northing, cls = match(rel$vegetation, cl$vegetation))
+plain  <- assign_nearest(chm, pts, "cls")
+constr <- assign_nearest(chm, pts, "cls", within = st)
+ag <- rbind(plain = class_agreement(plain, mdf), constrained = class_agreement(constr, mdf))
+print(round(ag, 4))
+
+pal <- c("#1E5631", "#4E8F49", "#93C47D", "#D8C690", "#ECE5C3", "#BDBDBD", "#9E9E9E")
+pr <- st_as_sf(pts, coords = c("x", "y"), crs = 32605)
+ov <- fig_overlay(mdf, constr, classes = cl$vegetation, colors = pal, points = pr,
+                  titles = c("A. The expert map, 1974\n(Mueller-Dombois & Fosberg; 1954 air photos)",
+                             "B. Tiles from 12 releves, kept within\ncanopy-height classes (Meta/WRI 1 m)",
+                             "C. B laid on A"), reference_name = "the expert")
+cs <- curve[curve$design == "stratified", ]
+pD <- fig_sample_curve(cs, "n", c(plain = "Plain tiles", constrained = "Tiles within canopy classes"),
+                       x_label = "Number of releves (stratified by canopy class; log scale)",
+                       y_label = "Same class as the expert map (% of area)",
+                       subtitle = "D. More releves, closer to the expert map; canopy\nclasses help most when releves are few (20 draws)")
+top <- wrap_plots(ov$a, ov$b) + plot_layout(guides = "collect") &
+  theme(legend.position = "bottom", legend.title = element_blank(), legend.text = element_text(size = 7), legend.key.size = unit(3.2, "mm"))
+fig <- wrap_plots(top, wrap_plots(ov$c, pD), ncol = 1, heights = c(1.12, 1)) +
+  plot_annotation(title = "The overlay: tiles laid on an expert map show where they agree, where they differ, and why",
+                  subtitle = paste0("Kipuka Puaulu, Hawai'i Volcanoes National Park, a 3.2 x 2.6 km window; white dots are the 12 releves. Tiles within canopy classes\nmatch the expert on ",
+                                    sprintf("%.0f%%", 100 * ag["constrained", "agreement"]), " of the area, plain tiles from the same releves on ", sprintf("%.0f%%", 100 * ag["plain", "agreement"]),
+                                    ". The expert drew boundaries from air photos,\nso a fair comparison gives the tiles boundary data too: canopy height."),
+                  caption = "Expert map: Mueller-Dombois & Fosberg (1974), Vegetation Map of Hawaii Volcanoes National Park, sheets 12-13, used with permission (PCSU, University of Hawai'i);\ngeoreferenced and grouped into classes; Kipuka Ki (white box at left), whose outline is open on the scanned sheet, is left uncoded. Details: The Map That Never Got Drawn (2026).\nCanopy: Meta/WRI 1 m canopy height, smoothed over 25 m, classes <2, 2-5, 5-10, >10 m. Releve curve: 20 draws per size, stratified by canopy class (Voronoi project, 2026-09-25).",
+                  theme = theme(plot.title = element_text(size = 9.5, face = "bold"), plot.subtitle = element_text(size = 7, colour = "grey25"),
+                                plot.caption = element_text(size = 5.6, hjust = 0, colour = "grey35")))
+ggsave(file.path(mw, "figures/overlay_kipuka_puaulu_tilesr_20261216.png"), fig, width = 7.2, height = 6.6, dpi = 300, bg = "white")
+```
+
+## What the overlay shows
+
+Panel C lays the tiles on the expert map. Orange marks the area where the two give different classes; the black lines are the expert's boundaries.
+
+|  | Tiles within canopy classes | Plain tiles, same relevés |
+| --- | --- | --- |
+| Area in the same class as the expert | 55% | 45% |
+| Expert boundaries within 50 m of a tile edge | 70% | 17% |
+
+Twelve relevés and a canopy map agree with the expert on just over half the area, and they find most of the expert's boundaries. The disagreements aren’t all errors in the tiles. The expert map rests on air photos from 1954, the canopy map on recent imagery, and the forest has changed in between: the trees I’ve watched grow, and those that died, are part of the difference. An overlay doesn’t say which map is right. It shows where to look.
+
+## How many relevés?
+
+Panel D asks how agreement grows as relevés are added, drawing 20 sets at each size, spread across the canopy classes.
+
+- **Few relevés.** The canopy classes help most here: with 6 relevés, tiles within canopy classes match the expert on 59% of the area, plain tiles on 47%. The lead holds up to 48 relevés.
+- **Many relevés.** Near 96 relevés the two converge, and at 192 plain tiles are slightly ahead (79% against 78%). With enough points, the points carry the boundaries themselves.
+
+The extra boundary data is worth most when field time is short, which is when it’s usually needed.
+
+## Data and sources {.unnumbered}
+
+- **Expert map.** Mueller-Dombois, D. and F. R. Fosberg. 1974. *Vegetation Map of Hawaii Volcanoes National Park*, Technical Report 4, sheets 12–13; used with permission of the Pacific Cooperative Studies Unit, University of Hawaiʻi. Georeferenced and grouped into classes; Kīpuka Kī, whose outline is open on the scanned sheet, is left uncoded.
+- **Canopy height.** Meta and World Resources Institute, 1 m canopy height, smoothed over 25 m.
+- **Method.** *The Map That Never Got Drawn* ([kimbridges-documents](https://kimbridges-documents.netlify.app/voronoi/)) and the R package `tessellr`.

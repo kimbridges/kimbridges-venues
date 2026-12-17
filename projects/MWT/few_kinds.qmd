@@ -1,0 +1,111 @@
+# Only a few kinds of maps
+
+```{r}
+#| label: setup-few-kinds
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## A few tools in different sizes
+
+I had to use statistics in many ways when I started my professional career. In the Desert Biome study it was my job to handle, or advise on handling, the great masses of data being collected. I’d done well in my study of statistics, dutifully learning all the kinds of analyses. Faced with the need to apply what I’d learned, I was easily confused. The textbook had guided the applications; now I was on my own, and I struggled.
+
+Then I had a chance meeting with a consulting statistician. I explained my problem, and told him that he was likely one of the world's smartest people. He shook off the accolade and gave me a very simple piece of advice. It went something like this: you have just a few tools, like a hammer, a wrench and a screwdriver. They come in different sizes because problems come in different sizes. You just need to know which of the few tools to grab, then get the one of the right size.
+
+After that, I reduced the variety of statistical tools to a few categories and matched the categories to problems. It worked, and I became confident in my analyses: looking at the problem defined the analysis strategy. I carried the lesson to cartography. All the types of maps fit into just a few categories, and my job became learning how to make the maps of each category.
+
+## Four kinds of maps
+
+Most maps begin with points: places where something was counted, measured or found. Sort maps by what happens to those points, and there are four kinds. The figure draws the same 16 points all four ways.
+
+1. **Point map.** The points are kept, and nothing fills the gaps between them.
+2. **Tile map.** The points are extended: each claims the area nearest to it.
+3. **Choropleth map.** The points are poured into areas drawn before the data, such as counties, zones or a grid.
+4. **Isopleth map.** The points are spread into a surface, an estimate of the value everywhere between them.
+
+![Only a few kinds of maps: the same 16 points drawn as a point map, a tile map, a choropleth and an isopleth map, each with three lines on what fills the gaps, where boundaries come from and what a place shows](figures/four_kinds_of_maps_grid_tilesr_20261215.png){#fig-four-kinds width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-four-kinds
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the schematic place: 16 invented points and four districts
+p <- fig_four_kinds(schematic_points(), category = "category", value = "value",
+                    areas = schematic_districts(), frame = schematic_frame(),
+                    category_colors = c(A = "#1D9E75", B = "#EF9F27", C = "#7F77DD"))
+ggplot2::ggsave("figures/four_kinds_of_maps_grid_tilesr_20261215.png", p,
+                width = 7.2, height = 8.2, dpi = 300, bg = "white")
+```
+
+These are the hammer, the wrench, the screwdriver and one more tool. Each comes in many sizes: a point map of a garden or of a continent, a choropleth of census tracts or of nations. The first question about any map is which of the four it is.
+
+## What sets them apart
+
+Three questions tell the four kinds apart, and the strip under each map in the figure answers them.
+
+|  | Point | Tile | Choropleth | Isopleth |
+| --- | --- | --- | --- | --- |
+| Fills the gaps with | nothing | each point's own area | areas drawn first | a surface estimated between points |
+| Boundaries come from | none | the points: halfway between neighbors | outside the data | the values: lines of equal value |
+| A place shows | what was found at that spot | its one point's value or category | a summary of the points inside it | an estimate made from the nearby points |
+
+The choropleth is the only kind whose boundaries come from outside the data. That’s why it needs a denominator (chapter 5), and why hexagon bins and grid squares belong with it: their cells are fixed before the points arrive. A tile map's cells, by contrast, are made by the points themselves. Tiles can also serve as containers for counting other things, which is chapter 4.
+
+## The missing map
+
+A tile map is simple to build (@fig-tile-basics). Start with points in a frame, each with a label (a). Give each point the part of the frame nearer to it than to any other point. The edge between two neighbors' tiles is the line halfway between them, at right angles to the line that joins them (b). Color each tile by its point's label, and neighbors with the same label merge into one region (c). The borders between A, B and C weren't drawn beforehand; they come from the points.
+
+![How a tile map is built: labeled points in a square (a), the edge halfway between two neighbors (b), and the tiles colored by label, with neighbors of the same label merged into regions (c)](figures/tile_basics_tilesr_20261216.png){#fig-tile-basics width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-tile-basics
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+## the points: a name, a position in a 10 x 10 square, and a label
+pts <- readr::read_csv(col_names = TRUE, show_col_types = FALSE, file =
+"point, x,   y,   label
+ p1,    1.4, 1.8, A
+ p2,    3.8, 1.3, A
+ p3,    2.1, 4.6, A
+ p4,    1.2, 7.9, B
+ p5,    3.6, 6.4, B
+ p6,    4.4, 8.8, B
+ p7,    6.3, 7.2, B
+ p8,    5.6, 4.1, C
+ p9,    8.4, 5.6, C
+ p10,   7.6, 2.1, C")
+## confirm the data entry
+print(pts)
+## three steps: the points, one halfway edge (between p3 and p5), the tiles
+p <- fig_tile_basics(pts, name = "point", frame = c(0, 10, 0, 10), pair = c("p3", "p5"),
+                     colors = c(A = "#1D9E75", B = "#EF9F27", C = "#7F77DD"))
+## each point's tile and its area
+attr(p, "tiles")$tiles
+ggplot2::ggsave("figures/tile_basics_tilesr_20261216.png", p, width = 7.2, height = 2.9, dpi = 300, bg = "white")
+```
+
+Of the four, the tile map is the one most people have never been shown. Point maps, choropleths and contour maps fill atlases; tile maps appear in only a few specialties, such as hydrology, where Thiessen polygons divide a watershed among its rain gauges.
+
+The reason is friction. A tile's edge is the line halfway between two neighboring points, and drawing every such line by hand, for hundreds of points, was slow and easy to get wrong. A choropleth borrowed boundaries someone had already drawn; a tile map had to draw its own. So the tile map stayed rare, though it’s often the honest way to show what a set of points says about the space around them. The mechanics of drawing tiles are the subject of a companion document, *The Map That Never Got Drawn*.
+
+## Practical and useful now
+
+This document shows maps that were hard to make in the past and are now both practical and useful. Two changes made them so.
+
+- **The data.** Gathering and handling large amounts of data from validated resources, such as international databanks, is now routine, and so is finding out that those resources exist. The examples here draw on thousands of specimen and observation records from GBIF, every hour of a year at a Pacific tide gauge, Hawaiʻi's 14,732 census blocks, and global climate and seafloor grids.
+- **The drawing.** Computing a tile's boundaries, a surface between points or a map projection takes seconds, and a map can be redrawn as often as the question changes.
+
+The same reasoning reaches beyond tiles. Hill-shaded relief, once the work of a skilled illustrator, is a complement to the isopleth map (chapter 7). The newer world projections, and the rearranged tiles of a Fuller map, are within anyone's reach (chapter 8).
+
+## How the document runs
+
+The chapters follow the statistician's advice: learn the few tools, then match them to problems.
+
+- **Part I, What a map does with points.** One chapter for each kind: point maps (2), tile maps (3), tiles as containers (4), choropleths and the denominator (5), and isopleths (6).
+- **Part II, The surface under the map.** Relief (7), and the projection every map sits on (8).
+- **Part III, Using and judging maps.** Choosing a map (9), which turns the four kinds into a decision tree; the overlay (10); and the inverse (11), tested on the plant zones of the Mauna Loa transect.

@@ -15,7 +15,8 @@
 #'   (data frame: `a`, `b`, `w` (length in meters)), `graph` (an igraph
 #'   graph), `crs` and `lines`.
 #' @examples
-#' ln <- sf::st_sf(geometry = sf::st_sfc(sf::st_linestring(rbind(c(0, 0), c(5000, 0), c(5000, 3000))), crs = 32605))
+#' xy <- rbind(c(0, 0), c(5000, 0), c(5000, 3000))
+#' ln <- sf::st_sf(geometry = sf::st_sfc(sf::st_linestring(xy), crs = 32605))
 #' net <- line_network(ln, step = 500)
 #' nrow(net$nodes)
 #' @export

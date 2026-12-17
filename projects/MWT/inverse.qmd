@@ -1,0 +1,119 @@
+# The inverse
+
+```{r}
+#| label: setup-inverse
+#| code-summary: "Show the setup code"
+
+## the companion package for this document
+## install once with: devtools::install_github("kimbridges/tilesr")
+library(tilesr)
+```
+
+## A question and a gradient
+
+I was studying deserts, and I particularly enjoyed doing "big picture" science. The Desert Biome study was a large project of the International Biological Program (IBP), sponsored by the National Science Foundation. It let me exercise my skills in using computers to analyze data and build simulation models.
+
+Then, almost accidentally, I was offered a chance to return to Hawaiʻi to study a mountain transect. This other IBP project was smaller in scope and more focused on a question: do species form communities along an environmental gradient? It was a key ecological question of the day, and Hawaiʻi had a near-perfect gradient for the test. I accepted, and joined the Island Ecosystems Integrated Research Project.
+
+I didn't know it at the time, but the answer to that question was really a map question. Can we draw boundaries based on the aggregate distributions of the species? Drawing boundaries, and identifying what’s inside them, is a big part of mapping.
+
+## Communities or a continuum
+
+The question had two classic answers. In one, species travel together in communities, and the communities meet at edges. In the other, each species responds to the gradient in its own way, and the vegetation changes as a continuum with no natural lines.
+
+A tile map, a choropleth of vegetation types or a zone map all assume categories with edges. If the vegetation is a continuum, the edges are drawn by the map maker, not found in the plants. This chapter is the inverse of the rest of the document: instead of asking where a boundary lies, it asks whether there’s a boundary at all.
+
+## The transect redrawn
+
+The IRP transect climbed Mauna Loa from 1,195 to 3,050 m through 14 focal sites. The book drew 17 species along it, each as a profile of abundance, with seven zones (I to VII) laid across the profiles. Redrawn from the printed figure (panel A), the profiles show what the zones hide.
+
+- **Most species cross the zone lines.** 13 of the 17 species extend over a zone edge. For the median species, 27% of its drawn abundance lies outside its main zone; for ʻōhiʻa it’s 65%, for pūkiawe 48% (panel B).
+- **The zones that look sharp were likely drawn at sharp species.** Mānele, naio and hāpuʻu end exactly at zone edges, because the zone lines were probably placed at the limits of these obvious distributions.
+- **The figure is faithful to the data.** Laid against the book's table of cover values, the printed profiles rank the sites the same way (rank correlations 0.78 to 1.00 for the seven species in both).
+
+![The inverse: 17 species along the Mauna Loa transect with the authors' zones I–VII (A), the share of each species outside its main zone (B), and the 14 IBP sites against GBIF records along the road (C)](figures/inverse_ibp_transect_tilesr_20261216.png){#fig-transect width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-transect
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+suppressPackageStartupMessages({library(ggplot2); library(patchwork); library(sf)})
+mw <- "."   # this document's folder; dd <- file.path(mw, "data/ibp")
+pr <- read.csv(file.path(dd, "ibp_profiles_20261211.csv")); st <- read.csv(file.path(dd, "ibp_sites_20261211.csv"))
+zn <- read.csv(file.path(dd, "ibp_zones_20261211.csv"))
+sp_order <- c("Cibotium glaucum", "Dicranopteris emarginata", "Metrosideros collina subsp. polymorpha v. incana", "Dianella sandwicensis",
+              "Vaccinium reticulatum", "Sapindus saponaria", "Myoporum sandwicense", "Styphelia tameiameiae", "Acacia koa v. hawaiiensis",
+              "Panicum tenuifolium", "Sophora chrysophylla", "Deschampsia australis", "Dodonaea sandwicensis", "Raillardia ciliolata",
+              "Coprosma ernodeoides", "Styphelia douglasii", "Vaccinium peleanum")
+hn <- c("Cibotium glaucum" = "hāpuʻu", "Dicranopteris emarginata" = "uluhe", "Metrosideros collina subsp. polymorpha v. incana" = "ʻōhiʻa",
+        "Dianella sandwicensis" = "ʻukiʻuki", "Vaccinium reticulatum" = "ʻōhelo", "Sapindus saponaria" = "mānele", "Myoporum sandwicense" = "naio",
+        "Styphelia tameiameiae" = "pūkiawe", "Acacia koa v. hawaiiensis" = "koa", "Sophora chrysophylla" = "māmane", "Dodonaea sandwicensis" = "ʻaʻaliʻi",
+        "Raillardia ciliolata" = "naʻenaʻe", "Coprosma ernodeoides" = "kūkaenēnē")
+short <- c("Metrosideros collina subsp. polymorpha v. incana" = "Metrosideros collina", "Acacia koa v. hawaiiensis" = "Acacia koa")
+lab <- function(s) { b <- ifelse(s %in% names(short), short[s], s); ifelse(s %in% names(hn), paste0(b, " (", hn[s], ")"), b) }
+labels <- setNames(lab(sp_order), sp_order)
+
+profiles <- data.frame(species = pr$species, pos = pr$km, abundance = pr$h)
+zones <- data.frame(zone = zn$zone, from = zn$km0, to = zn$km1)
+sites <- data.frame(pos = st$km, label = paste0(st$site, strrep("\n", ifelse(st$site == 9, 2, ifelse(st$site == 10, 3, 1))), format(st$elev_m, big.mark = ",")))
+
+spill <- zone_spill(profiles, zones)
+cat(sprintf("%d of %d species in more than one zone; median outside %.3f\n", sum(spill$zones > 1), nrow(spill), median(spill$outside)))
+
+pA <- fig_gradient_profiles(profiles, zones, sites, order = sp_order, labels = labels, reverse = TRUE,
+                            x_label = "IBP focal site and elevation (m)", sec_label = "Distance up the transect (km)",
+                            subtitle = "A. Seventeen species along the Mauna Loa transect, 1,195 to 3,050 m.\nShaded bands and Roman numerals: the transect zones I-VII drawn by the authors")
+pB <- fig_zone_spill(spill, labels, x_label = "% of the species' drawn abundance outside its main zone",
+                     subtitle = "B. {n_multi} of {n} species cross zone edges;\nmedian {median}% of a species lies outside its main zone")
+g <- readRDS(file.path(mw, "data/mauna_loa/mauna_loa_gradient_20261211.rds")); ge <- st_drop_geometry(g$occ)$elev_m; ge <- ge[!is.na(ge)]
+pC <- fig_gradient_coverage(ge, st$elev_m, binwidth = 50, boundary = 1100, limits = c(1100, 3100), breaks = seq(1200, 3000, 400),
+                            y_label = "GBIF records per 50 m",
+                            subtitle = sprintf("C. Sampling for the question: the 14 IBP\nsites (green) span the gradient; %s\nGBIF records cluster near the road's two\nends and stop where the road ends (2,030 m)", format(length(ge), big.mark = ",")))
+
+fig <- wrap_plots(pA, wrap_plots(pB, pC, widths = c(1.05, 1)), ncol = 1, heights = c(2.6, 1)) +
+  plot_annotation(title = "The inverse: species change gradually; zones are drawn on top",
+                  subtitle = "Each species rises and falls at its own place along the mountain. The zones are a useful summary, but most species cross their edges.",
+                  caption = paste0("Profiles digitized from the species-distribution figure in D. Mueller-Dombois & K. W. Bridges, Island Ecosystems (1981), p. 76 (heights as drawn, relative);\n",
+                                   "sites and elevations from their Table 2-1 (p. 58). Species names as printed in 1981, several now out of date (e.g. Raillardia is now Dubautia); Hawaiian names added.\nThe zones were likely drawn at the limits of species with obvious distributions (mānele, naio, hāpuʻu), which therefore stay inside one zone. Panel C: GBIF vascular-plant records within 1.5 km of the Mauna Loa Road (",
+                                   format(g$downloaded, "%Y-%m-%d"), ")."),
+                  theme = theme(plot.title = element_text(size = 10, face = "bold"), plot.subtitle = element_text(size = 7.5, colour = "grey25"),
+                                plot.caption = element_text(size = 5.8, hjust = 0, colour = "grey35")))
+ggsave(file.path(mw, "figures/inverse_ibp_transect_tilesr_20261216.png"), fig, width = 7.2, height = 9.4, dpi = 300, bg = "white")
+```
+
+![Cross-check: the printed species profiles against the cover values of Table 2-5, site by site, for the seven species in both](figures/ibp_crosscheck_table_vs_figure_tilesr_20261216.png){#fig-crosscheck width=100% fig-align="center" .column-body-outset}
+
+```{r}
+#| label: code-crosscheck
+#| eval: false
+#| code-summary: "Show the code for the figure"
+
+suppressPackageStartupMessages({library(ggplot2)})
+mw <- "."   # this document's folder; dd <- file.path(mw, "data/ibp")
+x <- read.csv(file.path(dd, "ibp_crosscheck_20261211.csv"))
+hn <- c("Acacia koa v. hawaiiensis" = "Acacia koa (koa)", "Coprosma ernodeoides" = "Coprosma ernodeoides (kūkaenēnē)", "Deschampsia australis" = "Deschampsia australis",
+        "Dodonaea sandwicensis" = "Dodonaea sandwicensis (ʻaʻaliʻi)", "Panicum tenuifolium" = "Panicum tenuifolium", "Raillardia ciliolata" = "Raillardia ciliolata (naʻenaʻe)",
+        "Styphelia tameiameiae" = "Styphelia tameiameiae (pūkiawe)")
+p <- fig_profile_crosscheck(x, "site", bars = "table_cover", line = "fig_h", group = "species", labels = hn,
+                            pos_labels = c(1195, 1220, 1220, 1280, 1500, 1600, 1720, 1890, 2040, 2130, 2290, 2440, 2745, 3050),
+                            x_label = "IBP focal site and elevation (m), uphill", y_label = "Share of the species' maximum",
+                            title = "Cross-check: the printed profiles agree with the table's cover values",
+                            subtitle = "Bars: mean Braun-Blanquet cover over each site's releves (Table 2-5). Line: profile height digitized from the figure at each site.\nEach is scaled to its own maximum. Where the table has a species at low cover and the line is at zero, the figure draws a bare baseline there.",
+                            caption = "Mueller-Dombois & Bridges, Island Ecosystems (1981), ch. 2: Table 2-5 (p. 73) and the species-distribution figure (p. 76). Cover midpoints: R 0.1, + 0.5, 1 2.5, 2 15, 3 37.5, 4 62.5, 5 87.5%.\nSeven species appear in both; scientific names as printed in 1981 (several now changed, e.g. Raillardia is now Dubautia). Made with the R package tilesr.")
+print(attr(p, "rho"))
+ggsave(file.path(mw, "figures/ibp_crosscheck_table_vs_figure_tilesr_20261216.png"), p, width = 7.2, height = 7.4, dpi = 300, bg = "white")
+```
+
+The zones are a useful summary. But each species rises and falls at its own place on the mountain, and the lines are drawn on top.
+
+## Sampling for a question
+
+The transect could answer its question because the sites were placed for it: 14 of them spanning the whole gradient. The records in GBIF for the same corridor show the other way data gather. Its 2,625 plant records within 1.5 km of the Mauna Loa Road cluster near the road's two ends and stop where the road ends, at 2,030 m (panel C). They are where people went, not where the question needs them. A specific question needs organized sampling.
+
+Yap was the same lesson at sea level (chapter 3): the tide chart chose the place and the season, and the transects were laid out for the question of heat and tolerance. Both are maps that could be made only because the sampling was designed for them.
+
+## Data and sources {.unnumbered}
+
+- **Transect.** Mueller-Dombois, D. and K. W. Bridges, chapter 2 of *Island Ecosystems* (1981): the species-distribution figure (p. 76), Table 2-1 of sites and elevations (p. 58) and Table 2-5 of cover values (p. 73), digitized from Kim's copy. Scientific names as printed in 1981; several are out of date (*Raillardia* is now *Dubautia*).
+- **GBIF.** Vascular-plant records within 1.5 km of the Mauna Loa Road, retrieved 2026-12-11.

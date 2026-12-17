@@ -11,6 +11,21 @@ Mechanism 4.
 
 ---
 
+## 2026-12-16 -- MWT: tilesr covers every chapter; the Quarto book built and rendered; cover, logo and trilogy paragraph in
+
+**Date / duration:** 2026-12-16 (Wednesday), morning to 10:37 and 14:24-18:01 HST (Kim away on errands 10:37-14:24; Claude recast ch.5-11 meanwhile).
+
+**Active focus:** MWT throughout. Lichens wait on Cliff Smith.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`):**
+- **tilesr for every chapter:** ch.4 lichens (bundled data: `hawaii_lichens`, `hawaii_places`, Rainfall Atlas grid via `hawaii_rainfall()`), ch.5-11 recast; every chapter result reproduced (small ch.4 count differences from the old shore-masked DEM, explained in ideas). New ch.1 figure 'How a tile map is built' (`tile_labeled_points()`, `fig_tile_basics()`; data typed in Kim's read_csv style). 27 tests pass; R CMD check 0/0/0.
+- **Rulings:** Fuller animations and folding functions go to a separate future Fuller package; lichen and rainfall data bundled; ch.3/4 seagrass schematic, depth profiles and Z. marina drift placed as static images; new ch.8 Fuller order (Bucky's answer first); contractions across the doc; cover `MWT_cover_art.png`, logo the tight crop `MWT_logo_crop.png`; Preface text flows beside the cover; trilogy paragraph (Kim's text, four paragraphs) and joint-authorship line; Preface choropleth borders cut to one sentence; intent sentences under chapter titles dropped; end-of-chapter script references removed (the code is in the dropdowns).
+- **Quarto book** at `Projects\MWT` (laid out like S3): `_quarto.yml`, Preface, Prologue, ch.1, Parts I-III, Closing placeholder, Appendix A The Catalog, Appendix B Moving Pictures (four mp4s). 34 figures, each tilesr figure with a 'Show the code' dropdown cut from `R\*_tilesr_2026121[56].R`. Rendered to `_output` (Quarto 1.8.27): no unresolved cross-references, no missing images. Text exported from the Claude Doc; later edits are in the book files only.
+
+**Open / next:** Kim reads every chapter of the rendered book and decides whether a Conclusions (Closing) chapter is needed; then publication on kimbridges-documents. Open: permissions (Zimmerman drawing, SPC map); Phu Tai village data public?; Rainfall Atlas and GBIF licensing before tilesr goes public; dropdown code that reads local data (`data\`, `..\Voronoi`); book files vs the Claude Doc as master (NOT ruled); ch.4 split-half 0.63 vs 0.61; Rongelap story placement (NOT ruled). LICHENS wait on Cliff Smith.
+
+---
+
 ## 2026-12-15 -- MWT: every part drafted (ch.4 reorganized, ch.7, 10, 11, Prologue, Preface); title 'The Missing Maps: Boundaries in space'; companion package tilesr begun, chapters 1-4
 
 **Date / duration:** 2026-12-15 (Tuesday), about 10:28-12:09 and 14:09-18:06 HST.
