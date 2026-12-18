@@ -61,7 +61,7 @@ The frame has a limit here. Its expectation assumes deaths spread evenly over ar
 
 ## Example 2: Hawaiʻi lichen collecting
 
-The 4,251 Hawaiʻi lichen records with coordinates in GBIF come from 1,439 distinct collecting sites; 1,170 of them (81%) are precise enough to count. A site is a location distinct at about 100 m; many specimens and observations can share one.
+The 4,268 Hawaiʻi lichen records with coordinates in GBIF come from 1,450 distinct collecting sites; 1,179 of them (81%) are precise enough to count. A site is a location distinct at about 100 m; many specimens and observations can share one.
 
 Three choices set up the frame:
 
@@ -81,7 +81,7 @@ Climate and roads shrink the excess in the hot tiles but don’t remove it: 16 t
 | Climate | Sites follow elevation and rainfall | 15 | 0.54 |
 | Climate + roads | Sites also follow distance to a road | 16 | 0.54 |
 
-The climate expectations come from quasi-Poisson models of site counts by elevation band and rainfall band, then distance to a road (TIGER 2023), fitted cell by cell over the islands. Dissimilarity is the share of sites that would have to move for the counts to match the expectation. No tile tests as having fewer sites than expected: with 1,170 sites over 417 tiles, expected counts are too small for a deficit to show.
+The climate expectations come from quasi-Poisson models of site counts by elevation band and rainfall band, then distance to a road (TIGER 2023), fitted cell by cell over the islands. Dissimilarity is the share of sites that would have to move for the counts to match the expectation. No tile tests as having fewer sites than expected: with 1,179 sites over 417 tiles, expected counts are too small for a deficit to show.
 
 ![Collecting sites per tile against three expectations: map of sites ÷ expected under climate + roads (a), and the leading tiles under each expectation (b)](figures/lichen_tiles_three_expectations_tilesr_20261216.png){#fig-lichen-expect width=100% fig-align="center" .column-body-outset}
 
@@ -93,7 +93,7 @@ The climate expectations come from quasi-Poisson models of site counts by elevat
 suppressPackageStartupMessages({library(tilesr); library(sf); library(terra); library(ggplot2); library(patchwork)})
 sf_use_s2(FALSE)
 mw <- "."   # this document's folder; AEA <- "ESRI:102007"; RMAX <- 5000
-rf  <- hawaii_rainfall()
+rf  <- hawaii_rainfall(download = TRUE)   # fetched once from the Rainfall Atlas, then cached
 dem <- get_dem(st_bbox(c(xmin = -160.2481, ymin = 18.90678, xmax = -154.8136, ymax = 22.23537), crs = 4326), zoom = 9, crs = st_crs(4326))
 
 ## ---- sites: records with coordinates, collapsed to ~100 m sites ----
@@ -154,13 +154,13 @@ The tiles respond differently to the explanations:
 - **Mānoa (Lyon Arboretum)** stays at 14 times even under climate + roads (88 sites). Institutions draw collectors: the arboretum, and gardens such as Hoʻomaluhia and Lāwaʻi.
 - **Kōkeʻe** holds 4 of the 14 leading tiles.
 
-Places, not people, make the hot tiles. Each had 13 to 80 collectors, and no single collector made more than 35% of a tile's sites. This is Cliff Smith's observation in numbers: collectors went where it was interesting to go.
+Places, not people, make the hot tiles. Each had 13 to 80 collectors, and no single collector made as many as half of a tile's sites. This is Cliff Smith's observation in numbers: collectors went where it was interesting to go.
 
 Two cautions apply. The roads are today's, not those of each collection's day. And whoever later georeferences a vague label tends to anchor it on a road or trailhead, which inflates the roads effect.
 
 ## Eras and town tiles
 
-Kōkeʻe and Kīlauea summit held 6% of the collecting sites before 1950 and 16% after (5 of 83 sites, against 173 of 1,062; Fisher's exact test p = 0.011). The two places were harder to reach before 1950; the dates of their roads remain to be checked.
+Kōkeʻe and Kīlauea summit held 6% of the collecting sites before 1950 and 16% after (5 of 83 sites, against 173 of 1,067; Fisher's exact test p = 0.011). The two places were harder to reach before 1950; the dates of their roads remain to be checked.
 
 ![Tiles around 559 towns and villages (a), and the share of each era's sites at Kōkeʻe, Kīlauea summit and Mānoa (b)](figures/lichen_voronoi_towns_and_eras_tilesr_20261216.png){#fig-lichen-towns width=100% fig-align="center" .column-body-outset}
 
@@ -215,18 +215,18 @@ Splitting the records by era shows when each place drew its collectors:
 | Era | Sites counted | Kōkeʻe | Kīlauea summit | Mānoa |
 | --- | --- | --- | --- | --- |
 | Before 1950 | 83 | 5% | 1% | 2% |
-| 1950–1999 | 497 | 11% | 4% | 3% |
-| 2000 on | 566 | 12% | 5% | 13% |
+| 1950–1999 | 498 | 11% | 4% | 3% |
+| 2000 on | 569 | 12% | 5% | 13% |
 
-- **Each era is concentrated beyond chance.** Against a random scatter of the same number of sites, the dissimilarity is 0.82 against 0.78 before 1950, 0.58 against 0.35 for 1950–1999, and 0.73 against 0.32 since 2000.
-- **Mānoa's rise since 2000 is iNaturalist.** Of the 839 records since 2000, 631 (75%) are iNaturalist observations. Honolulu tiles such as ʻAina Haina, Kuliʻouʻou and Pālolo had no sites before 2000.
-- **The roads test cannot see history.** Sites before 1950 lie as close to today's roads as later ones (47% within 250 m), because retrospective georeferences anchor on roads and towns.
+- **Each era is concentrated beyond chance.** Against a random scatter of the same number of sites, the dissimilarity is 0.81 against 0.78 before 1950, 0.58 against 0.35 for 1950–1999, and 0.72 against 0.32 since 2000.
+- **Mānoa's rise since 2000 is iNaturalist.** Of the 846 records since 2000, 632 (75%) are iNaturalist observations. Honolulu tiles such as ʻAina Haina, Kuliʻouʻou and Pālolo had no sites before 2000.
+- **The roads test cannot see history.** Sites before 1950 lie as close to today's roads as later ones (45% within 250 m), because retrospective georeferences anchor on roads and towns.
 
 Tiles drawn around the 559 towns and villages (panel a) are larger than the hexagons, which makes deficits testable: 18 town tiles hold more sites than expected and 5 hold fewer, among them Kaʻū. They also repeat Snow's lesson. By straight line, Kōkeʻe and the Alakaʻi fall in Hāʻena's tile, though no road joins them; by road, Kōkeʻe is reached from the Waimea side.
 
 ## Adding the georeferenced records
 
-Adding 562 georeferenced sites, which doubles the sites before 1950 from 83 to 163, leaves every result standing. These sites come from records that had a locality description but no coordinates; we placed them and gave each a calibrated uncertainty radius (the lichen report's georeferencing section). Only sites with a radius of 5 km or less, and not already among the 1,170, were added.
+Adding 569 georeferenced sites, which doubles the sites before 1950 from 83 to 165, leaves every result standing. These sites come from records that had a locality description but no coordinates; we placed them and gave each a calibrated uncertainty radius (the lichen report's georeferencing section). Only sites with a radius of 5 km or less, and not already among the 1,179, were added.
 
 ![Sites per tile with the georeferenced sites added, against climate + roads (a), and the era shares with and without them (b)](figures/lichen_tiles_georef_tilesr_20261216.png){#fig-lichen-georef width=100% fig-align="center" .column-body-outset}
 
@@ -285,7 +285,7 @@ ggsave(file.path(mw, "figures/lichen_tiles_georef_tilesr_20261216.png"), f3, wid
 
 | Measure | Coordinates only | With georeferenced sites |
 | --- | --- | --- |
-| Sites | 1,170 | 1,732 |
+| Sites | 1,179 | 1,748 |
 | Share of sites in the top 20 tiles | 50% | 51% |
 | Dissimilarity from climate + roads | 0.54 | 0.55 |
 | Tiles with more sites than expected (climate + roads) | 16 | 19 |
@@ -294,8 +294,8 @@ ggsave(file.path(mw, "figures/lichen_tiles_georef_tilesr_20261216.png"), f3, wid
 | Kōkeʻe + Kīlauea, before 1950 → after | 6% → 16% (p = 0.011) | 10% → 16% (p = 0.031) |
 
 - **The pattern holds.** The same places lead, and concentration barely moves.
-- **More sites make deficits testable.** Seven tiles now hold significantly fewer sites than expected; with 1,170 sites, none could.
-- **The era result holds with twice the early evidence.** Concentration before 1950 is now clearly beyond chance: dissimilarity 0.73 against 0.62 for a random scatter (99th percentile 0.65).
+- **More sites make deficits testable.** Seven tiles now hold significantly fewer sites than expected; with 1,179 sites, none could.
+- **The era result holds with twice the early evidence.** Concentration before 1950 is now clearly beyond chance: dissimilarity 0.72 against 0.61 for a random scatter (99th percentile 0.65).
 
 A second round of refinements on 2026-12-08 (herbarium points borrowed for duplicate specimens, bog anchors on Haleakalā, a corrected point for Kīpuka Kī) changed the site count by 1% and none of the conclusions. The answer doesn’t depend on fine details of the georeferencing.
 
@@ -303,7 +303,7 @@ A second round of refinements on 2026-12-08 (herbarium points borrowed for dupli
 
 Chapter 3 placed the west coast's seagrass records along the shore, many of them from beach drift, in tiles bounded by named coastal features. Here those tiles become containers, and what they collect is the description of the habitat.
 
-Here the tiles work the opposite way from the lichens. The lichens used elevation to sharpen each location; the seagrasses use pooled locations to sharpen the habitat. On the west coast only 14% of *Zostera* and *Phyllospadix* records carry a habitat note, and one note describes 1.7 of five facets of the site (setting, substrate, zone, drift or attached, associated algae). Pooled, a tile with ten or more notes describes 4.4, and two halves of a tile's notes agree far better (median r = 0.61) than one note agrees with the rest of its tile (0.35).
+The seagrass tiles work the opposite way from the lichens. The lichens used elevation to sharpen each location; the seagrasses use pooled locations to sharpen the habitat. On the west coast only 14% of *Zostera* and *Phyllospadix* records carry a habitat note, and one note describes 1.7 of five facets of the site (setting, substrate, zone, drift or attached, associated algae). Pooled, a tile with ten or more notes describes 4.4, and two halves of a tile's notes agree far better (median r = 0.63) than one note agrees with the rest of its tile (0.35).
 
 ![Pooled habitat notes characterize each stretch of shore: habitat facets per west-coast tile (a), split-half agreement of tile profiles (b), facets described by one note vs one tile (c)](figures/seagrass_habitat_profiles_tilesr_20261215.png){#fig-habitat-profiles width=100% fig-align="center" .column-body-outset}
 
@@ -393,7 +393,7 @@ The lichen example adds what Snow's map can’t show: the record of collecting i
 **Data**
 
 - Snow, J. (1855). *On the Mode of Communication of Cholera*, 2nd ed. Deaths, pumps and streets as digitized in the R package HistData (version 1.1.1: `Snow.deaths`, `Snow.pumps`, `Snow.streets`).
-- Hawaiʻi lichen occurrences from GBIF: 4,251 records with coordinates, plus 7,811 records georeferenced for this work (see the lichen report).
+- Hawaiʻi lichen occurrences from GBIF: 4,268 records with coordinates, plus 7,811 records georeferenced for this work (see the lichen report).
 - Roads: US Census Bureau TIGER/Line 2023, via the R package tigris.
 - Rainfall: Rainfall Atlas of Hawaiʻi, mean annual rainfall grid.
 - Elevation: a digital elevation model of the islands at about 140 m.

@@ -9,6 +9,36 @@
 library(tilesr)
 ```
 
+## A point is enough
+
+I'd made a trip to Rongelap Atoll, in the Marshall Islands, as part of an expedition to help the Marshallese return to the atoll after years of absence. It was all due to the US nuclear testing program. I traveled around the atoll and, now and then, used a handheld GPS to mark a point of interest. One of those points was near the entrance to the lagoon, a small opening between the islands. The GPS was a simple one, a Garmin eTrex Vista. It got locations and stored them as tracks or waypoints, and that was all.
+
+A year later, in June 2002, Will McClatchey and I were helping on the neighboring Ailinginae Atoll (@fig-rongelap-chart). When we'd finished our work, the support crew offered to take us back to Rongelap, where we could get a flight to Majuro. We left Ailinginae in the afternoon in an outboard boat (@fig-boat). There were medium-size swells, but the boat handled them well, although we did get some splashes from time to time.
+
+The mapped location of Ailinginae was known to be wrong; our map said so (@fig-working-map). But the two atolls are only about 10 miles apart, and for so short a distance that didn't seem to be a problem. What we didn't weigh was the route. A boat has to leave one lagoon through a passage and enter the other through a passage, and passage to passage our trip was about 30 miles. We may have been fooled by the shorter distance when we planned how much fuel we'd need.
+
+Eventually, Will asked me if I had a GPS. I said that I did and, somewhat reluctantly, went and got it. It was packed deep in my luggage, and with the sea splashes I didn't want to get my gear wet. I turned it on and, quite by coincidence, found the waypoint saved on the previous expedition. I had several of the same GPS model, and I just happened to bring the same one on both trips. There wasn't a map. But the GPS showed that we were 90 degrees off course. We told the boat operator to make a left turn. He did, and a while later we entered the Rongelap lagoon. And then we ran out of fuel.
+
+A map would have made a difference. Maybe a life-or-death difference. We were lucky: recorded coordinates, just a point on a map, were enough to save us.
+
+![Rongelap and Ailinginae atolls on the British Admiralty chart of 1931, a "sketch survey" compiled from the Japanese chart of 1929 and the US chart of 1924. Ailinginae is the small atoll at lower left. The passes into Rongelap's lagoon are on its southern and western rims.](photos/rongelap_ailinginae_chart_1931.jpg){#fig-rongelap-chart width=100% fig-align="center" .column-body-outset}
+
+![The boat that took us from Ailinginae to Rongelap in June 2002, beached on an islet.](photos/boat_ailinginae_to_rongelap.jpg){#fig-boat width=80% fig-align="center"}
+
+## One point, at the right time
+
+Much of this book is about many points: thousands of lichen records, every hour of a year at a tide gauge, the 294 fuel stops below. That's the side of mapping that big data has opened up. The Rongelap story is the other end of the scale, a map with one point on it. The point had no value in itself. It was worth something only because it was in the right place, at the lagoon entrance we needed to find, and because it was there at the right time, stored in the one GPS I happened to have aboard. Neither was planned. A point map's value isn't in its count. It's in whether the point you need is there when you need it.
+
+The caution box on our working map is worth reading closely (@fig-working-map). Ailinginae was reported to lie half a mile from its charted position. Over a crossing of about 10 miles, that's an error of about 3 degrees in the bearing. The chart wasn't what put us 90 degrees off course; what we lacked was our own position. Back in those days, the mapped locations of many remote places weren't well known, and close was good enough. We trusted the Marshallese navigation because of its reputation. All that has changed. Today's satellite images of those islets show individual large trees.
+
+![The expedition's base map of Ailinginae Atoll, a "Provisional Working Copy" (2002). Its caution box, enlarged below, reads: "It is reported that the shore lines of these islands differ from this chart, Ailinginae Atoll is reported to lie 0.5 mile 129° from its charted position."](photos/ailinginae_working_map_2002.png){#fig-working-map width=100% fig-align="center" .column-body-outset}
+
+On the same expedition, we turned points into lines. Someone walked around each islet with a GPS mounted on their head, recording a track of points that became the islet's outline (@fig-gps-walk). It's the simplest map made from points: keep them in order, and connect them only where someone actually walked. Every point on the track was in the right place at the right time, because a person carried the GPS there.
+
+![Karen Joyce walking the shore of Knox islet, Ailinginae Atoll, in June 2002, with a GPS on her hat recording the islet's perimeter. Photograph used with her permission.](photos/karen_joyce_gps_knox.jpg){#fig-gps-walk width=45% fig-align="center"}
+
+The rest of this chapter turns to a map with hundreds of points, but each of them faces the same questions: where did it come from, and what does it stand for?
+
 ## TwoRed's fuel stops
 
 TwoRed is our Smart car, and the map shows every one of its 294 fuel stops across North America: four transcontinental crossings, the Alaska Highway running up the left, the Maritimes at the top right.
@@ -63,6 +93,11 @@ On a point map an empty place says nothing was there. Before trusting that, make
 
 A point map answers "where?" one record at a time. It begins to fail when the question is about the space between the points. Thousands of dots overlap until their density can’t be read, and a reader's eye starts to fill the gaps the map refused to fill. Those are the questions for the other kinds: extend each point into the area nearest it (chapter 3), count what falls in each area (chapter 4), or pour the points into areas that already matter (chapter 5).
 
-## Source {.unnumbered}
+## Sources {.unnumbered}
 
 The map and the numbers come from *Smart Car*, the chapter "Two constellations" ([kimbridges-documents](https://kimbridges-documents.netlify.app/smart_car/)).
+
+- **The Rongelap and Ailinginae story** is mine. Distances were measured on Google Earth: about 10 miles atoll to atoll, about 30 miles passage to passage.
+- **Chart.** Admiralty chart 984, *Pacific Ocean: Islands and Anchorages in the Marshall Islands* (1931), inset "Rongelap and Ailinginae Atolls" (American Geographical Society Library copy).
+- **Base map.** *Ailinginae Atoll: Provisional Working Copy*, from the expedition's field packet (2002).
+- **Photographs.** From the expedition (June 2002). The photograph of Karen Joyce is used with her permission.

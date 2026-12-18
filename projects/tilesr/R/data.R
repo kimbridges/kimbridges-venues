@@ -92,8 +92,10 @@
 #'   The median radius per precision class is in `attr(, "class_median_radius_m")`.
 #' @source GBIF.org occurrence records, downloaded for the lichen report of
 #'   Kim Bridges (working table of 2026-12-05); georeferencing of 2026-12-08.
-#'   Each record keeps the license of its dataset (see `datasetKey` on GBIF);
-#'   cite GBIF and the datasets when reusing the records.
+#'   Each record keeps the license of its dataset (see `datasetKey` on GBIF):
+#'   of the 106 datasets, those holding 4,407 records are CC0, 2,032 are
+#'   CC BY 4.0 and 5,750 are CC BY-NC 4.0. Cite GBIF and the datasets when
+#'   reusing the records, and don't use the CC BY-NC records commercially.
 #' @examples
 #' table(hawaii_lichens$layer)
 "hawaii_lichens"

@@ -61,6 +61,34 @@ library(tilesr)
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-4}
+[![](photos/rongelap_ailinginae_chart_1931.jpg)](point_maps.qmd#fig-rongelap-chart)
+
+@fig-rongelap-chart · Rongelap and Ailinginae, 1931\
+*scanned chart*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](photos/boat_ailinginae_to_rongelap.jpg)](point_maps.qmd#fig-boat)
+
+@fig-boat · The boat to Rongelap\
+*photograph*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](photos/ailinginae_working_map_2002.png)](point_maps.qmd#fig-working-map)
+
+@fig-working-map · The expedition's working map\
+*scanned map*
+:::
+
+::: {.g-col-12 .g-col-md-4}
+[![](photos/karen_joyce_gps_knox.jpg)](point_maps.qmd#fig-gps-walk)
+
+@fig-gps-walk · Walking an islet's outline\
+*photograph*
+:::
+
+::: {.g-col-12 .g-col-md-4}
 [![](figures/twored_stops_tilesr_20261215.png)](point_maps.qmd#fig-twored)
 
 @fig-twored · TwoRed's fuel stops\
@@ -317,10 +345,157 @@ library(tilesr)
 
 :::
 
-## The tools
+## The tilesr functions
 
-tilesr is the companion R package. Its functions are grouped by chapter in the package help (`?tilesr`), and every figure above names the ones it uses. Two datasets ship with the package for chapter 4: `hawaii_lichens` (12,189 GBIF lichen records with coordinates or georeferenced for the lichen report) and `hawaii_places` (563 populated places from the GNIS), with `hawaii_rainfall()` for the Rainfall Atlas of Hawaiʻi grid. The other data are fetched when a figure is drawn, or read from the document's `data` folder, as each chapter's notes say.
+tilesr holds the functions behind every figure, so each chapter's code stays to a few lines. Install it from GitHub with `devtools::install_github("kimbridges/tilesr")`; it brings along tessellr, the package that builds the tiles. The table lists the functions by group, roughly in chapter order, with the one-line description from each function's help page. In R, `?fig_tile_basics` (for example) opens the full page, with its arguments and an example.
 
-## The cover and logo
+```{r}
+#| label: tbl-functions
+#| tbl-cap: "The tilesr functions, by group."
+#| code-summary: "Show the code"
 
-The cover and logo art are Kim's: a hand shading Hawaiʻi Island in pencil.
+## formatted tables
+library(gt)
+
+## the groups, as in the package's own help page (?tilesr)
+groups <- list(
+  "The four kinds" = c("fig_four_kinds", "fig_tile_basics", "tile_labeled_points",
+                       "fig_points_four_ways", "fig_decision_tree", "schematic_points",
+                       "schematic_districts", "schematic_frame", "schematic_items"),
+  "Getting data" = c("get_dem", "get_admin_areas", "get_gbif_points", "get_tide_hourly",
+                     "get_bathymetry", "get_roads", "hawaii_rainfall"),
+  "Places and frames" = c("utm_crs", "study_hull", "equal_area_crs", "raster_land"),
+  "Points (chapter 2)" = c("match_places", "check_points_in_areas", "records_per",
+                           "fig_point_map"),
+  "Tiles along a line (chapter 3)" = c("line_network", "tiles_along_line", "share_in_tiles",
+                                       "compare_to_expected", "unroll_line", "along_line_distance",
+                                       "fig_line_tiles", "fig_unrolled", "low_water_hours",
+                                       "sun_times", "fig_tide_hours"),
+  "Tiles as containers (chapter 4)" = c("street_network", "network_tiles", "fig_line_vs_network",
+                                        "hex_tiles", "distance_raster", "raster_cells",
+                                        "expected_from_covariates", "records_to_sites",
+                                        "tile_points_by_part", "dissimilarity_null",
+                                        "fig_tile_ratio", "fig_expectation_ladder",
+                                        "fig_group_shares", "code_text", "tile_profiles",
+                                        "profile_reliability", "fig_profile_grid"),
+  "Choropleths (chapter 5)" = c("summarise_in_areas", "split_area_part", "value_classes",
+                                "quantile_classes", "fig_choropleth", "fig_count_three_ways",
+                                "sum_into_areas", "fig_boundary_sets", "fig_share_bars"),
+  "Isopleths (chapter 6)" = c("interpolate_surface", "fig_isopleth", "travel_time",
+                              "fig_isochrones"),
+  "Relief (chapter 7)" = c("prepare_dem", "hillshade", "fig_relief", "perspective_view"),
+  "World maps (chapter 8)" = c("geodesic_circles", "trim_latitudes", "fig_world",
+                               "morph_projections", "great_circle", "fig_world_route"),
+  "Fuller-style maps (chapter 8)" = c("icosahedron", "ico_fit_circle", "ico_face_of",
+                                      "ico_edge_land", "ico_face_land", "ico_tree", "ico_unfold",
+                                      "ico_turn", "ico_project", "ico_path", "ico_net_layers",
+                                      "fig_ico_map"),
+  "The overlay (chapter 10)" = c("assign_nearest", "class_agreement", "fig_overlay",
+                                 "fig_sample_curve"),
+  "Gradients (chapter 11)" = c("zone_spill", "fig_gradient_profiles", "fig_zone_spill",
+                               "fig_gradient_coverage", "profile_agreement",
+                               "fig_profile_crosscheck"))
+
+## the title line of each help page
+rd <- tools::Rd_db("tilesr")
+names(rd) <- sub("\\.Rd$", "", names(rd))
+rd_title <- function(f) {
+  r <- rd[[f]]
+  paste(unlist(r[vapply(r, function(x) attr(x, "Rd_tag") == "\\title", logical(1))]),
+        collapse = "")
+}
+
+## one row per function
+fns <- data.frame(group = rep(names(groups), lengths(groups)),
+                  fn = paste0(unlist(groups), "()"),
+                  what = vapply(unlist(groups), rd_title, character(1)))
+fns$what <- sub("^Figure: ", "", fns$what)
+substr(fns$what, 1, 1) <- toupper(substr(fns$what, 1, 1))
+
+## every exported function should appear exactly once
+datasets <- c("phutai_villages", "twored_stops", "seagrass_vocabulary",
+              "hawaii_lichens", "hawaii_places")
+stopifnot(!anyDuplicated(fns$fn),
+          setequal(sub("\\(\\)$", "", fns$fn),
+                   setdiff(getNamespaceExports("tilesr"), datasets)))
+
+gt(fns, groupname_col = "group") |>
+  cols_label(fn = "Function", what = "What it does") |>
+  tab_style(style = cell_text(font = "monospace"), locations = cells_body(columns = fn))
+```
+
+## The datasets
+
+Five datasets ship with tilesr. They hold records that were gathered by hand, are slow to put together, or come from the authors' own work. The Rainfall Atlas grid used in chapter 4 isn't shipped: `hawaii_rainfall(download = TRUE)` fetches it from the Atlas once and keeps a copy.
+
+```{r}
+#| label: tbl-datasets
+#| tbl-cap: "The datasets in tilesr."
+#| code-summary: "Show the code"
+
+## the datasets, with the chapters that use them
+ds <- data.frame(dataset = datasets, chapter = c("Preface, 6", "2", "4", "4", "4"))
+## what each holds, from its help page, and its size
+ds$what <- vapply(ds$dataset, rd_title, character(1))
+ds$rows <- vapply(ds$dataset, function(d) {
+  x <- get(d, envir = asNamespace("tilesr"))
+  if (is.data.frame(x)) format(nrow(x), big.mark = ",") else "list"
+}, character(1))
+
+gt(ds) |>
+  cols_label(dataset = "Dataset", chapter = "Chapter", what = "What it holds", rows = "Rows") |>
+  tab_style(style = cell_text(font = "monospace"), locations = cells_body(columns = dataset))
+```
+
+The lichen records keep the licenses of the GBIF datasets they came from. Of the 106 datasets, those holding 4,407 records are public domain (CC0), 2,032 are CC BY 4.0 and 5,750 are CC BY-NC 4.0. Cite GBIF and the datasets when you reuse the records, and don't use the CC BY-NC records commercially. The rainfall grid is credited to Giambelluca and others (2013), as the Rainfall Atlas of Hawaiʻi asks.
+
+## Where the data come from
+
+Most figures read their data from a public source when the code runs. These are the sources, and the functions that read them.
+
+| Source | What it supplies | tilesr functions |
+|----|----|----|
+| AWS Terrain Tiles, via the elevatr package | elevation for any area | `get_dem()` |
+| GBIF, the Global Biodiversity Information Facility | specimen and observation records | `get_gbif_points()`, dataset `hawaii_lichens` |
+| GADM | administrative boundaries | `get_admin_areas()` |
+| University of Hawaiʻi Sea Level Center | hourly sea level at tide gauges | `get_tide_hourly()` |
+| NOAA ETOPO, via the marmap package | ocean depth | `get_bathymetry()` |
+| US Census Bureau, TIGER/Line, via the tigris package | roads, census blocks and states | `get_roads()` |
+| Natural Earth, via the rnaturalearth package | countries, states and provinces | used with `fig_world()` and `fig_point_map()` |
+| USGS Geographic Names Information System | populated places of Hawaiʻi | dataset `hawaii_places` |
+| Rainfall Atlas of Hawaiʻi (Giambelluca and others, 2013) | mean annual rainfall | `hawaii_rainfall()` |
+
+: Public sources read by tilesr. {#tbl-sources}
+
+Some data aren't public and stay in the document's own `data` folder: the Phu Tai interviews (Preface and chapter 6), the seagrass and Yap tide notes (chapters 3 and 4), the gardens and hardiness zones (chapter 5) and the IBP transect tables (chapter 11). Each chapter's sources name them.
+
+## Photographs, scans and the cover
+
+The photographs come from my own collection. The photograph of Karen Joyce on Knox islet (@fig-gps-walk) is used with her permission. The scanned maps are the 1931 Admiralty chart of Rongelap and Ailinginae (@fig-rongelap-chart), the expedition's working map of Ailinginae (@fig-working-map), the 2010 map of the Pacific's political entities (@fig-pacific-entities) and E. C. Zimmerman's drawing of the islands (@fig-zimmerman).
+
+The cover and logo art are Kim's with the help of OpenAI: a hand shading Hawaiʻi Island in pencil.
+
+## Software
+
+The document was built with Quarto, and the figures were drawn in R with tilesr and the packages below.
+
+```{r}
+#| label: tbl-software
+#| tbl-cap: "Software used for this build."
+#| code-summary: "Show the code"
+
+## the packages tilesr imports or suggests, read from its DESCRIPTION file
+desc <- utils::packageDescription("tilesr")
+deps <- unlist(strsplit(paste(desc$Imports, desc$Suggests, sep = ","), ","))
+deps <- trimws(sub("\\(.*", "", deps))
+deps <- sort(setdiff(deps[nzchar(deps)],
+                     c("grDevices", "graphics", "grid", "stats", "tools", "utils", "testthat")))
+pkgs <- c("tilesr", deps, "gt")
+## their versions, with R and Quarto at the top
+ver <- function(p) tryCatch(as.character(packageVersion(p)), error = function(e) "not installed")
+software <- data.frame(
+  software = c("R", "Quarto", pkgs),
+  version = c(paste(R.version$major, R.version$minor, sep = "."),
+              as.character(quarto::quarto_version()), vapply(pkgs, ver, character(1))))
+gt(software) |> cols_label(software = "Software", version = "Version")
+```

@@ -1,5 +1,5 @@
 # PROJECT: kimbridges-documents
-_Last updated: 2026-11-29_
+_Last updated: 2026-12-17_
 _Status: Standing_
 _Focus readiness: Ready_
 
@@ -12,7 +12,7 @@ geographic analysis, cartography, and research methods. Each document is
 a self-contained reference with its own folder of pre-rendered HTML.
 
 ## Current Status
-Live on Netlify. **26 document folders**, the latest **s3 ("Spells, Stretches and Snaps", published 2026-11-29)**; mrc was 2026-11-06; voronoi was 2026-09-27; smart_car was 2026-09-03; llm_examples was 2026-08-03, ai_podcasts 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
+Live on Netlify. **27 document folders**, the latest **missing_maps ("The Missing Maps", published 2026-12-17)**; s3 was 2026-11-29; mrc was 2026-11-06; voronoi was 2026-09-27; smart_car was 2026-09-03; llm_examples was 2026-08-03, ai_podcasts 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
 2026-08-03)**; ai_podcasts was 2026-08-02, vouchr 2026-07-29, ai_microscope 2026-07-25, checklistr 2026-07-09, lists 2026-06-16, coenosr 2026-06-15. Grid listing
 page with category filtering. Document landing page concept designed but not yet implemented. The
 site is now about 393 MB of resources, which makes a full render overrun the 60-second R-bridge

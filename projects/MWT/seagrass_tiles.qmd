@@ -13,7 +13,7 @@ library(tilesr)
 
 Walk along a California beach and you may see a green strand among the drying brown algae. Green is unexpected, especially as it looks more like a leaf from a land plant than something growing in the ocean. Seagrasses are flowering plants, and they look very like their terrestrial counterparts. Rhizomes anchor the plants in the soft substrate, and they flower underwater, too.
 
-Mapping their distribution is a challenge. Recording the area the plants cover while swimming means cold water, waves and limited visibility. So many of the locations come from that beach debris, on the assumption that wave action brought the broken pieces onshore, not along the coast. It’s a small assumption, yet one that runs counter to the general practice of vouchered plant collecting. Perhaps that’s why our distributional records are so sparse.
+Mapping a seagrass meadow is a challenge. Recording the area the plants cover while swimming means cold water, waves and limited visibility. As a result, many of the meadow locations come from that beach debris, on the assumption that wave action brought the broken pieces directly onshore, not along the coast. It’s a small assumption, yet one that runs counter to the general practice of vouchered plant collecting. Perhaps that’s why our seagrass vouchered records are so sparse.
 
 ![Kim on a St. Croix beach beside a thick bank of seagrass drift, mask and snorkel in hand](photos/kim_seagrass_stcroix_drift.jpg){#fig-stcroix width=100% fig-align="center" .column-body-outset}
 
@@ -25,9 +25,9 @@ The drift assumption can be tested. Along the shore, the 67 *Zostera marina* dri
 
 ## A meadow has no point
 
-A plant collected for a herbarium has a main stem, and a GPS fixes it within meters. A *Zostera* meadow is a network of intertwined rhizomes whose blades can cover a whole bay: there is no one spot to fix. We don’t know the actual limits of a meadow as it stretches along the coast, so we need to aggregate our records to a location. Fortunately, coastal segments are named for communities, favorite beaches, surfing spots and much else. These are the reference points that are handy, generally at a useful scale, to anchor our species' distributions.
+A terrestrial plant collected for an herbarium generally has a main stem, and a GPS fixes it within meters. A *Zostera* meadow is a network of intertwined rhizomes whose blades can cover a whole bay: there is no one spot to fix. Our sampling difficulties mean we don’t know the actual limits of a meadow as it stretches along the coast, so we need to aggregate our records to a location. Fortunately, coastal segments are named for communities, favorite beaches, surfing spots and much else. These are the reference points that are handy, generally at a useful scale, to anchor our species' distributions.
 
-The name is a close enough match to serve as the location along the coast. The plants set the offshore limit themselves: depth for meadows on sediment (*Zostera*), the tidal band for surfgrass on rock (*Phyllospadix*). Fitted this way, a record isn’t a point but a band that runs to the natural limits of the named feature. That is a tile.
+The place name is a close enough match to serve as the location along the coast. The plants set the offshore limit themselves: depth for meadows on sediment (*Zostera*), the tidal band for surfgrass on rock (*Phyllospadix*). Fitted this way, a record isn’t a point but a band that runs to the natural limits of the named feature. That is a tile.
 
 The figure draws one record four ways on an invented coast:
 

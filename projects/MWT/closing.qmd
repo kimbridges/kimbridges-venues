@@ -1,3 +1,23 @@
-# Closing {.unnumbered}
+# Closing: Standing Back {.unnumbered}
 
-*Kim is writing the closing chapter.*
+It's worth standing back and looking at the three documents of the trilogy together.
+
+## Three early choices
+
+Some early decisions may not be obvious unless they're pointed out. First, these would be web-based documents, meant to be read on a large screen. The alternative would have been a PDF, so that paper copies could be made. Hosting on the screen dictated more than the format. The presentation could have abundant links, code that's revealed when you want it, and even animation. Then there's the choice of R. The more popular language is Python, and it could have been used. But R seems to me to be easier to read and use. Finally, Claude is explicitly named as a coauthor. These documents wouldn't have been made without this AI collaboration. Those were big choices. I think they were the right ones.
+
+## Writing to think
+
+I started the series wanting to show a few things that had gotten my attention. Once the exploration of a theme was underway, it ballooned. That wasn't a surprise. Writing about something stimulated my thinking. New ideas emerged. I got both a wider and a deeper view of each theme. I come away knowing, and appreciating, more about the trilogy's topics. I'm not the first to discover this. I do enjoy it when it happens.
+
+## Momentum
+
+The basic thoughts behind these documents were in my head for many years. That's obvious from the stories I've told. I had a few sets of data. I'd made a few charts, diagrams and maps. Photographs, too. But mostly, I started this series fresh, with just the ideas. Working with Claude, we produced these documents quickly: roughly two weeks for each one. The point isn't the efficiency. It's the kind of feedback you get when you're making rapid progress. Through much of my career, I got bogged down producing written documents. There wasn't a thrill of discovery; producing them was a grind. Here, I often paused to "catch my breath." I'd ask myself, "How could we have just done that?" Instead of dreading a return to the writing, I found it hard to stop at the end of a day. These documents had momentum. Pure and simple.
+
+## The part you don't see
+
+The trilogy documents are a product. What's missing from the story is the process: how the documents were made. One of the unseen parts is R running on my own computer. Claude writes the code and runs it on my computer's resources. You also don't see the long discussions, the mountains of text that Claude and I exchanged. Some people think you can build a document like this from a simple prompt to an AI. Not here! A complex, collegial bantering was necessary. It was also important. And interesting. My end of the dialog usually ended with the question, "What do you think?" That's what you do in a partnership.
+
+## Thanks
+
+There are a lot of people to thank for their contributions and support over the years. Nancy, my life partner, stands first in a long line. Two other people stand out for their contributions to these documents. Will McClatchey, who is seen often in the stories, is my "Human Claude." He's smart, opinionated and a true friend. And I've depended on Tom Koch to provoke me in many positive ways.

@@ -11,7 +11,7 @@ library(tilesr)
 
 ## The wall in the den
 
-My dad was in the Army in World War II. When he left the Army at the end of the war, he somehow kept a map. This was not just any map: it was a world map so large that it covered an entire wall of a room, the kind used for briefings. It came as large printed sheets, each about 2 feet square, assembled on the wall like wallpaper. So you could roughly choose where to center it.
+My dad was in the Army in World War II. When he left the Army at the end of the war, he somehow kept a map. This was not just any map: it was a world map so large that it covered an entire wall of a room, the kind used for briefings. It came as large printed sheets, each about 2 feet square, assembled on the wall like wallpaper. You could roughly choose where to center it.
 
 We soon bought our first house, and the wall in the den was almost perfect for the map. Except the wall was not quite wide enough for the entire Earth, and some region had to be sacrificed. My parents decided that the strip including Korea would not be missed. That was fine for a few years, until the Korean War began. It was wallpaper; we couldn’t reset the map's center, and we couldn’t follow the daily news on our den's wall. It was my first lesson on the importance of centering decisions.
 
@@ -87,7 +87,7 @@ I was very fortunate to attend a talk by Buckminster Fuller: an amazing evening 
 
 I was inspired. I found a printed copy of his map, copied it to stiff paper, filled in the land with India ink and folded it into a globe. That globe sat on my bookshelf for many years. This was my favorite map projection. Unfortunately, I couldn’t use it beyond seeing it sitting on a shelf.
 
-A claim made in an auditorium decades ago can now be tested in a few lines of R. The great circle from Cape Canaveral through Portland leaves the coast and crosses about 12,000 km of open Pacific, but it then touches eastern Indonesia, passes south of Africa and reaches Brazil before returning to Florida. A rocket leaving ever so slightly away from Portland might miss the one slight landfall before Florida. The story as I remember it is Portland, so that is the line drawn here.
+A claim made in an auditorium decades ago can now be tested in a few lines of R. The great circle from Cape Canaveral through Portland leaves the coast and crosses about 12,000 km of open Pacific, but it then touches eastern Indonesia, passes south of Africa and reaches Brazil before returning to Florida. A rocket leaving ever so slightly away from Portland might miss the one slight continental landfall before Florida. The story as I remember it is Portland, so that is the line drawn here.
 
 ## The answer, on Fuller’s map
 
@@ -152,7 +152,7 @@ ggsave(file.path(mw, "figures/fuller_route_belt_labeled_tilesr_20261216.png"), p
 print(gl)
 ```
 
-The animation starts from the globe and unfolds it into this map, so you can see where each flat triangle comes from.
+You can better understand the triangles from an animation. The animation starts from the globe and unfolds it into this map. Running this shows you the origin of each flat triangle.
 
 *The animation of the route-fitted map unfolding from the globe is in Appendix B (@fig-anim-route-belt).*
 

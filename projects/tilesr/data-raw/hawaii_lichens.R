@@ -3,7 +3,7 @@
 ##   GBIF records, working table of 2026-12-05 (maps_work_20261205.rds); the precision classes of the
 ##   lichen report's georeferencing rules (R/precision_20261206.R); the georeferenced records of
 ##   2026-12-08 (georef_all_records_20261208.csv); GNIS populated places (DomesticNames_HI, 2026-11-02);
-##   Rainfall Atlas of Hawaiʻi mean annual rainfall grid (rf_mm_ann_state.tif).
+##   (The Rainfall Atlas grid isn't shipped; hawaii_rainfall(download = TRUE) fetches it. Kim, 2026-12-17.)
 suppressPackageStartupMessages({library(terra)})
 hl <- "G:/My Drive/Projects/Hawaii_lichens"; tp <- "G:/My Drive/Projects/tilesr"
 
@@ -47,8 +47,4 @@ cat("places:", nrow(hawaii_places), "\n")
 save(hawaii_lichens, file = file.path(tp, "data/hawaii_lichens.rda"), compress = "xz")
 save(hawaii_places, file = file.path(tp, "data/hawaii_places.rda"), compress = "xz")
 
-## ---- rainfall grid ----
-rf <- rast(file.path(hl, "data/rainfall_atlas/rf_mm_ann_state.tif")); crs(rf) <- "EPSG:4326"; names(rf) <- "rain_mm"
-dir.create(file.path(tp, "inst/extdata"), recursive = TRUE, showWarnings = FALSE)
-writeRaster(rf, file.path(tp, "inst/extdata/hawaii_rainfall_mm.tif"), overwrite = TRUE, gdal = c("COMPRESS=DEFLATE", "PREDICTOR=3"))
-print(file.size(file.path(tp, c("data/hawaii_lichens.rda", "data/hawaii_places.rda", "inst/extdata/hawaii_rainfall_mm.tif"))) / 1e6)
+print(file.size(file.path(tp, c("data/hawaii_lichens.rda", "data/hawaii_places.rda"))) / 1e6)

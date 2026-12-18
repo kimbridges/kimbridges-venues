@@ -1363,6 +1363,99 @@ Excellent. Now I'm going to take a break. When I return, I'll go through all the
 now should have been "not".
 - Rulings: correction to 18:01 -- 'whether we need a Conclusions chapter or not'.
 
+### Kim, 2026-12-17 10:58 (verbatim)
+Let's open the PKM so we can get started.
+- Rulings: session start (PKM protocol).
+
+### Kim, 2026-12-17 11:03 (verbatim)
+I've read the book from start to finish. I had a few small changes to the text. Text changes were made to the qmd files, so these are the ones to use as the master set.
+
+We don't say where (or how) to get the package. Also, in the Appendix, we can expand on this package a bit, much as it was done for S3, so the purpose of each function is clear. That's a good complement to the set of figures that starts the Appendix (which I like very much).  My biggest concern is that you said the Rongelap/Almost Lost at Sea story was in the text. It isn't. You'll recall that quite a bit of effort went into the story, including finding the name of a woman in a photo and getting her permission to use the photo. I'd like your reaction to why the story is missing?
+- Rulings: the qmd files are the master set (Kim edited them). Say where/how to get tilesr; expand the Appendix on the package as in S3. Rongelap story missing from the book: Claude to explain.
+
+### Kim, 2026-12-17 11:12 (verbatim)
+Thanks for the deep reasoning for the missing material. I accept that as a valid reason for the story not being included. I just looked at Chapter 2. The current version is pretty short so adding the Ailinginae/Rongelap materials will give it some needed balance. Some emphasis on the importance of a single data point (which had value only because it was available at the right time and in the right place) might help anchor the story. "Big data" is one part of the book's emphasis; here, it is the value of a single point. Karen did, indeed, give her permission for the use of the photo. (One reason I'm pushing to complete the book is that Karen wants to see it. This brings back memories for her, too.) I agree with all your choices on the various tasks. Let's get to work updating what's turning out to be a very nice document.
+- Rulings: Rongelap/Ailinginae story opens chapter 2, anchored on the value of a single point (right time, right place) against the book's big data. Karen Joyce GAVE PERMISSION for GPS_perimeter_recording2.jpg (she wants to see the book). Claude's choices accepted: qmd files are master; publish tilesr as kimbridges/tilesr; install line in Preface and Appendix; S3-style 'The tools' section.
+
+### Kim, 2026-12-17 11:22 (verbatim)
+I'm quite sure that Will is OK with the use of the Phu Tai data. Let's make that assumption and I'll clear it with him on Sunday when we have our weekly chat. We showed these data in an open scientific conference (Society for Economic Botany), so the data have already been seen elsewhere. Regarding the licenses. We can leave off the Rainfall Atlas and let people fetch it by themselves. Otherwise, the acknowledgements as you suggest look good to me.
+- Rulings: Phu Tai village data may ship in tilesr (Kim to confirm with Will McClatchey on Sunday; data already shown at the Society for Economic Botany meeting). Rainfall Atlas grid NOT bundled; users fetch it themselves. Licence acknowledgements as drafted approved. tilesr may go public on GitHub.
+
+### Claude progress, 2026-12-17 ~12:15 (NOT ruled)
+- Ch.2 now opens with the Rongelap story ('A point is enough', Kim's 12-02 telling lightly edited, with the 10 vs 30 mile route and the eTrex Vista; 'One point, at the right time': the single point against the book's big data; caution box read closely: 0.5 mile ~ 3 degrees over the crossing). New figures 2.1-2.4: 1931 Admiralty inset (photos/rongelap_ailinginae_chart_1931.jpg), the boat (photos/boat_ailinginae_to_rongelap.jpg), the working map with the caution box enlarged (photos/ailinginae_working_map_2002.png), Karen Joyce on Knox islet (photos/karen_joyce_gps_knox.jpg, with permission). Sources list added; Catalog entries added.
+- tilesr 0.1.0 PUBLIC at https://github.com/kimbridges/tilesr (commit 4db0901; clone C:\repos\tilesr; secret scan clean; remote ref verified; install_github verified, 97 exports). README rewritten (install, first look with Kim-style data entry, groups, data licences). Rainfall Atlas grid no longer shipped: hawaii_rainfall(path, download = TRUE) fetches StateASCIIGrids_mm.zip once and caches it (identical to the old grid, max difference 0); old copy moved to MWT/data/rainfall. Lichen licences documented (4,407 CC0, 2,032 CC BY, 5,750 CC BY-NC; 106 datasets). 27 tests; check 0/0/0.
+- Preface: install line and pointer to Appendix A. Appendix A: 'The tilesr functions' (gt table of all 97 functions by group, from the help titles, with a completeness check), 'The datasets', 'Where the data come from', 'Photographs, scans and the cover', 'Software'. Book re-rendered: 16 pages, no unresolved refs, no missing images.
+
+### Kim, 2026-12-17 11:47 (verbatim)
+Excellent changes. Chapter 2 is now very strong; that was a much needed addition. The Appendix is also much better. There is a kind of honesty that's being shown by the addition of information on the functions and the other packages and datasets. Thanks for doing that. I'm not going to take a few minutes to ponder the "Closing" chapter. I'll be back with some ideas soon.
+- Rulings: ch.2 and Appendix A accepted. Kim is thinking about the Closing chapter; ideas to come.
+
+### Kim, 2026-12-17 14:57 (verbatim)
+[attached closing_draft.txt] Here is some text to consider for the closing. As always, it is a draft.
+
+Draft (verbatim):
+It's worth standing back and looking at the three trilogy documents.
+
+There were some early decisions that may not be obvious without them being highlighted. First, these would be web-based documents, intended to be read on a large screen. The alternative would have been a PDF document so that paper versions could be made. This screen-centric hosting dictated more than the format. The presentation could have abundant links, dynamic code reveals, and even animation. Then there is the choice of using R code. The more popular language is Python, and it could have been used. But R seems to me to be easier to read and use. Finally, the explicit identification of Claude as a coauthor. These documents wouldn't have been made without this AI collaboration. Those were big choices. I think they were the right decisions.
+
+I started the series wanting to show a few things that had gotten my attention. Once the exploration of a theme was underway, it ballooned. That wasn't a surprise. By writing about something, it stimulated my thinking. New ideas emerged. I got both a wider and deeper view of the theme. I come away knowing, and appreciating, more about the trilogy's topics. I'm not the one to discover this phenomenon. I do enjoy when it happens.
+
+The basic thoughts behind these documents were in my head for many years. That's obvious from the stories I've told. I had a few sets of data. I'd made a few charts, diagrams and maps. Photographs, too. But, mostly, I started this series fresh with the just the ideas. By joining with Claude, we produced these documents quickly. Roughly speaking, we spent about two weeks on each document. The point of this isn't about the efficiency, but rather the kind of feedback you get when you're making rapid progress. Through much of my career, I got bogged down producing written documents. Then there wasn't a thrill of discovery; producing those documents was a grind. Here, I often paused to "catch my breath." I'd ask myself, "How could we have just done that?" Instead of the dread of returning to writing something, I found it hard to stop at the end of a day. This documents had momentum. Pure and simple.
+
+The trilogy documents are a product. What's missing in the story is the process; how the documents were made. One of the unseen parts is running R on my local computer. Claude writes code and runs it on my computer's resources. You also don't see the long discussions. The mountains of text that Claude and I exchanged. Some people think you build a document from a simple prompt to an AI engine? Not here! A complex collegial bantering was necessary. It was also important. And interesting. My end of the dialog generally ended with the question "What do you think?" That's what you do in a partnership.
+
+There are a lot of people to thank for their contributions and support over the years. Nancy, my life-partner, stands first in a long line. Two other people stand out for their contributions specifically to these documents. Will McClatchy, who is seen often in the stories, is my "Human Claude". He's smart, opinionated and a true friend. I have depended on Tom Koch to provoke me in many positive ways.  
+- Rulings: Kim's draft becomes the Closing (lightly edited into closing.qmd; title 'Closing: Standing Back' and section headings are Claude's suggestion, NOT ruled).
+
+### Kim, 2026-12-17 15:07 (verbatim)
+I think I'll pass on the options. If I start with that, the list grows long. The "two weeks" is from Dec 2 with a few days off (marathon, mainland visitors and doctor visits, for example). So, close enough to 14 days for this one. Thanks for patching up the text. It was more important to get the ideas out than correct the details.
+- Rulings: Closing stands as edited (title and headings accepted by default); no extra names under Thanks; 'roughly two weeks' stays.
+
+### Kim, 2026-12-17 15:10 (verbatim)
+I'll take care of the map permissions. I should be on campus tomorrow and will go to the Pacific Islands Study office for the PI map. Soon, I'll go to the Bishop Museum for the Zimmerman drawing. I see no difficulty. I'll clear with Will, too. That leaves the chapter 4 number. What do you suggest?
+- Rulings: Kim handles permissions (CPIS office for the SPC map; Bishop Museum for Zimmerman) and Will (Phu Tai). Open: ch.4 split-half number.
+
+### Kim, 2026-12-17 15:11 (verbatim)
+Yes, I see the difficulty. Please go ahead as you suggest.
+- Rulings: ch.4 text follows the code; Claude reruns the ch.4 scripts, checks every number, and lists the changes.
+
+### Claude progress, 2026-12-17 ~15:45 (NOT ruled)
+- Ch.4 audit: reran ch04_lichens_tilesr_20261216.R (Rainfall Atlas fetched with download = TRUE; reader fixed) plus checks. Text now follows the code: 4,251->4,268 records (twice, incl. sources); 1,439->1,450 sites; 1,170->1,179 counted (5 places; 81% unchanged); 173 of 1,062->1,067; era table 497->498, 566->569 (percentages unchanged); era dissimilarity 0.82->0.81 (before 1950), 0.73->0.72 (since 2000); 839->846 records since 2000, 631->632 iNaturalist (75%); pre-1950 sites within 250 m of a road 47%->45%; georeferenced sites 562->569, early sites 163->165, total 1,732->1,748; 0.73 vs 0.62 -> 0.72 vs 0.61 (99th 0.65); seagrass split-half 0.61->0.63. Unchanged and confirmed: 417 tiles, 16,862 km2, top 20 = 50%, 18/15/16, 0.59/0.54/0.54, roads 41 vs 22% and 0.8 vs 3.6%, Kilauea 14x->3x, Manoa 14x (88 sites), Kokee 4 of top 14, 13-80 collectors, 6%->16% p = 0.011, 10%->16% p = 0.031, town tiles 559 (18 more, 5 fewer), georef 51%, 0.55, 19 more, 7 fewer, 41%. Changed wording: top collector share reaches 43% in one leading tile (Kuli'ou'ou ridges) by the code's count, so 'no more than 35%' became 'no single collector made as many as half of a tile's sites'. Book re-rendered.
+
+### Kim, 2026-12-17 15:22 (verbatim)
+Well, I think we're ready to move the document to kimbridges.info (netlify). Right?
+- Rulings: (pending) publish MWT on the documents site.
+
+### Claude progress, 2026-12-17 ~16:00 (NOT ruled)
+- Publication staged on kimbridges-documents: book output copied to G:/My Drive/kimbridges-documents/mwt (82 files, matched), stub docs/mwt.qmd (Maps, Ecology, Data Visualization; image ../mwt/MWT_cover_art.png), mwt/** added to _quarto.yml resources, site rendered (4.2 min; _site has mwt/ with 82 files and the card on the index; 30 folders). Waiting on Kim's Netlify drag of _site (existing kimbridges-documents site, Deploys tab). Permissions for the Zimmerman drawing and the SPC map still to be cleared (Kim, campus visit 12-18).
+
+### Kim, 2026-12-17 15:31 (verbatim)
+Re permissions. Virtually nobody knows about my site (I get few visitors). Mostly, I send people direct links. So I'm not worried about putting the document up before permission. Actually, I need the document to be available so I can show the permissions office what I've done. So there is a reason for it to be up. Same with Will. He'll want to see what's be included.
+- Rulings: publish now, before the permissions are in hand (Kim needs the live document to show the permissions offices and Will).
+
+### Kim, 2026-12-17 15:38 (verbatim)
+It appears we're alive. I did the move and spot checked the result. It looks good!!!
+- Rulings: MWT PUBLISHED at https://kimbridges-documents.netlify.app/mwt/ (Kim's Netlify drag, 2026-12-17). Claude verified live: 8 pages 200; the six largest assets (SPC map 5.0 MB, Phu Tai four maps, HVNP hillshade, Zimmerman composite, rearrange mp4, cover) served at full size; card on the documents index; S3 still live.
+
+### Kim, 2026-12-17 15:39 (verbatim)
+Did we make a mistake in keeping the "MWT" abbreviation? It's not a very logical way to show the netlify link.
+- Claude: yes, a leftover of the working name 'Maps with Tiles'; cheap to fix before the link is shared (NOT ruled).
+
+### Kim, 2026-12-17 15:40 (verbatim)
+Let's use the "missing_maps" as the name. It works well. Let me know when to move the _site file.
+- Rulings: web folder renamed mwt -> missing_maps (https://kimbridges-documents.netlify.app/missing_maps/). Internal project name MWT stays.
+
+### Claude progress, 2026-12-17 ~15:50 (NOT ruled)
+- Rename done: kimbridges-documents/mwt -> missing_maps (82 files), docs/mwt.qmd -> docs/missing_maps.qmd, _quarto.yml resource missing_maps/** (between milestones and mrc). Site re-rendered: _site/missing_maps has 82 files, no _site/mwt and no old stub left, index links to missing_maps only. Ready for Kim's drag.
+
+### Kim, 2026-12-17 15:50 (verbatim)
+That worked. Thanks. It is much better! Now, what's remaining relative to the tilesr package? When I look at GitHub, everything looks complete.
+- Rulings: live at /missing_maps/ (verified 200; /mwt/ now 404; card updated). tilesr: README and DESCRIPTION now link the published book (commit dcc66a5, pushed and verified; check 0/0/0); GitHub copy identical to the source. Remaining for tilesr: proj_tilesr.md + index row (session close); optional GBIF derived-dataset DOI; Will's OK on Phu Tai (Sunday).
+
+### Kim, 2026-12-17 15:58 (verbatim)
+This was an important day. Not just finishing one document. Completing the Trilogy!!! Thanks for going on this adventure with me. We've covered a lot of ground. At every turn, there's been something new to discover. We're not done writing together. There are a few documents that are on hold. We'll get to those soon. But for now, let's celebrate this big accomplishment together. We can close the PKM now. Tomorrow, I'll be running around getting permissions. Thanks for both the great day and all the progress.
+- Rulings: TRILOGY COMPLETE (MRC, S3, The Missing Maps all published). Session close. Tomorrow Kim gets the permissions (CPIS office; Bishop Museum).
+
 ## Next
 
 Round three of MWT ideation: Kim's old document; revisit the outline in light of the Voronoi book and the S3/MRC writing; decide formal intake.

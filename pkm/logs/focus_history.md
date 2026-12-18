@@ -1,5 +1,8 @@
 # Focus History and Change Log
 
+<!-- superseded 2026-12-17 (MWT published; trilogy complete) -->
+**Active Focus (2026-12-16 18:01): MWT -- *The Missing Maps: Boundaries in space* (working name Maps with Tiles; third of the trilogy after MRC and S3), QUARTO BOOK BUILT (`proj_MWT.md`; ideas `ideas_MWT.md`; book files in `Projects\MWT`, rendered to `_output`; companion package tilesr, `Projects\tilesr`, covers every chapter). Now: Kim's chapter-by-chapter read of the book; decide whether a Closing (Conclusions) chapter is needed; then publication on kimbridges-documents. Cover and logo in. Lichens wait on Cliff Smith (`ideas_lichens.md`). The superseded blocks are in `logs/focus_history.md`.**
+
 <!-- superseded 2026-12-16 (tilesr covers every chapter; Quarto book built and rendered) -->
 **Active Focus (2026-12-15 18:06): MWT -- *The Missing Maps: Boundaries in space* (working name Maps with Tiles; third of the trilogy after MRC and S3), FULL DRAFT + COMPANION PACKAGE (`proj_MWT.md`; ideas `ideas_MWT.md`; draft in the Claude Doc https://claude.ai/artifact/XPz5aVHPQWTnYUbXnebrTu: Preface, Prologue, ch.1-11). Every part drafted 2026-12-15. Now: the package tilesr (`Projects\tilesr`, v0.0.1; plan `Projects\MWT\tilesr_plan_20261215.md`), chapters 1-4 done; then the Quarto book like S3 and publication on kimbridges-documents. Closing chapter open; cover and logo Kim. Lichens wait on Cliff Smith (`ideas_lichens.md`). The superseded blocks are in `logs/focus_history.md`.**
 

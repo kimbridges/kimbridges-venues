@@ -42,7 +42,7 @@ ggplot2::ggsave("figures/phutai_four_maps_tilesr_20261215.png", p,
 
 Each map answers a different question: where the interviews were, what area each village speaks for, what an official boundary does to the data, and what a smooth surface claims. Chapter 1 defines the four kinds, and chapters 2 to 6 take them one at a time.
 
-The chapters mix method with stories from my own work, told in the first person. Every chapter ends with its data and sources, and the R code behind each figure is one click away, in a dropdown under it. The code is there to be used: once you’ve seen a visualization, the quickest way to understand it is to try it on your own data.
+The chapters mix method with stories from my own work, told in the first person. Every chapter ends with its data and sources, and the R code behind each figure is one click away, in a dropdown under it. The code is short because the work is done by tilesr, a companion R package. Install it from GitHub with `devtools::install_github("kimbridges/tilesr")`; Appendix A lists every function and what it does. The code is there to be used: once you’ve seen a visualization, the quickest way to understand it is to try it on your own data.
 
 The title is *The Missing Maps*. They weren't lost maps; they were maps that weren't made. The tile map is the clearest case. Others were too difficult to make, because of the computing they needed or because the data, especially large amounts of data, were hard to get. Both barriers have fallen, and this document makes some of those maps.
 

@@ -1,12 +1,12 @@
 ## The Missing Maps, chapter 4: Hawaiʻi lichen collecting sites in a counting frame (tilesr, 2026-12-16).
 ## Recast of lichen_tiles_20261207.R, lichen_eras_voronoi_20261207.R, lichen_tiles_georef_20261208.R and their
 ## figure scripts. Data bundled with tilesr: hawaii_lichens (GBIF records with coordinates, and the records
-## georeferenced for the lichen report), hawaii_places (GNIS populated places), hawaii_rainfall() (Rainfall Atlas).
+## georeferenced for the lichen report), hawaii_places (GNIS populated places), hawaii_rainfall(), fetched from the Rainfall Atlas.
 ## Fetched: elevation (AWS terrain tiles, zoom 9) and roads (TIGER/Line 2023). Kim Bridges / Claude.
 suppressPackageStartupMessages({library(tilesr); library(sf); library(terra); library(ggplot2); library(patchwork)})
 sf_use_s2(FALSE)
 mw <- "G:/My Drive/Projects/MWT"; AEA <- "ESRI:102007"; RMAX <- 5000
-rf  <- hawaii_rainfall()
+rf  <- hawaii_rainfall(download = TRUE)   # fetched once from the Rainfall Atlas, then cached
 dem <- get_dem(st_bbox(c(xmin = -160.2481, ymin = 18.90678, xmax = -154.8136, ymax = 22.23537), crs = 4326), zoom = 9, crs = st_crs(4326))
 
 ## ---- sites: records with coordinates, collapsed to ~100 m sites ----

@@ -11,6 +11,24 @@ Mechanism 4.
 
 ---
 
+## 2026-12-17 -- MWT PUBLISHED (/missing_maps/); tilesr ON GITHUB; THE TRILOGY IS COMPLETE
+
+**Date / duration:** 2026-12-17 (Thursday), about 10:58-15:58 HST, with a break.
+
+**Active focus:** MWT throughout. Lichens wait on Cliff Smith.
+
+**What was done (Kim's messages verbatim in `ideas_MWT.md`):**
+- **Kim read the whole book** and edited the qmd files himself; ruled the qmd files are the master set (the Claude Doc is no longer updated).
+- **Rongelap/Ailinginae story restored to ch.2** ('A point is enough' and 'One point, at the right time': the value of a single point at the right time and place, against the book's big data). Claude had let the story fall out of the chapters and on 12-16 answered 'yes' when Kim asked if it was still there; Claude owned both errors and Kim accepted the reason. Figures: 1931 Admiralty chart, the boat, the working map with its caution box, Karen Joyce on Knox islet (PERMISSION GIVEN; she wants to see the book).
+- **tilesr 0.1.0 PUBLIC** at https://github.com/kimbridges/tilesr (commits 4db0901, dcc66a5; clone C:\repos\tilesr; 97 exports; check 0/0/0; install_github verified). Rainfall Atlas grid no longer shipped (`hawaii_rainfall(download = TRUE)`, identical grid); lichen licences documented; Phu Tai data shipped (Kim to confirm with Will on Sunday). New ch.1 figure function `fig_tile_basics()` (12-16).
+- **Book:** Preface install line; Appendix A gains the tilesr functions table, datasets, sources, photographs and software; **Closing: Standing Back** from Kim's draft (light edits); ch.4 text now follows the code (counts 1,179 sites etc.; split-half 0.63; one wording change on the top collector's share).
+- **PUBLISHED** 2026-12-17 at **https://kimbridges-documents.netlify.app/missing_maps/** (web folder renamed from mwt; card on the documents index; 27 documents). Verified live from R: pages 200, largest assets full size, /mwt/ 404.
+- **Kim (15:58):** 'This was an important day. Not just finishing one document. Completing the Trilogy!!!' -- MRC, S3 and The Missing Maps are all published.
+
+**Open / next:** Kim gets permissions tomorrow (CPIS office for the 2010 SPC map; Bishop Museum for the Zimmerman drawing); Will's OK on the Phu Tai data (Sunday); optional GBIF derived-dataset DOI. Next focus: Kim's choice among the documents on hold. LICHENS wait on Cliff Smith.
+
+---
+
 ## 2026-12-16 -- MWT: tilesr covers every chapter; the Quarto book built and rendered; cover, logo and trilogy paragraph in
 
 **Date / duration:** 2026-12-16 (Wednesday), morning to 10:37 and 14:24-18:01 HST (Kim away on errands 10:37-14:24; Claude recast ch.5-11 meanwhile).

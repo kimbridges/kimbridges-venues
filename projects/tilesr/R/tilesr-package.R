@@ -11,10 +11,11 @@
 #'   \item{Getting data}{[get_dem()], [get_admin_areas()], [get_gbif_points()], [get_tide_hourly()], [get_bathymetry()]}
 #'   \item{Places and frames}{[utm_crs()], [study_hull()], [equal_area_crs()]}
 #'   \item{The four kinds}{[fig_points_four_ways()], [fig_four_kinds()], [fig_decision_tree()], [schematic_points()],
-#'     [tile_labeled_points()], [fig_tile_basics()]}
+#'     [tile_labeled_points()], [fig_tile_basics()],
+#'     [schematic_districts()], [schematic_frame()], [schematic_items()]}
 #'   \item{Points (ch. 2)}{[match_places()], [check_points_in_areas()], [records_per()], [fig_point_map()]}
 #'   \item{Tiles along a line (ch. 3)}{[line_network()], [tiles_along_line()], [share_in_tiles()], [compare_to_expected()],
-#'     [unroll_line()], [fig_line_tiles()], [fig_unrolled()], [low_water_hours()], [fig_tide_hours()]}
+#'     [unroll_line()], [along_line_distance()], [fig_line_tiles()], [fig_unrolled()], [low_water_hours()], [sun_times()], [fig_tide_hours()]}
 #'   \item{Tiles and their containers (ch. 4)}{[street_network()], [network_tiles()], [hex_tiles()], [distance_raster()],
 #'     [raster_cells()], [expected_from_covariates()], [tile_points_by_part()], [dissimilarity_null()], [fig_tile_ratio()],
 #'     [fig_line_vs_network()], [records_to_sites()], [raster_land()], [get_roads()],

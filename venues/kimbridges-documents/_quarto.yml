@@ -13,6 +13,7 @@ project:
     - lists/**
     - llm_examples/**
     - milestones/**
+    - missing_maps/**
     - mrc/**
     - pedigree/**
     - photolocations/**

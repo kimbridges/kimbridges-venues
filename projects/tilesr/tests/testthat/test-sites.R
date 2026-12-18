@@ -8,9 +8,7 @@ test_that("records_to_sites keeps the smallest radius and the first year", {
   expect_equal(nrow(records_to_sites(r, max_radius = 5000)), 1)
 })
 
-test_that("the bundled lichen data and rainfall grid load", {
+test_that("the bundled lichen data load, and the rainfall grid is fetched, not shipped", {
   expect_true(all(c("coordinates", "georeferenced") %in% hawaii_lichens$layer))
-  r <- hawaii_rainfall()
-  expect_s4_class(r, "SpatRaster")
-  expect_gt(terra::global(r, "max", na.rm = TRUE)[[1]], 5000)
+  expect_error(hawaii_rainfall(cache = tempfile()), "isn't shipped")
 })

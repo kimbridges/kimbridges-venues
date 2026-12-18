@@ -1,0 +1,8 @@
+---
+title: "The Missing Maps"
+subtitle: "Boundaries in space"
+categories: ["Maps", "Ecology", "Data Visualization"]
+image: ../missing_maps/MWT_cover_art.png
+---
+
+[View Document](../missing_maps/){.btn .btn-primary}

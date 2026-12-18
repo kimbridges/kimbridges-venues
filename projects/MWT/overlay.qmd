@@ -11,7 +11,7 @@ library(tilesr)
 
 ## A testing ground
 
-Data mining and meta-analyses have their place, and we use them here. But in the end it’s important to check the results. For that we generally rely on experience, in judging whether a map has value in answering a question.
+Data mining and meta-analyses have their place, and we use them here. But in the end it’s important to check the results. For that we generally rely on experience in judging whether a map has value in answering a question.
 
 The place I feel most comfortable making such an evaluation is Hawaiʻi Volcanoes National Park, and most specifically Kīpuka Puaulu. It’s a popular place to hike, with a trail that loops through the forest around the kīpuka. I’ve taken students there many times, and I go there every time I visit the Park. I’ve watched individual trees grow over the years and, in too many cases, seen them die. For me it’s a good testing ground.
 

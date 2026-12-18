@@ -11,11 +11,11 @@ library(tilesr)
 
 ## A few tools in different sizes
 
-I had to use statistics in many ways when I started my professional career. In the Desert Biome study it was my job to handle, or advise on handling, the great masses of data being collected. I’d done well in my study of statistics, dutifully learning all the kinds of analyses. Faced with the need to apply what I’d learned, I was easily confused. The textbook had guided the applications; now I was on my own, and I struggled.
+I had to use statistics in many ways when I started my professional career. In the Desert Biome study it was my job to handle, or advise on handling, the great masses of data being collected. I’d done well in my study of statistics, dutifully learning all the kinds of analyses. Faced with the need to apply what I’d learned, I was easily confused. My class notes and a statistics textbook had guided the applications; now I was on my own, and I struggled.
 
-Then I had a chance meeting with a consulting statistician. I explained my problem, and told him that he was likely one of the world's smartest people. He shook off the accolade and gave me a very simple piece of advice. It went something like this: you have just a few tools, like a hammer, a wrench and a screwdriver. They come in different sizes because problems come in different sizes. You just need to know which of the few tools to grab, then get the one of the right size.
+Then I had a chance meeting with a consulting statistician. I explained my problem. He gave me a very simple piece of advice. It went something like this: you have just a few tools, like a hammer, a wrench and a screwdriver. They come in different sizes because problems come in different sizes. You just need to know which of the few tools to grab, then get the one of the right size.
 
-After that, I reduced the variety of statistical tools to a few categories and matched the categories to problems. It worked, and I became confident in my analyses: looking at the problem defined the analysis strategy. I carried the lesson to cartography. All the types of maps fit into just a few categories, and my job became learning how to make the maps of each category.
+After that, I reduced the large variety of statistical tools to a few categories and matched the problems to categories. It worked, and I became confident in my analyses: looking at the problem, often the data structure, defined the analysis strategy. I carried the lesson to cartography. All the types of maps fit into just a few categories, and my job became learning how to make the maps of each category.
 
 ## Four kinds of maps
 

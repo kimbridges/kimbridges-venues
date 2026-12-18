@@ -40,22 +40,55 @@ records_to_sites <- function(records, digits = 3, max_radius = Inf) {
 #' Mean annual rainfall of the Hawaiian Islands
 #'
 #' The mean annual rainfall grid (mm) of the Rainfall Atlas of Hawaiʻi,
-#' 1978-2007 base period, about 250 m, as shipped with tilesr.
+#' 1978-2007 base period, about 250 m. The grid isn't shipped with tilesr:
+#' read your own copy with `path`, or let the function fetch the Atlas's
+#' statewide grids once (`download = TRUE`) and keep the annual map in a
+#' cache for later calls.
 #'
 #' Source: Giambelluca, T. W., Q. Chen, A. G. Frazier, J. P. Price, Y.-L. Chen,
 #' P.-S. Chu, J. K. Eischeid and D. M. Delparte (2013). Online Rainfall Atlas
 #' of Hawaiʻi. *Bulletin of the American Meteorological Society* 94: 313-316.
 #' doi:10.1175/BAMS-D-11-00228.1. <https://rainfall.geography.hawaii.edu>.
-#' Please follow the Atlas's conditions of use when reusing the grid.
+#' Credit the Atlas as it asks, and follow its terms, when you use the grid.
 #'
-#' @return A `terra::SpatRaster` (EPSG:4326) named `rain_mm`.
+#' @param path A rainfall grid you already have (any format `terra::rast()`
+#'   reads, such as the Atlas's annual GeoTIFF or ASCII grid).
+#' @param download Fetch the Atlas's statewide grids (millimeters, ASCII
+#'   format) if no cached copy exists.
+#' @param url Where to fetch the grids from.
+#' @param cache Folder for the cached annual grid.
+#' @return A `terra::SpatRaster` named `rain_mm`.
 #' @examples
-#' hawaii_rainfall()
+#' \dontrun{
+#' rf <- hawaii_rainfall(download = TRUE)   # first time: fetches and caches the grid
+#' rf <- hawaii_rainfall()                  # later: reads the cached copy
+#' }
 #' @export
-hawaii_rainfall <- function() {
-  f <- system.file("extdata", "hawaii_rainfall_mm.tif", package = "tilesr")
-  if (!nzchar(f)) stop("The rainfall grid is missing from this installation of tilesr.", call. = FALSE)
-  r <- terra::rast(f)
+hawaii_rainfall <- function(path = NULL, download = FALSE,
+                            url = "https://atlas.uhtapis.org/rainfall/assets/files/GISLayers/StateASCIIGrids_mm.zip",
+                            cache = tools::R_user_dir("tilesr", "cache")) {
+  keep <- file.path(cache, "hawaii_rainfall_mm.tif")
+  if (!is.null(path)) {
+    r <- terra::rast(path)
+  } else if (file.exists(keep)) {
+    r <- terra::rast(keep)
+  } else if (download) {
+    dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+    zf <- tempfile(fileext = ".zip"); ex <- tempfile("rainfall")
+    old <- options(timeout = max(600, getOption("timeout"))); on.exit(options(old), add = TRUE)
+    utils::download.file(url, zf, mode = "wb", quiet = TRUE)
+    utils::unzip(zf, exdir = ex)
+    fs <- list.files(ex, recursive = TRUE, full.names = TRUE)
+    ann <- fs[grepl("ann", basename(fs), ignore.case = TRUE) & grepl("\\.(txt|asc|tif)$", fs, ignore.case = TRUE)]
+    if (length(ann) == 0) stop("No annual grid found in the download; read your own copy with `path`.", call. = FALSE)
+    r <- terra::rast(ann[1])
+    if (is.na(terra::crs(r)) || terra::crs(r) == "") terra::crs(r) <- "EPSG:4326"
+    terra::writeRaster(r, keep, overwrite = TRUE, gdal = "COMPRESS=DEFLATE")
+    r <- terra::rast(keep)
+  } else {
+    stop("The rainfall grid isn't shipped with tilesr. Use `hawaii_rainfall(download = TRUE)` ",
+         "to fetch it from the Rainfall Atlas of Hawai\u02bbi, or `path =` to read your own copy.", call. = FALSE)
+  }
   names(r) <- "rain_mm"
   r
 }
